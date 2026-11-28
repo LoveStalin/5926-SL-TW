@@ -30,7 +30,7 @@ const classData = {
 let currentClass = "10A5";
 const translations = {
     vi: {
-        menuSeats: "Sơ đồ lớp", menuMoments: "Khoảnh khắc", menuContact: "Liên hệ", menuAccount: "Tài khoản lớp",
+        menuSeats: "Sơ đồ lớp", menuMoments: "Khoảnh khắc", menuContact: "Liên hệ", menuAccount: "Hệ thống quản lý lớp", menuDigitalLibrary: "Thư viện số",
         welcome: "Chào mừng đến với A5-K68",
         heroText: "Xin chào mọi người, chúng mình là Eternal Tiger - Biệt đội Hổ báo🐯. “Eternal Tiger” là những chú hổ bất diệt với tinh thần mạnh mẽ, mãnh liệt, bất khuất, kiên cường!💪💪💪. Đây là lời chào đầu tiên của A5 tới mọi người",
         viewMoments: "Xem khoảnh khắc", viewSeats: "Sơ đồ lớp", classAccount: "Tài khoản lớp",
@@ -42,7 +42,7 @@ const translations = {
         className: (name) => `Lớp ${name}`, switchLabel: "Chuyển ngôn ngữ sang tiếng Anh"
     },
     en: {
-        menuSeats: "Seating Chart", menuMoments: "Moments", menuContact: "Contact", menuAccount: "Class Account",
+        menuSeats: "Seating Chart", menuMoments: "Moments", menuContact: "Contact", menuAccount: "Class Management", menuDigitalLibrary: "Digital Library",
         welcome: "Welcome to A5-K68",
         heroText: "Hello everyone! We are Eternal Tiger - the fearless tiger squad 🐯. Eternal Tigers are strong, passionate, indomitable, and resilient! 💪💪💪 This is A5's first greeting to you all.",
         viewMoments: "Explore our moments", viewSeats: "Seating chart", classAccount: "Class account",

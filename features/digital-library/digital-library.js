@@ -82,6 +82,8 @@ const shelfCounter = document.getElementById("shelfCounter");
 const categoryPills = [...document.querySelectorAll(".category-pill")];
 const librarySearchInput = document.getElementById("librarySearchInput");
 const clearSearchBtn = document.getElementById("clearSearchBtn");
+const siteMenuToggle = document.getElementById("siteMenuToggle");
+const siteMenu = document.getElementById("siteMenu");
 const ambientMusicCapsule = document.getElementById("ambientMusicCapsule");
 const ambientToggleBtn = document.getElementById("ambientToggleBtn");
 const ambientPlayIcon = document.getElementById("ambientPlayIcon");
@@ -1736,6 +1738,38 @@ if (clearSearchBtn) {
 
 if (ambientToggleBtn) {
     ambientToggleBtn.addEventListener("click", toggleAmbientAudio);
+}
+
+if (siteMenuToggle && siteMenu) {
+    const closeSiteMenu = () => {
+        siteMenu.classList.remove("active");
+        siteMenu.inert = true;
+        siteMenuToggle.setAttribute("aria-expanded", "false");
+        siteMenuToggle.setAttribute("aria-label", "Mở menu điều hướng");
+        siteMenuToggle.focus();
+    };
+
+    siteMenuToggle.addEventListener("click", () => {
+        const isOpen = siteMenu.classList.toggle("active");
+        siteMenu.inert = !isOpen;
+        siteMenuToggle.setAttribute("aria-expanded", String(isOpen));
+        siteMenuToggle.setAttribute("aria-label", isOpen ? "Đóng menu điều hướng" : "Mở menu điều hướng");
+    });
+
+    siteMenu.addEventListener("click", event => {
+        if (event.target.closest("a")) {
+            siteMenu.classList.remove("active");
+            siteMenu.inert = true;
+            siteMenuToggle.setAttribute("aria-expanded", "false");
+            siteMenuToggle.setAttribute("aria-label", "Mở menu điều hướng");
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && siteMenu.classList.contains("active")) {
+            closeSiteMenu();
+        }
+    });
 }
 
 let touchStartX = 0;
