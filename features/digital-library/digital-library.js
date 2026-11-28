@@ -1312,7 +1312,7 @@ if (publishFileInput && publishTypeSelect) {
     publishFileInput.addEventListener("change", () => {
         const file = publishFileInput.files?.[0];
         if (!file) {
-            if (publishFileName) publishFileName.textContent = "Chưa chọn file";
+            if (publishFileName) publishFileName.textContent = "Nhấp vào đây để chọn file";
             return;
         }
         if (publishFileName) {
