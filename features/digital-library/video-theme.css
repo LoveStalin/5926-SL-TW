@@ -1,3 +1,13 @@
+.library-theme-video.mobile-video-disabled {
+    display: none;
+}
+
+.library-video-hero:has(.mobile-video-disabled) {
+    background:
+        radial-gradient(circle at 72% 28%, rgba(98, 166, 123, 0.28), transparent 42%),
+        linear-gradient(135deg, #eef4ef 0%, #dce8df 48%, #f7f9f7 100%);
+}
+
 /* ==========================================================================
    A5 DIGITAL LIBRARY · LIGHT VIDEO THEME OVERRIDES
    Video stays behind the page; content remains readable and editorial.
