@@ -4,33 +4,27 @@
 
     const isIOS = /iPad|iPhone|iPod/.test(navigator.platform)
         || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    const isSmallScreen = window.matchMedia("(max-width: 768px)").matches;
-    const disableBackgroundVideo = isIOS || isSmallScreen;
 
-    // The 56 MB theme video is decorative. On iPhone/iPad and small screens,
-    // don't even assign a src: Safari may otherwise allocate a video decoder
-    // and terminate the whole page under memory pressure.
-    if (disableBackgroundVideo) {
-        video.classList.add("mobile-video-disabled");
-    } else {
-        const workerBase = new URLSearchParams(window.location.search).get("api") === "local"
-            ? "http://127.0.0.1:8787"
-            : "https://a5-digital-library-api.thanhnguyenxuan917.workers.dev";
-        video.src = workerBase.replace(/\/$/, "") + "/api/v1/theme/video";
+    const workerBase = new URLSearchParams(window.location.search).get("api") === "local"
+        ? "http://127.0.0.1:8787"
+        : "https://a5-digital-library-api.thanhnguyenxuan917.workers.dev";
 
-        video.defaultMuted = true;
-        video.muted = true;
+    // Keep the visual theme on iOS, but let Safari stream it conservatively.
+    // The video is decorative, so never force a download of the full file.
+    video.defaultMuted = true;
+    video.muted = true;
+    video.preload = isIOS ? "metadata" : "auto";
+    video.src = workerBase.replace(/\/$/, "") + "/api/v1/theme/video";
 
-        const startVideo = async () => {
-            try {
-                await video.play();
-            } catch {
-                // Playback can wait for a user gesture.
-            }
-        };
+    const startVideo = async () => {
+        try {
+            await video.play();
+        } catch {
+            // Playback can wait for a user gesture.
+        }
+    };
 
-        startVideo();
-    }
+    startVideo();
 
     let scrolled = false;
     const updateScrollState = () => {
@@ -38,7 +32,7 @@
         if (nextScrolled === scrolled) return;
         scrolled = nextScrolled;
         document.body.classList.toggle("video-scrolled", scrolled);
-        if (scrolled && !disableBackgroundVideo) {
+        if (scrolled) {
             video.muted = true;
             video.volume = 0;
         }
@@ -79,10 +73,8 @@
 
     // Disable motion when the user requests it.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        if (!disableBackgroundVideo) {
-            video.pause();
-            video.removeAttribute("autoplay");
-        }
+        video.pause();
+        video.removeAttribute("autoplay");
         revealTargets.forEach(element => element.classList.add("is-visible"));
     }
 })();
