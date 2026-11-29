@@ -134,7 +134,51 @@ const thumbnailCache = new Map();
 const thumbnailPromiseCache = new Map();
 const thumbnailRenderQueue = [];
 let activeThumbnailRenders = 0;
-const MAX_THUMBNAIL_RENDERS = 2;
+const MAX_THUMBNAIL_RENDERS = window.matchMedia("(max-width: 768px)").matches ? 1 : 2;
+let thumbnailRenderObserver = null;
+
+function getThumbnailRenderObserver() {
+    if (thumbnailRenderObserver) return thumbnailRenderObserver;
+
+    thumbnailRenderObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            const canvas = entry.target;
+            thumbnailRenderObserver.unobserve(canvas);
+
+            const itemId = canvas.dataset.thumbnailItemId;
+            const category = canvas.dataset.thumbnailCategory;
+            const targetWidth = Number(canvas.dataset.thumbnailWidth) || 440;
+
+            if (!canvas.isConnected || !itemId || !category) return;
+
+            if (category === "book") {
+                void renderPdfCoverToCanvas(canvas, itemId, targetWidth);
+            } else if (category === "video") {
+                void renderVideoPosterToCanvas(canvas, itemId, targetWidth);
+            }
+        });
+    }, {
+        root: null,
+        rootMargin: "320px 0px",
+        threshold: 0.01
+    });
+
+    return thumbnailRenderObserver;
+}
+
+function scheduleThumbnailRender(canvas, itemId, category, targetWidth = 440) {
+    if (!canvas || !itemId || !category) return;
+    if (canvas.dataset.thumbnailScheduled === "true") return;
+
+    canvas.dataset.thumbnailScheduled = "true";
+    canvas.dataset.thumbnailItemId = itemId;
+    canvas.dataset.thumbnailCategory = category;
+    canvas.dataset.thumbnailWidth = String(targetWidth);
+
+    getThumbnailRenderObserver().observe(canvas);
+}
 
 function enqueueThumbnailRender(task) {
     return new Promise((resolve, reject) => {
@@ -534,6 +578,7 @@ function filterLibraryItems() {
 
 function renderBookshelf() {
     if (!shelfTrack) return;
+    getThumbnailRenderObserver().disconnect();
     shelfTrack.replaceChildren();
 
     if (filteredLibraryItems.length === 0) {
@@ -654,10 +699,8 @@ function renderBookshelf() {
 
         shelfTrack.append(bookEl);
 
-        if (category === "book") {
-            void renderPdfCoverToCanvas(canvas, item.id);
-        } else if (category === "video") {
-            void renderVideoPosterToCanvas(canvas, item.id);
+        if (category === "book" || category === "video") {
+            scheduleThumbnailRender(canvas, item.id, category);
         }
     });
 
@@ -860,6 +903,7 @@ function createAmbientParticles() {
 
 function renderCollectionGrid() {
     if (!libraryGrid) return;
+    getThumbnailRenderObserver().disconnect();
     libraryGrid.replaceChildren();
 
     if (filteredLibraryItems.length === 0) {
@@ -998,10 +1042,13 @@ function renderCollectionGrid() {
 
         libraryGrid.append(card);
 
-        if (category === "book") {
-            void renderPdfCoverToCanvas(cardCanvas, item.id, 240);
-        } else if (category === "video") {
-            void renderVideoPosterToCanvas(cardCanvas, item.id);
+        if (category === "book" || category === "video") {
+            scheduleThumbnailRender(
+                cardCanvas,
+                item.id,
+                category,
+                category === "book" ? 240 : 440
+            );
         }
     });
 }
