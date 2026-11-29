@@ -903,7 +903,7 @@ function renderCollectionGrid() {
         openBtn.addEventListener("click", event => {
             event.preventDefault();
             event.stopPropagation();
-            window.open(assetUrl(item.id), "_blank", "noopener,noreferrer");
+            void openItemModal(item.id);
         });
 
         const qrButton = document.createElement("button");
@@ -1205,6 +1205,23 @@ async function openItemModal(itemId) {
         itemOpenButton.disabled = !primaryAsset;
         itemOpenButton.onclick = () => {
             if (!primaryAsset) return;
+
+            const mediaType = String(item.contentType || item.type || "").toLowerCase();
+            const mediaFormat = String(primaryAsset.format || "").toLowerCase();
+            const isMedia = mediaType === "audio" ||
+                mediaType === "podcast" ||
+                mediaType === "video" ||
+                ["mp3", "wav", "m4a", "ogg", "flac", "mp4", "webm", "mov", "m4v"].includes(mediaFormat);
+
+            if (isMedia) {
+                const player = itemPreview.querySelector("audio, video");
+                if (player) {
+                    player.scrollIntoView({ behavior: "smooth", block: "center" });
+                    void player.play().catch(() => {});
+                }
+                return;
+            }
+
             window.open(assetUrl(itemId), "_blank", "noopener,noreferrer");
         };
 
