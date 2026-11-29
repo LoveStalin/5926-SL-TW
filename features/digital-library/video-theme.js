@@ -2,15 +2,19 @@
     const video = document.getElementById("libraryThemeVideo");
     if (!video) return;
 
-    // Use the local Worker only when the page is opened with ?api=local.
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.platform)
+        || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
     const workerBase = new URLSearchParams(window.location.search).get("api") === "local"
         ? "http://127.0.0.1:8787"
         : "https://a5-digital-library-api.thanhnguyenxuan917.workers.dev";
-    video.src = workerBase.replace(/\/$/, "") + "/api/v1/theme/video";
 
-    // Autoplay must start muted. This is also the safest path for iOS Safari.
+    // Keep the visual theme on iOS, but let Safari stream it conservatively.
+    // The video is decorative, so never force a download of the full file.
     video.defaultMuted = true;
     video.muted = true;
+    video.preload = isIOS ? "metadata" : "auto";
+    video.src = workerBase.replace(/\/$/, "") + "/api/v1/theme/video";
 
     const startVideo = async () => {
         try {

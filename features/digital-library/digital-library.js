@@ -101,6 +101,9 @@ const PUBLIC_LIBRARY_PATH = "/features/digital-library/digital-library.html";
 const LOCAL_LAN_LIBRARY_URL = "https://a5-k68-website.pages.dev" + PUBLIC_LIBRARY_PATH; // Public URL used in QR codes.
 const PUBLIC_LIBRARY_URL = LOCAL_LAN_LIBRARY_URL;
 const PRODUCTION_WORKER_API_BASE_URL = "https://a5-digital-library-api.thanhnguyenxuan917.workers.dev";
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.platform)
+    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const IS_SMALL_SCREEN = window.matchMedia("(max-width: 768px)").matches;
 const USE_LOCAL_WORKER = new URLSearchParams(window.location.search).get("api") === "local";
 const WORKER_API_BASE_URL = USE_LOCAL_WORKER
     ? "http://127.0.0.1:8787"
@@ -129,6 +132,30 @@ function getPdfJs() {
 
 const thumbnailCache = new Map();
 const thumbnailPromiseCache = new Map();
+const thumbnailRenderQueue = [];
+let activeThumbnailRenders = 0;
+const MAX_THUMBNAIL_RENDERS = 2;
+
+function enqueueThumbnailRender(task) {
+    return new Promise((resolve, reject) => {
+        thumbnailRenderQueue.push({ task, resolve, reject });
+        drainThumbnailRenderQueue();
+    });
+}
+
+async function drainThumbnailRenderQueue() {
+    while (activeThumbnailRenders < MAX_THUMBNAIL_RENDERS && thumbnailRenderQueue.length) {
+        const job = thumbnailRenderQueue.shift();
+        activeThumbnailRenders++;
+        Promise.resolve()
+            .then(job.task)
+            .then(job.resolve, job.reject)
+            .finally(() => {
+                activeThumbnailRenders--;
+                drainThumbnailRenderQueue();
+            });
+    }
+}
 
 const BOOK_THEMES = [
     {
@@ -345,6 +372,7 @@ async function renderPdfCoverToCanvas(canvas, itemId, targetWidth = 440) {
     }
 
     try {
+        await enqueueThumbnailRender(async () => {
         const pdfjs = await getPdfJs();
         const fileUrl = assetUrl(itemId);
         const loadingTask = pdfjs.getDocument({
@@ -370,6 +398,7 @@ async function renderPdfCoverToCanvas(canvas, itemId, targetWidth = 440) {
         img.width = canvas.width;
         img.height = canvas.height;
         thumbnailCache.set("pdf_" + itemId, img);
+        });
     } catch (err) {
         console.warn(`[PDF Cover] Could not render cover for ${itemId}:`, err.message);
     }
@@ -378,13 +407,6 @@ async function renderPdfCoverToCanvas(canvas, itemId, targetWidth = 440) {
 // Capture a video frame for its cover.
 async function renderVideoPosterToCanvas(canvas, itemId, targetWidth = 440) {
     if (!canvas) return;
-
-    // iOS Safari can crash when several large video files are decoded just to
-    // create decorative thumbnails. On small screens, keep the procedural
-    // cover instead and let the user open the actual video from the modal.
-    if (window.matchMedia("(max-width: 768px)").matches) {
-        return;
-    }
 
     const cacheKey = "vid_" + itemId;
 
@@ -403,7 +425,7 @@ async function renderVideoPosterToCanvas(canvas, itemId, targetWidth = 440) {
         return renderVideoPosterToCanvas(canvas, itemId, targetWidth);
     }
 
-    const task = (async () => {
+    const task = enqueueThumbnailRender(async () => {
         try {
             const fileUrl = assetUrl(itemId);
             const video = document.createElement("video");
@@ -450,7 +472,7 @@ async function renderVideoPosterToCanvas(canvas, itemId, targetWidth = 440) {
         } finally {
             thumbnailPromiseCache.delete(cacheKey);
         }
-    })();
+    });
 
     thumbnailPromiseCache.set(cacheKey, task);
     await task;
@@ -903,7 +925,7 @@ function renderCollectionGrid() {
         openBtn.addEventListener("click", event => {
             event.preventDefault();
             event.stopPropagation();
-            window.open(assetUrl(item.id), "_blank", "noopener,noreferrer");
+            void openItemModal(item.id);
         });
 
         const qrButton = document.createElement("button");
@@ -1205,6 +1227,23 @@ async function openItemModal(itemId) {
         itemOpenButton.disabled = !primaryAsset;
         itemOpenButton.onclick = () => {
             if (!primaryAsset) return;
+
+            const mediaType = String(item.contentType || item.type || "").toLowerCase();
+            const mediaFormat = String(primaryAsset.format || "").toLowerCase();
+            const isMedia = mediaType === "audio" ||
+                mediaType === "podcast" ||
+                mediaType === "video" ||
+                ["mp3", "wav", "m4a", "ogg", "flac", "mp4", "webm", "mov", "m4v"].includes(mediaFormat);
+
+            if (isMedia) {
+                const player = itemPreview.querySelector("audio, video");
+                if (player) {
+                    player.scrollIntoView({ behavior: "smooth", block: "center" });
+                    void player.play().catch(() => {});
+                }
+                return;
+            }
+
             window.open(assetUrl(itemId), "_blank", "noopener,noreferrer");
         };
 

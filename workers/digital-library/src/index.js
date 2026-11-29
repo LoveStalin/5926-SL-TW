@@ -663,25 +663,35 @@ async function serveLibraryAsset(request, itemId, token, env) {
         headers.set("accept-ranges", "bytes");
         headers.set("x-content-type-options", "nosniff");
 
-        // Always serve published media inline so browsers can open/play it
-        // instead of treating the asset as a download.
+        // Published files must open in a browser tab when the browser supports
+        // their media/document format. Never inherit B2's attachment disposition.
         headers.set("content-disposition", "inline");
-        if (asset.mimeType) {
-            headers.set("content-type", asset.mimeType);
-        } else if (asset.format) {
-            const mimeByFormat = {
-                mp3: "audio/mpeg",
-                wav: "audio/wav",
-                m4a: "audio/mp4",
-                ogg: "audio/ogg",
-                flac: "audio/flac",
-                mp4: "video/mp4",
-                webm: "video/webm",
-                mov: "video/quicktime",
-                pdf: "application/pdf"
-            };
-            if (mimeByFormat[asset.format]) headers.set("content-type", mimeByFormat[asset.format]);
-        }
+
+        const mimeByFormat = {
+            pdf: "application/pdf",
+            mp3: "audio/mpeg",
+            wav: "audio/wav",
+            m4a: "audio/mp4",
+            ogg: "audio/ogg",
+            flac: "audio/flac",
+            aac: "audio/aac",
+            opus: "audio/opus",
+            mp4: "video/mp4",
+            webm: "video/webm",
+            mov: "video/quicktime",
+            m4v: "video/x-m4v",
+            png: "image/png",
+            jpg: "image/jpeg",
+            jpeg: "image/jpeg",
+            webp: "image/webp",
+            gif: "image/gif",
+            svg: "image/svg+xml",
+            txt: "text/plain",
+            html: "text/html"
+        };
+        const format = String(asset.format || "").toLowerCase();
+        const resolvedMimeType = mimeByFormat[format] || String(asset.mimeType || "").trim();
+        if (resolvedMimeType) headers.set("content-type", resolvedMimeType);
 
         return new Response(response.body, { status: response.status, headers });
     }
