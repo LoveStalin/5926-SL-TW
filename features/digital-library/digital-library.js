@@ -101,6 +101,9 @@ const PUBLIC_LIBRARY_PATH = "/features/digital-library/digital-library.html";
 const LOCAL_LAN_LIBRARY_URL = "https://a5-k68-website.pages.dev" + PUBLIC_LIBRARY_PATH; // Public URL used in QR codes.
 const PUBLIC_LIBRARY_URL = LOCAL_LAN_LIBRARY_URL;
 const PRODUCTION_WORKER_API_BASE_URL = "https://a5-digital-library-api.thanhnguyenxuan917.workers.dev";
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.platform)
+    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const IS_SMALL_SCREEN = window.matchMedia("(max-width: 768px)").matches;
 const USE_LOCAL_WORKER = new URLSearchParams(window.location.search).get("api") === "local";
 const WORKER_API_BASE_URL = USE_LOCAL_WORKER
     ? "http://127.0.0.1:8787"
@@ -333,6 +336,13 @@ function getItemCategory(item) {
 // Render the first PDF page for the book cover.
 async function renderPdfCoverToCanvas(canvas, itemId, targetWidth = 440) {
     if (!canvas) return;
+
+    // iOS Safari is aggressive about terminating pages that allocate several
+    // PDF.js canvases at once. The shelf already has a procedural cover, so
+    // don't decode/render PDF pages just for decoration on small devices.
+    if (IS_IOS || IS_SMALL_SCREEN) {
+        return;
+    }
 
     if (thumbnailCache.has("pdf_" + itemId)) {
         const cached = thumbnailCache.get("pdf_" + itemId);
