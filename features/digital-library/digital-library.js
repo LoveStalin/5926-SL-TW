@@ -128,6 +128,7 @@ function getPdfJs() {
 }
 
 const thumbnailCache = new Map();
+const thumbnailPromiseCache = new Map();
 
 const BOOK_THEMES = [
     {
@@ -375,11 +376,20 @@ async function renderPdfCoverToCanvas(canvas, itemId, targetWidth = 440) {
 }
 
 // Capture a video frame for its cover.
-async function renderVideoPosterToCanvas(canvas, itemId) {
+async function renderVideoPosterToCanvas(canvas, itemId, targetWidth = 440) {
     if (!canvas) return;
 
-    if (thumbnailCache.has("vid_" + itemId)) {
-        const cached = thumbnailCache.get("vid_" + itemId);
+    // iOS Safari can crash when several large video files are decoded just to
+    // create decorative thumbnails. On small screens, keep the procedural
+    // cover instead and let the user open the actual video from the modal.
+    if (window.matchMedia("(max-width: 768px)").matches) {
+        return;
+    }
+
+    const cacheKey = "vid_" + itemId;
+
+    if (thumbnailCache.has(cacheKey)) {
+        const cached = thumbnailCache.get(cacheKey);
         const ctx = canvas.getContext("2d");
         canvas.width = cached.width;
         canvas.height = cached.height;
@@ -388,38 +398,70 @@ async function renderVideoPosterToCanvas(canvas, itemId) {
         return;
     }
 
-    try {
-        const fileUrl = assetUrl(itemId);
-        const video = document.createElement("video");
-        video.crossOrigin = "anonymous";
-        video.src = fileUrl;
-        video.muted = true;
-        video.playsInline = true;
-        video.preload = "metadata";
-        video.currentTime = 0.5;
+    if (thumbnailPromiseCache.has(cacheKey)) {
+        await thumbnailPromiseCache.get(cacheKey);
+        return renderVideoPosterToCanvas(canvas, itemId, targetWidth);
+    }
 
-        await new Promise((resolve, reject) => {
-            video.onloadeddata = () => resolve();
-            video.onseeked = () => resolve();
-            video.onerror = () => reject(new Error("Video load failed"));
-            setTimeout(() => resolve(), 3500); // 3.5s timeout fallback
-        });
+    const task = (async () => {
+        try {
+            const fileUrl = assetUrl(itemId);
+            const video = document.createElement("video");
+            video.crossOrigin = "anonymous";
+            video.src = fileUrl;
+            video.muted = true;
+            video.playsInline = true;
+            video.preload = "metadata";
 
-        if (video.videoWidth && video.videoHeight) {
-            canvas.width = video.videoWidth;
-            canvas.height = video.videoHeight;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-            canvas.classList.add("loaded");
+            await new Promise((resolve, reject) => {
+                video.onloadedmetadata = () => resolve();
+                video.onerror = () => reject(new Error("Video metadata load failed"));
+                setTimeout(() => resolve(), 3500);
+            });
+
+            if (!video.videoWidth || !video.videoHeight) return;
+
+            // Never allocate a full-resolution canvas for a thumbnail.
+            // A 4K frame can otherwise consume tens of MB of RAM on iPhone.
+            const scale = Math.min(1, targetWidth / video.videoWidth);
+            const width = Math.max(1, Math.round(video.videoWidth * scale));
+            const height = Math.max(1, Math.round(video.videoHeight * scale));
+
+            video.currentTime = 0.5;
+            await new Promise(resolve => {
+                const done = () => resolve();
+                video.onseeked = done;
+                setTimeout(done, 2500);
+            });
+
+            const canvasForCache = document.createElement("canvas");
+            canvasForCache.width = width;
+            canvasForCache.height = height;
+            const ctx = canvasForCache.getContext("2d", { alpha: false });
+            ctx.drawImage(video, 0, 0, width, height);
 
             const img = new Image();
-            img.src = canvas.toDataURL("image/jpeg", 0.85);
-            img.width = canvas.width;
-            img.height = canvas.height;
-            thumbnailCache.set("vid_" + itemId, img);
+            img.src = canvasForCache.toDataURL("image/jpeg", 0.72);
+            img.width = width;
+            img.height = height;
+            thumbnailCache.set(cacheKey, img);
+        } catch (err) {
+            console.warn("[Video Poster] Could not capture frame:", err.message);
+        } finally {
+            thumbnailPromiseCache.delete(cacheKey);
         }
-    } catch (err) {
-        console.warn(`[Video Poster] Could not capture frame for ${itemId}:`, err.message);
+    })();
+
+    thumbnailPromiseCache.set(cacheKey, task);
+    await task;
+
+    const cached = thumbnailCache.get(cacheKey);
+    if (cached && canvas.isConnected) {
+        const ctx = canvas.getContext("2d");
+        canvas.width = cached.width;
+        canvas.height = cached.height;
+        ctx.drawImage(cached, 0, 0);
+        canvas.classList.add("loaded");
     }
 }
 
