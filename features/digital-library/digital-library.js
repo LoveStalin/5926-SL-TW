@@ -1815,17 +1815,23 @@ if (siteMenuToggle && siteMenu) {
 }
 
 let touchStartX = 0;
-let touchEndX = 0;
+let touchStartY = 0;
 if (shelfTrack) {
     shelfTrack.addEventListener("touchstart", e => {
-        touchStartX = e.changedTouches[0].screenX;
+        const touch = e.changedTouches[0];
+        touchStartX = touch.screenX;
+        touchStartY = touch.screenY;
     }, { passive: true });
 
     shelfTrack.addEventListener("touchend", e => {
-        touchEndX = e.changedTouches[0].screenX;
-        const diff = touchStartX - touchEndX;
-        if (Math.abs(diff) > 45) {
-            navigateShelf(diff > 0 ? 1 : -1);
+        const touch = e.changedTouches[0];
+        const diffX = touchStartX - touch.screenX;
+        const diffY = touchStartY - touch.screenY;
+
+        // Only treat a clearly horizontal gesture as shelf navigation.
+        // Vertical gestures must remain native page scrolling on iOS.
+        if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY) * 1.35) {
+            navigateShelf(diffX > 0 ? 1 : -1);
         }
     }, { passive: true });
 }
