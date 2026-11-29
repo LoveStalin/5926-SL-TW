@@ -132,6 +132,30 @@ function getPdfJs() {
 
 const thumbnailCache = new Map();
 const thumbnailPromiseCache = new Map();
+const thumbnailRenderQueue = [];
+let activeThumbnailRenders = 0;
+const MAX_THUMBNAIL_RENDERS = 2;
+
+function enqueueThumbnailRender(task) {
+    return new Promise((resolve, reject) => {
+        thumbnailRenderQueue.push({ task, resolve, reject });
+        drainThumbnailRenderQueue();
+    });
+}
+
+async function drainThumbnailRenderQueue() {
+    while (activeThumbnailRenders < MAX_THUMBNAIL_RENDERS && thumbnailRenderQueue.length) {
+        const job = thumbnailRenderQueue.shift();
+        activeThumbnailRenders++;
+        Promise.resolve()
+            .then(job.task)
+            .then(job.resolve, job.reject)
+            .finally(() => {
+                activeThumbnailRenders--;
+                drainThumbnailRenderQueue();
+            });
+    }
+}
 
 const BOOK_THEMES = [
     {
@@ -337,13 +361,6 @@ function getItemCategory(item) {
 async function renderPdfCoverToCanvas(canvas, itemId, targetWidth = 440) {
     if (!canvas) return;
 
-    // iOS Safari is aggressive about terminating pages that allocate several
-    // PDF.js canvases at once. The shelf already has a procedural cover, so
-    // don't decode/render PDF pages just for decoration on small devices.
-    if (IS_IOS || IS_SMALL_SCREEN) {
-        return;
-    }
-
     if (thumbnailCache.has("pdf_" + itemId)) {
         const cached = thumbnailCache.get("pdf_" + itemId);
         const ctx = canvas.getContext("2d");
@@ -355,6 +372,7 @@ async function renderPdfCoverToCanvas(canvas, itemId, targetWidth = 440) {
     }
 
     try {
+        await enqueueThumbnailRender(async () => {
         const pdfjs = await getPdfJs();
         const fileUrl = assetUrl(itemId);
         const loadingTask = pdfjs.getDocument({
@@ -380,6 +398,7 @@ async function renderPdfCoverToCanvas(canvas, itemId, targetWidth = 440) {
         img.width = canvas.width;
         img.height = canvas.height;
         thumbnailCache.set("pdf_" + itemId, img);
+        });
     } catch (err) {
         console.warn(`[PDF Cover] Could not render cover for ${itemId}:`, err.message);
     }
@@ -388,13 +407,6 @@ async function renderPdfCoverToCanvas(canvas, itemId, targetWidth = 440) {
 // Capture a video frame for its cover.
 async function renderVideoPosterToCanvas(canvas, itemId, targetWidth = 440) {
     if (!canvas) return;
-
-    // iOS Safari can crash when several large video files are decoded just to
-    // create decorative thumbnails. On small screens, keep the procedural
-    // cover instead and let the user open the actual video from the modal.
-    if (window.matchMedia("(max-width: 768px)").matches) {
-        return;
-    }
 
     const cacheKey = "vid_" + itemId;
 
@@ -413,7 +425,7 @@ async function renderVideoPosterToCanvas(canvas, itemId, targetWidth = 440) {
         return renderVideoPosterToCanvas(canvas, itemId, targetWidth);
     }
 
-    const task = (async () => {
+    const task = enqueueThumbnailRender(async () => {
         try {
             const fileUrl = assetUrl(itemId);
             const video = document.createElement("video");
@@ -460,7 +472,7 @@ async function renderVideoPosterToCanvas(canvas, itemId, targetWidth = 440) {
         } finally {
             thumbnailPromiseCache.delete(cacheKey);
         }
-    })();
+    });
 
     thumbnailPromiseCache.set(cacheKey, task);
     await task;
