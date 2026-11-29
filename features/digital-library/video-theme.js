@@ -8,20 +8,15 @@
         : "https://a5-digital-library-api.thanhnguyenxuan917.workers.dev";
     video.src = workerBase.replace(/\/$/, "") + "/api/v1/theme/video";
 
-    // Fall back to muted playback if the browser blocks audio autoplay.
-    video.defaultMuted = false;
+    // Autoplay must start muted. This is also the safest path for iOS Safari.
+    video.defaultMuted = true;
+    video.muted = true;
 
     const startVideo = async () => {
-        video.muted = false;
         try {
             await video.play();
         } catch {
-            video.muted = true;
-            try {
-                await video.play();
-            } catch {
-                // Playback can wait for a user gesture.
-            }
+            // Playback can wait for a user gesture.
         }
     };
 
