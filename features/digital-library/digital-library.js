@@ -1633,7 +1633,7 @@ async function refreshAccountDiagnostics(user = libraryAuth.currentUser) {
             teacher: "TEACHER",
             project_member: "PROJECT MEMBER",
             viewer: profile.audienceType === "guest" ? "GUEST-VIEWER" : "STUDENT-VIEWER",
-            student: "STUDENT · VIEWER"
+            student: "STUDENT-VIEWER"
         };
         const roleLabel = roleLabels[profile.role] || "VIEWER";
         accountDisplayName.textContent = profile.displayName || user.displayName || user.email;
