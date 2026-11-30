@@ -661,7 +661,7 @@ function renderBookshelf() {
         } else if (category === "video") {
             const videoOverlay = document.createElement("div");
             videoOverlay.className = "video-play-overlay";
-            videoOverlay.innerHTML = '<div class="video-play-badge">▶🎬</div>';
+            videoOverlay.innerHTML = '<div class="video-play-badge">🎬</div>';
             faceFront.append(videoOverlay);
         }
 
