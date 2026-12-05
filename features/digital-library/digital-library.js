@@ -1481,6 +1481,16 @@ publishForm.addEventListener("submit", async event => {
         }
 
         let contentType = String(formData.get("contentType") || "").trim();
+
+        // Keep legacy form values compatible with the Worker enum.
+        // New HTML options already use canonical values; this also protects
+        // against stale cached markup or older clients.
+        const contentTypeAliases = {
+            image: "artwork",
+            other: "digital_product"
+        };
+        contentType = contentTypeAliases[contentType] || contentType;
+
         if (file instanceof File && file.size > 0) {
             const ext = file.name.split(".").pop()?.toLowerCase() || "";
             if (["mp4", "webm", "mov", "m4v"].includes(ext)) {
