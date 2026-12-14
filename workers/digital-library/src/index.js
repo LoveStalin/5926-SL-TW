@@ -52,7 +52,7 @@ async function verifyFirebaseIdToken(request, env) {
 
     const token = match[1];
     const parts = token.split(".");
-    if (parts.length !== 3) throw new HttpError(401, "Firebase ID token không hợp lệ.");
+    if (parts.length !== 3) throw new HttpError(401, "Firebase ID token không đúng.");
 
     let header;
     let claims;
