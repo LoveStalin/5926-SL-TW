@@ -88,9 +88,9 @@
             titleEl.textContent = item.title || "Podcast";
             authorEl.textContent = getAuthors(item);
             descriptionEl.textContent = item.description || "";
-            formatEl.textContent = "PODCAST · " + (format || "AUDIO").toUpperCase();
+            formatEl.textContent = "PODCAST-" + (format || "AUDIO").toUpperCase();
             sizeEl.textContent = formatBytes(Number(asset.sizeBytes || 0));
-            document.title = (item.title || "Podcast") + " · A5 Digital Library";
+            document.title = (item.title || "Podcast") + "-A5 Digital Library";
 
             audio.src = apiBase.replace(/\/$/, "") + "/api/v1/library/" + encodeURIComponent(itemId) + "/file";
             audio.preload = "metadata";
@@ -99,7 +99,7 @@
 
             audio.addEventListener("loadedmetadata", () => {
                 durationEl.textContent = "Thời lượng: " + formatTime(audio.duration);
-                setStatus("Podcast đã sẵn sàng. Nhấn phát để bắt đầu nghe.");
+                setStatus("Podcast đã sẵn sàng.Nhấn phát để bắt đầu nghe.");
                 if ("mediaSession" in navigator) {
                     try {
                         navigator.mediaSession.metadata = new MediaMetadata({
