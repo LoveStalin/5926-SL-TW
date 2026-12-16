@@ -25,6 +25,24 @@ export default {
         error: "发生错误。"
     },
     ui: {
+    
+        "Chọn ngôn ngữ": "选择语言",
+        "Tự động": "自动",
+        "Chưa có file": "暂无文件",
+        "Tài liệu này chưa được upload file đính kèm.": "此资料尚未上传附件。",
+        "Tệp âm thanh số": "音频文件",
+        "Nghe trực tiếp podcast trong thư viện": "在图书馆中直接收听播客",
+        "Tài liệu PDF": "PDF文件",
+        "Bấm \"Mở tài liệu\" để xem đầy đủ.": "点击“打开资料”查看完整内容。",
+        "Không thể tải bản xem trước": "无法加载预览",
+        "Hãy thử lại sau.": "请稍后重试。",
+        "Không thể tải bản xem trước.": "无法加载预览。",
+        "Admin, Teacher và Project Member  có thể tạo tài liệu và upload file trực tiếp lên hệ thống lưu trữ vàvà Firestore // Guests and students temporarily have access to this feature.": "管理员、教师、项目成员、学生和访客均可添加资料并上传文件。",
+        "Ví dụ: Thép đã tôi thế đấy": "例如：钢铁是怎样炼成的",
+        "Mô tả ngắn về nội dung sản phẩm...": "请简要介绍作品内容……",
+        "trending tiktok, lịch sử, đời thường, chữa lành,...": "例如：历史、文学、生活……",
+        "Không có đánh giá nào": "暂无评分"
+    ,
     "Tủ Sách Số của lớp A5": "A5班级数字图书馆",
     "Video giới thiệu thư viện số": "数字图书馆介绍视频",
     "Tri thức là nền móng của sự phát triển": "知识是发展的基石",
