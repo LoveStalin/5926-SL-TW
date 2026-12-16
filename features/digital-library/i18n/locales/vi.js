@@ -25,6 +25,23 @@ export default {
         error: "Đã xảy ra lỗi."
     },
     ui: {
+        "Ngôn ngữ": "Ngôn ngữ",
+        "Xem video": "Xem video",
+        "Nghe": "Nghe",
+        "▣ QR Code": "▣ Mã QR",
+        "TÀI LIỆU": "TÀI LIỆU",
+        "ADMIN": "QUẢN TRỊ VIÊN",
+        "TEACHER": "GIÁO VIÊN",
+        "PROJECT MEMBER": "THÀNH VIÊN DỰ ÁN",
+        "GUEST-VIEWER": "KHÁCH THAM QUAN",
+        "STUDENT-VIEWER": "HỌC SINH",
+        "VIEWER": "NGƯỜI XEM",
+        "SIGNED OUT": "ĐÃ ĐĂNG XUẤT",
+        "Firebase Authentication": "Firebase Authentication",
+        "Email verification": "Xác minh email",
+        "Firestore profile": "Hồ sơ Firestore",
+        "Cloudflare Worker": "Cloudflare Worker",
+        "Role authorization": "Kiểm tra quyền",
     
         "Chọn ngôn ngữ": "Chọn ngôn ngữ",
         "Tự động": "Tự động",
