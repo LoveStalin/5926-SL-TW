@@ -25,6 +25,23 @@ export default {
         error: "Something went wrong."
     },
     ui: {
+        "Ngôn ngữ": "Language",
+        "Xem video": "Watch video",
+        "Nghe": "Listen",
+        "▣ QR Code": "▣ QR code",
+        "TÀI LIỆU": "ITEM",
+        "ADMIN": "ADMIN",
+        "TEACHER": "TEACHER",
+        "PROJECT MEMBER": "PROJECT MEMBER",
+        "GUEST-VIEWER": "GUEST VIEWER",
+        "STUDENT-VIEWER": "STUDENT VIEWER",
+        "VIEWER": "VIEWER",
+        "SIGNED OUT": "SIGNED OUT",
+        "Firebase Authentication": "Firebase sign-in",
+        "Email verification": "Email check",
+        "Firestore profile": "Firestore profile",
+        "Cloudflare Worker": "Cloudflare Worker",
+        "Role authorization": "Access check",
     
         "Chọn ngôn ngữ": "Choose language",
         "Tự động": "Auto",
