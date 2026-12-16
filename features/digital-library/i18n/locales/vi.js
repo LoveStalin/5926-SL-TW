@@ -25,6 +25,12 @@ export default {
         error: "Đã xảy ra lỗi."
     },
     ui: {
+        "Tạm dừng": "Tạm dừng",
+        "Âm hưởng thư viện số": "Âm hưởng thư viện số",
+        "Đang phát · Yên tĩnh": "Đang phát · Yên tĩnh",
+        "Phát": "Phát",
+        "Không gian đọc A5": "Không gian đọc A5",
+        "Bấm để bật âm hưởng": "Bấm để bật âm hưởng",
         "VIDEO (MP4)": "VIDEO (MP4)",
         "PODCAST (MP3)": "PODCAST (MP3)",
         "Video (MP4)": "Video (MP4)",
