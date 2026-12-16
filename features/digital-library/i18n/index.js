@@ -76,141 +76,38 @@ function applyParams(value, params) {
 class LibraryI18n {
     constructor() {
         this.currentLanguage = readSavedLanguage() || detectBrowserLanguage();
-        this.textNodes = new WeakMap();
-        this.attributes = new WeakMap();
-        this.observer = null;
         this.updateDocumentLanguage();
     }
 
-    get language() {
-        return this.currentLanguage;
-    }
-
-    get availableLanguages() {
-        return SUPPORTED_LANGUAGES;
-    }
+    get language() { return this.currentLanguage; }
+    get availableLanguages() { return SUPPORTED_LANGUAGES; }
 
     t(key, params = {}) {
         const currentValue = getValue(LOCALES[this.currentLanguage], key);
         const fallbackValue = getValue(LOCALES[DEFAULT_LANGUAGE], key);
-        const value = currentValue ?? fallbackValue ?? key;
-        return applyParams(value, params);
+        return applyParams(currentValue ?? fallbackValue ?? key, params);
     }
 
-    get languageMode() {
-        return readSavedLanguage() ? this.currentLanguage : "auto";
-    }
+    get languageMode() { return readSavedLanguage() ? this.currentLanguage : "auto"; }
 
-    translateText(source) {
-        const current = LOCALES[this.currentLanguage]?.ui || {};
-        const fallback = LOCALES[DEFAULT_LANGUAGE]?.ui || {};
-        const dictionaryValue = current[source] ?? fallback[source];
-        if (dictionaryValue !== undefined) return dictionaryValue;
-
-        let match = source.match(/^Tác phẩm (\d+ \/ \d+)$/);
-        if (match) return this.currentLanguage === "en" ? `Item ${match[1]}` : this.currentLanguage === "zh-CN" ? `作品 ${match[1]}` : source;
-        match = source.match(/^Đang hiển thị (\d+) tài liệu từ cơ sở dữ liệu\.$/);
-        if (match) return this.currentLanguage === "en" ? `Showing ${match[1]} items from the database.` : this.currentLanguage === "zh-CN" ? `正在显示数据库中的 ${match[1]} 项资料。` : source;
-        match = source.match(/^(\d+(?:\.\d+)?)\/5 · (\d+) đánh giá$/);
-        if (match) return this.currentLanguage === "en" ? `${match[1]}/5 · ${match[2]} ratings` : this.currentLanguage === "zh-CN" ? `${match[1]}/5 · ${match[2]}条评分` : source;
-        match = source.match(/^Đã lưu đánh giá (\d)\/5 sao\.$/);
-        if (match) return this.currentLanguage === "en" ? `Rating saved: ${match[1]}/5 stars.` : this.currentLanguage === "zh-CN" ? `评分已保存：${match[1]}/5星。` : source;
-        match = source.match(/^Bạn đã đánh giá (\d)\/5 sao\. Có thể chọn lại đánh giá-ấn lại thôi\.$/);
-        if (match) return this.currentLanguage === "en" ? `You rated this item ${match[1]}/5. You can change your rating.` : this.currentLanguage === "zh-CN" ? `您已评为${match[1]}/5星，可以重新评分。` : source;
-        match = source.match(/^Đang tải (.+) \(([\d.]+) MB\) lên thư viện\.\.\.$/);
-        if (match) return this.currentLanguage === "en" ? `Uploading ${match[1]} (${match[2]} MB) to the library...` : this.currentLanguage === "zh-CN" ? `正在上传 ${match[1]}（${match[2]} MB）到图书馆……` : source;
-        match = source.match(/^Xóa tài liệu này khỏi database\?\n\n([\s\S]+)\n\nFile và metadata sẽ bị xóa vĩnh viễn khỏi Backblaze B2 và Firestore Database\(đối với dev mode\)\.$/);
-        if (match) return this.currentLanguage === "en" ? `Delete this item from the database?\n\n${match[1]}\n\nThe file and its details will be deleted for good.` : this.currentLanguage === "zh-CN" ? `确定从数据库中删除此资料吗？\n\n${match[1]}\n\n文件及相关信息将被永久删除。` : source;
-        return source;
-    }
-
-    translatePage() {
-        if (typeof document === "undefined" || !document.documentElement) return;
-
-        const excluded = [
-            "#spotlightTitle", "#spotlightAuthor", "#spotlightCategory", "#spotlightDescription",
-            "#itemModalTitle", "#itemModalDescription", "#qrTargetUrl",
-            "#accountDisplayName", "#accountEmail", "#publishFileName",
-            "#libraryGrid .book-card h3", "#libraryGrid .book-card-body > p",
-            "#shelfTrack .cover-title", "#shelfTrack .cover-author",
-            "#shelfTrack .spine-title-vertical", ".cover-title", ".cover-author",
-            ".spine-title-vertical"
-        ].join(",");
-
-        const translateNode = node => {
-            if (!node || !node.parentElement || node.parentElement.closest(excluded)) return;
-            const currentText = node.nodeValue;
-            const state = this.textNodes.get(node);
-            if (!state || currentText !== state.last) {
-                this.textNodes.set(node, { source: currentText, last: currentText });
-            }
-            const record = this.textNodes.get(node);
-            const translated = this.translateText(record.source.trim());
-            const leading = record.source.match(/^\s*/)?.[0] || "";
-            const trailing = record.source.match(/\s*$/)?.[0] || "";
-            const next = translated === record.source.trim()
-                ? record.source
-                : leading + translated + trailing;
-            if (node.nodeValue !== next) {
-                record.last = next;
-                node.nodeValue = next;
-            } else {
-                record.last = next;
-            }
-        };
-
-        const translateAttributes = element => {
-            if (element.closest?.(excluded)) return;
-            for (const name of ["placeholder", "aria-label", "title", "alt"]) {
-                if (!element.hasAttribute(name)) continue;
-                const currentValue = element.getAttribute(name);
-                let records = this.attributes.get(element);
-                if (!records) {
-                    records = new Map();
-                    this.attributes.set(element, records);
-                }
-                let record = records.get(name);
-                if (!record || currentValue !== record.last) {
-                    record = { source: currentValue, last: currentValue };
-                    records.set(name, record);
-                }
-                const next = this.translateText(record.source);
-                if (currentValue !== next) element.setAttribute(name, next);
-                record.last = next;
-            }
-        };
-
-        const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
-        let node;
-        while ((node = walker.nextNode())) translateNode(node);
-        document.querySelectorAll("*").forEach(translateAttributes);
-
-        if (this.observer) this.observer.disconnect();
-        if (!this.observer) {
-            this.observer = new MutationObserver(records => {
-                for (const record of records) {
-                    if (record.type === "characterData") {
-                        translateNode(record.target);
-                    } else {
-                        record.addedNodes?.forEach(added => {
-                            if (added.nodeType === Node.TEXT_NODE) translateNode(added);
-                            else if (added.nodeType === Node.ELEMENT_NODE) {
-                                const childWalker = document.createTreeWalker(added, NodeFilter.SHOW_TEXT);
-                                let child;
-                                while ((child = childWalker.nextNode())) translateNode(child);
-                                translateAttributes(added);
-                                added.querySelectorAll?.("*").forEach(translateAttributes);
-                            }
-                        });
-                        if (record.type === "attributes") translateAttributes(record.target);
-                    }
-                }
+    // Only translate elements explicitly marked in HTML. No text-node scanning or DOM observer.
+    translatePage(root = document) {
+        if (typeof document === "undefined" || !root) return;
+        root.querySelectorAll?.("[data-i18n]").forEach(element => {
+            const value = this.t(element.dataset.i18n);
+            if (element.textContent !== value) element.textContent = value;
+        });
+        const bindings = [
+            ["data-i18n-placeholder", "placeholder"],
+            ["data-i18n-aria", "aria-label"],
+            ["data-i18n-title", "title"],
+            ["data-i18n-alt", "alt"]
+        ];
+        for (const [dataName, attrName] of bindings) {
+            root.querySelectorAll?.(`[${dataName}]`).forEach(element => {
+                element.setAttribute(attrName, this.t(element.getAttribute(dataName)));
             });
         }
-        this.observer.observe(document.documentElement, {
-            subtree: true, childList: true, characterData: true, attributes: true,
-            attributeFilter: ["placeholder", "aria-label", "title", "alt"]
-        });
     }
 
     setLanguage(language) {
