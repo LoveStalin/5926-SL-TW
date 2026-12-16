@@ -39,14 +39,12 @@
 html {
     scroll-behavior: smooth;
     text-size-adjust: 100%;
-    -webkit-overflow-scrolling: touch;
 }
 
 body {
     margin: 0;
     min-height: 100vh;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
+    overflow-x: clip;
     font-family: var(--font-sans);
     background-color: var(--bg);
     background-image: 
@@ -686,6 +684,7 @@ button {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     max-width: 100%;
     overflow-x: auto;
+    overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
 }
 
@@ -858,7 +857,7 @@ button {
     min-height: 380px;
     padding: 20px 40px 40px;
     overflow-x: auto;
-    overflow-y: visible;
+    overflow-y: hidden;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -2695,27 +2694,7 @@ button {
         overscroll-behavior-y: auto;
     }
 
-    body {
-        overscroll-behavior-y: auto;
-        touch-action: pan-y;
-    }
-
-    .topbar,
-    .page-shell,
-    .hero,
-    .bookshelf-section,
-    .library-section,
-    .auth-section,
-    .site-footer {
-        touch-action: pan-y;
-    }
-
-    .shelf-stage-container {
-        touch-action: pan-y;
-    }
-
     .shelf-track {
-        touch-action: pan-x pan-y;
         overscroll-behavior-x: contain;
         overscroll-behavior-y: auto;
         scroll-behavior: auto;
@@ -2776,7 +2755,7 @@ button {
     html, body {
         width: 100%;
         max-width: 100%;
-        overflow-x: hidden;
+        overflow-x: clip;
     }
 
     .page-shell {
