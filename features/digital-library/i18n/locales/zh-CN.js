@@ -25,6 +25,23 @@ export default {
         error: "发生错误。"
     },
     ui: {
+        "Ngôn ngữ": "语言",
+        "Xem video": "观看视频",
+        "Nghe": "收听",
+        "▣ QR Code": "▣ 二维码",
+        "TÀI LIỆU": "资料",
+        "ADMIN": "管理员",
+        "TEACHER": "教师",
+        "PROJECT MEMBER": "项目成员",
+        "GUEST-VIEWER": "访客",
+        "STUDENT-VIEWER": "学生",
+        "VIEWER": "访客模式",
+        "SIGNED OUT": "已退出登录",
+        "Firebase Authentication": "Firebase身份验证",
+        "Email verification": "邮箱验证",
+        "Firestore profile": "Firestore账户资料",
+        "Cloudflare Worker": "Cloudflare Worker",
+        "Role authorization": "权限验证",
     
         "Chọn ngôn ngữ": "选择语言",
         "Tự động": "自动",
