@@ -35,7 +35,7 @@ export default {
         "tu-dong": "Tự động",
         "tieng-viet": "Tiếng Việt",
         "english": "English",
-        "language-simplified-chinese": "简体中文",
+        "chinese": "简体中文",
         "ke-sach": "Kệ sách",
         "tim-kiem-sach-va-cac-san-pham": "⊞ Tìm kiếm sách và các sản phẩm",
         "tai-khoan": "Tài khoản",

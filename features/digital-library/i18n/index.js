@@ -77,6 +77,7 @@ class LibraryI18n {
     constructor() {
         this.currentLanguage = readSavedLanguage() || detectBrowserLanguage();
         this.updateDocumentLanguage();
+        this.updateDocumentTitle();
     }
 
     get language() { return this.currentLanguage; }
@@ -130,6 +131,7 @@ class LibraryI18n {
         }
 
         this.updateDocumentLanguage();
+        this.updateDocumentTitle();
         this.translatePage();
         this.notifyLanguageChange();
         return this.currentLanguage;
@@ -144,6 +146,7 @@ class LibraryI18n {
 
         this.currentLanguage = detectBrowserLanguage();
         this.updateDocumentLanguage();
+        this.updateDocumentTitle();
         this.translatePage();
         this.notifyLanguageChange();
         return this.currentLanguage;
@@ -152,6 +155,12 @@ class LibraryI18n {
     updateDocumentLanguage() {
         if (typeof document !== "undefined") {
             document.documentElement.lang = this.currentLanguage;
+        }
+    }
+
+    updateDocumentTitle() {
+        if (typeof document !== "undefined") {
+            document.title = this.t("interface.tu-sach-so-cua-lop-a5");
         }
     }
 
