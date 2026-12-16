@@ -63,7 +63,8 @@
             return;
         }
 
-        const itemUrl = "./digital-library.html?item=" + encodeURIComponent(itemId);
+        const itemUrl = "./digital-library.html?item=" + encodeURIComponent(itemId) +
+            (params.get("api") === "local" ? "&api=local" : "");
         backLink.href = itemUrl;
         itemLink.href = itemUrl;
 
