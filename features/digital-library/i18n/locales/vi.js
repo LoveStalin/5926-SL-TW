@@ -25,6 +25,25 @@ export default {
         error: "Đã xảy ra lỗi."
     },
     ui: {
+    
+        "Chọn ngôn ngữ": "Chọn ngôn ngữ",
+        "Tự động": "Tự động",
+        "Chưa có file": "Chưa có file",
+        "Tài liệu này chưa được upload file đính kèm.": "Tài liệu này chưa có file đính kèm.",
+        "Tệp âm thanh số": "Tệp âm thanh số",
+        "Nghe trực tiếp podcast trong thư viện": "Nghe podcast trực tiếp trong thư viện",
+        "Tài liệu PDF": "Tài liệu PDF",
+        "Bấm \"Mở tài liệu\" để xem đầy đủ.": "Bấm \"Mở tài liệu\" để xem đầy đủ.",
+        "Không thể tải bản xem trước": "Không thể tải bản xem trước",
+        "Hãy thử lại sau.": "Vui lòng thử lại sau.",
+        "Không thể tải bản xem trước.": "Không thể tải bản xem trước.",
+        "Admin, Teacher và Project Member  có thể tạo tài liệu và upload file trực tiếp lên hệ thống lưu trữ vàvà Firestore // Guests and students temporarily have access to this feature.": "Admin, Teacher, Project Member, học sinh và khách tham quan có thể tạo tài liệu và tải file lên thư viện.",
+        "Ví dụ: Thép đã tôi thế đấy": "Ví dụ: Thép đã tôi thế đấy",
+        "Mô tả ngắn về nội dung sản phẩm...": "Mô tả ngắn về nội dung sản phẩm...",
+        "trending tiktok, lịch sử, đời thường, chữa lành,...": "Ví dụ: lịch sử, văn học, đời sống...",
+        "Không có đánh giá nào": "Chưa có đánh giá nào",
+        "Không thể tải thông tin tài liệu.": "Không thể tải thông tin tài liệu."
+    ,
     "Tủ Sách Số của lớp A5": "Tủ Sách Số của lớp A5",
     "Video giới thiệu thư viện số": "Video giới thiệu thư viện số",
     "Tri thức là nền móng của sự phát triển": "Tri thức là nền móng của sự phát triển",
