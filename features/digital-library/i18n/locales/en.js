@@ -25,6 +25,24 @@ export default {
         error: "Something went wrong."
     },
     ui: {
+    
+        "Chọn ngôn ngữ": "Choose language",
+        "Tự động": "Auto",
+        "Chưa có file": "No file yet",
+        "Tài liệu này chưa được upload file đính kèm.": "No file has been added to this item.",
+        "Tệp âm thanh số": "Audio file",
+        "Nghe trực tiếp podcast trong thư viện": "Play this podcast in the library",
+        "Tài liệu PDF": "PDF file",
+        "Bấm \"Mở tài liệu\" để xem đầy đủ.": "Click \"Open item\" to see the full file.",
+        "Không thể tải bản xem trước": "Could not load the preview",
+        "Hãy thử lại sau.": "Please try again later.",
+        "Không thể tải bản xem trước.": "Could not load the preview.",
+        "Admin, Teacher và Project Member  có thể tạo tài liệu và upload file trực tiếp lên hệ thống lưu trữ vàvà Firestore // Guests and students temporarily have access to this feature.": "Admins, teachers, project members, students and guests can add items and upload files.",
+        "Ví dụ: Thép đã tôi thế đấy": "Example: The Old Man and the Sea",
+        "Mô tả ngắn về nội dung sản phẩm...": "Write a short description...",
+        "trending tiktok, lịch sử, đời thường, chữa lành,...": "Example: history, books, daily life...",
+        "Không có đánh giá nào": "No ratings yet"
+    ,
     "Tủ Sách Số của lớp A5": "A5 Digital Library",
     "Video giới thiệu thư viện số": "Digital Library intro video",
     "Tri thức là nền móng của sự phát triển": "Knowledge helps us grow",
