@@ -1,5 +1,5 @@
 import { libraryAuth, libraryDb } from "./firebase.js";
-import { i18n, setLanguage, getLanguage, getLanguageMode } from "./i18n/index.js";
+import { i18n, setLanguage, getLanguageMode } from "./i18n/index.js";
 import QRCode from "https://cdn.jsdelivr.net/npm/qrcode@1.5.4/+esm";
 import {
     createUserWithEmailAndPassword,
