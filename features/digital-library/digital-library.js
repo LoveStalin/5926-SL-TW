@@ -1,4 +1,5 @@
 import { libraryAuth, libraryDb } from "./firebase.js";
+import { i18n, setLanguage, getLanguage, getLanguageMode } from "./i18n/index.js";
 import QRCode from "https://cdn.jsdelivr.net/npm/qrcode@1.5.4/+esm";
 import {
     createUserWithEmailAndPassword,
@@ -1938,5 +1939,14 @@ function escapeHtml(str) {
         .replace(/'/g, "&#039;");
 }
 
+const languageSwitcher = document.getElementById("languageSwitcher");
+if (languageSwitcher) {
+    languageSwitcher.value = getLanguageMode();
+    languageSwitcher.addEventListener("change", event => {
+        setLanguage(event.target.value);
+    });
+}
+
+i18n.translatePage();
 createAmbientParticles();
 loadPublishedItems();
