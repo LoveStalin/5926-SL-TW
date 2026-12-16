@@ -76,6 +76,9 @@ function applyParams(value, params) {
 class LibraryI18n {
     constructor() {
         this.currentLanguage = readSavedLanguage() || detectBrowserLanguage();
+        this.textNodes = new WeakMap();
+        this.attributes = new WeakMap();
+        this.observer = null;
         this.updateDocumentLanguage();
     }
 
@@ -91,8 +94,104 @@ class LibraryI18n {
         const currentValue = getValue(LOCALES[this.currentLanguage], key);
         const fallbackValue = getValue(LOCALES[DEFAULT_LANGUAGE], key);
         const value = currentValue ?? fallbackValue ?? key;
-
         return applyParams(value, params);
+    }
+
+    get languageMode() {
+        return readSavedLanguage() ? this.currentLanguage : "auto";
+    }
+
+    translateText(source) {
+        const current = LOCALES[this.currentLanguage]?.ui || {};
+        const fallback = LOCALES[DEFAULT_LANGUAGE]?.ui || {};
+        return current[source] ?? fallback[source] ?? source;
+    }
+
+    translatePage() {
+        if (typeof document === "undefined" || !document.documentElement) return;
+
+        const excluded = [
+            "#spotlightTitle", "#spotlightAuthor", "#spotlightCategory", "#spotlightDescription",
+            "#itemModalTitle", "#itemModalDescription", "#itemMetadata", "#qrTargetUrl",
+            "#accountDisplayName", "#accountEmail", "#publishFileName", "#libraryGrid",
+            "#shelfTrack", ".book-card", ".shelf-book", ".cover-title", ".cover-author",
+            ".spine-title-vertical"
+        ].join(",");
+
+        const translateNode = node => {
+            if (!node || !node.parentElement || node.parentElement.closest(excluded)) return;
+            const currentText = node.nodeValue;
+            const state = this.textNodes.get(node);
+            if (!state || currentText !== state.last) {
+                this.textNodes.set(node, { source: currentText, last: currentText });
+            }
+            const record = this.textNodes.get(node);
+            const translated = this.translateText(record.source.trim());
+            const leading = record.source.match(/^\s*/)?.[0] || "";
+            const trailing = record.source.match(/\s*$/)?.[0] || "";
+            const next = translated === record.source.trim()
+                ? record.source
+                : leading + translated + trailing;
+            if (node.nodeValue !== next) {
+                record.last = next;
+                node.nodeValue = next;
+            } else {
+                record.last = next;
+            }
+        };
+
+        const translateAttributes = element => {
+            if (element.closest?.(excluded)) return;
+            for (const name of ["placeholder", "aria-label", "title", "alt"]) {
+                if (!element.hasAttribute(name)) continue;
+                const currentValue = element.getAttribute(name);
+                let records = this.attributes.get(element);
+                if (!records) {
+                    records = new Map();
+                    this.attributes.set(element, records);
+                }
+                let record = records.get(name);
+                if (!record || currentValue !== record.last) {
+                    record = { source: currentValue, last: currentValue };
+                    records.set(name, record);
+                }
+                const next = this.translateText(record.source);
+                if (currentValue !== next) element.setAttribute(name, next);
+                record.last = next;
+            }
+        };
+
+        const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) translateNode(node);
+        document.querySelectorAll("*").forEach(translateAttributes);
+
+        if (this.observer) this.observer.disconnect();
+        if (!this.observer) {
+            this.observer = new MutationObserver(records => {
+                for (const record of records) {
+                    if (record.type === "characterData") {
+                        translateNode(record.target);
+                    } else {
+                        record.addedNodes?.forEach(added => {
+                            if (added.nodeType === Node.TEXT_NODE) translateNode(added);
+                            else if (added.nodeType === Node.ELEMENT_NODE) {
+                                const childWalker = document.createTreeWalker(added, NodeFilter.SHOW_TEXT);
+                                let child;
+                                while ((child = childWalker.nextNode())) translateNode(child);
+                                translateAttributes(added);
+                                added.querySelectorAll?.("*").forEach(translateAttributes);
+                            }
+                        });
+                        if (record.type === "attributes") translateAttributes(record.target);
+                    }
+                }
+            });
+        }
+        this.observer.observe(document.documentElement, {
+            subtree: true, childList: true, characterData: true, attributes: true,
+            attributeFilter: ["placeholder", "aria-label", "title", "alt"]
+        });
     }
 
     setLanguage(language) {
@@ -115,6 +214,7 @@ class LibraryI18n {
         }
 
         this.updateDocumentLanguage();
+        this.translatePage();
         this.notifyLanguageChange();
         return this.currentLanguage;
     }
@@ -128,6 +228,7 @@ class LibraryI18n {
 
         this.currentLanguage = detectBrowserLanguage();
         this.updateDocumentLanguage();
+        this.translatePage();
         this.notifyLanguageChange();
         return this.currentLanguage;
     }
@@ -160,4 +261,6 @@ export const t = (key, params) => i18n.t(key, params);
 export const setLanguage = (language) => i18n.setLanguage(language);
 export const clearLanguagePreference = () => i18n.clearLanguagePreference();
 export const getLanguage = () => i18n.language;
+export const getLanguageMode = () => i18n.languageMode;
+export const translatePage = () => i18n.translatePage();
 export const getAvailableLanguages = () => i18n.availableLanguages;
