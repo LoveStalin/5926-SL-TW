@@ -25,6 +25,12 @@ export default {
         error: "Something went wrong."
     },
     ui: {
+        "Tạm dừng": "Pause",
+        "Âm hưởng thư viện số": "Library sounds",
+        "Đang phát · Yên tĩnh": "Playing · Calm",
+        "Phát": "Play",
+        "Không gian đọc A5": "A5 Reading Space",
+        "Bấm để bật âm hưởng": "Click to play the sounds",
         "VIDEO (MP4)": "VIDEO (MP4)",
         "PODCAST (MP3)": "PODCAST (MP3)",
         "Video (MP4)": "Video (MP4)",
