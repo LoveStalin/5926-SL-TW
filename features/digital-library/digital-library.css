@@ -2865,3 +2865,35 @@ button {
         height: 175px;
     }
 }
+
+
+/* Language picker */
+.language-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-right: 8px;
+    color: var(--muted, #a8b3aa);
+    font-size: 12px;
+    white-space: nowrap;
+}
+.language-switcher select {
+    max-width: 126px;
+    min-height: 34px;
+    padding: 6px 26px 6px 10px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 999px;
+    color: inherit;
+    background: rgba(255,255,255,.06);
+    font: inherit;
+    cursor: pointer;
+}
+.language-switcher select:focus-visible {
+    outline: 2px solid var(--accent, #9bc7a7);
+    outline-offset: 2px;
+}
+@media (max-width: 760px) {
+    .language-switcher { margin: 0 8px 0 0; }
+    .language-switcher-label { display: none; }
+    .language-switcher select { max-width: 112px; }
+}

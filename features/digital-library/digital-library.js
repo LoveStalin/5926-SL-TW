@@ -1,4 +1,5 @@
 import { libraryAuth, libraryDb } from "./firebase.js";
+import { i18n, setLanguage, getLanguageMode } from "./i18n/index.js";
 import QRCode from "https://cdn.jsdelivr.net/npm/qrcode@1.5.4/+esm";
 import {
     createUserWithEmailAndPassword,
@@ -738,13 +739,13 @@ function navigateShelf(dir) {
 
 function updateSpotlight(item) {
     if (!item) {
-        if (spotlightTitle) spotlightTitle.textContent = "Thư viện chưa có tác phẩm nào";
+        if (spotlightTitle) spotlightTitle.textContent = i18n.t("interface.thu-vien-chua-co-tac-pham-nao");
         if (spotlightCategoryBadge) spotlightCategoryBadge.textContent = "TRỐNG";
         if (spotlightFormatBadge) spotlightFormatBadge.textContent = "—";
         if (spotlightYearBadge) spotlightYearBadge.textContent = "—";
         if (spotlightAuthor) spotlightAuthor.textContent = "—";
         if (spotlightCategory) spotlightCategory.textContent = "—";
-        if (spotlightDescription) spotlightDescription.textContent = "Hiện chưa có tác phẩm nào trong mục này.";
+        if (spotlightDescription) spotlightDescription.textContent = i18n.t("interface.hien-chua-co-tac-pham-nao-trong-muc-nay");
         if (spotlightRatingStars) spotlightRatingStars.textContent = "☆☆☆☆☆";
         if (spotlightRatingSummary) spotlightRatingSummary.textContent = "Chưa có đánh giá";
         if (spotlightOpenBtn) spotlightOpenBtn.disabled = true;
@@ -768,15 +769,15 @@ function updateSpotlight(item) {
     if (spotlightCategoryBadge) spotlightCategoryBadge.textContent = catLabels[category] || "TÀI LIỆU";
     if (spotlightFormatBadge) spotlightFormatBadge.textContent = formatLabel;
     if (spotlightYearBadge) spotlightYearBadge.textContent = item.year || "2026";
-    if (spotlightAuthor) spotlightAuthor.textContent = Array.isArray(item.authors) && item.authors.length ? item.authors.join(", ") : "Tập thể A5-K68";
-    if (spotlightCategory) spotlightCategory.textContent = item.categoryId || "Chung";
-    if (spotlightDescription) spotlightDescription.textContent = item.description || "Không có mô tả cho tác phẩm này.";
+    if (spotlightAuthor) spotlightAuthor.textContent = Array.isArray(item.authors) && item.authors.length ? item.authors.join(", ") : i18n.t("interface.tap-the-a5-k68");
+    if (spotlightCategory) spotlightCategory.textContent = item.categoryId || i18n.t("interface.chung");
+    if (spotlightDescription) spotlightDescription.textContent = item.description || i18n.t("interface.khong-co-mo-ta-cho-tac-pham-nay");
     if (shelfCounter) shelfCounter.textContent = `Tác phẩm ${String(activeShelfIndex + 1).padStart(2, "0")} / ${String(filteredLibraryItems.length).padStart(2, "0")}`;
 
     if (spotlightOpenBtn) {
         spotlightOpenBtn.disabled = false;
         if (category === "video") {
-            spotlightOpenBtn.textContent = "Xem video / Mở file";
+            spotlightOpenBtn.textContent = i18n.t("interface.xem-video-mo-file");
         } else if (category === "podcast") {
             spotlightOpenBtn.innerHTML = "<span>Nghe podcast / Mở file</span>";
         } else {
@@ -907,7 +908,7 @@ function renderCollectionGrid() {
     libraryGrid.replaceChildren();
 
     if (filteredLibraryItems.length === 0) {
-        if (libraryStatus) libraryStatus.textContent = "Không có tài liệu nào trong cơ sở dữ liệu phù hợp bộ lọc.";
+        if (libraryStatus) libraryStatus.textContent = i18n.t("interface.khong-co-tai-lieu-nao-trong-co-so-du-lieu-phu-hop-bo-loc");
         return;
     }
 
@@ -954,10 +955,10 @@ function renderCollectionGrid() {
         type.textContent = typeLabel;
 
         const title = document.createElement("h3");
-        title.textContent = item.title || "Tài liệu chưa có tiêu đề";
+        title.textContent = item.title || i18n.t("interface.tai-lieu-chua-co-tieu-de");
 
         const description = document.createElement("p");
-        description.textContent = item.description || "Chưa có mô tả.";
+        description.textContent = item.description || i18n.t("interface.chua-co-mo-ta");
 
         const cardActions = document.createElement("div");
         cardActions.className = "book-card-actions";
@@ -965,7 +966,7 @@ function renderCollectionGrid() {
         const openBtn = document.createElement("button");
         openBtn.type = "button";
         openBtn.className = "primary-button qr-card-button";
-        openBtn.textContent = category === "video" ? "Xem video" : category === "podcast" ? "Nghe" : "Mở đọc";
+        openBtn.textContent = category === "video" ? "Xem video" : category === "podcast" ? "Nghe" : i18n.t("interface.mo-doc");
         openBtn.addEventListener("click", event => {
             event.preventDefault();
             event.stopPropagation();
@@ -991,8 +992,8 @@ function renderCollectionGrid() {
             const deleteButton = document.createElement("button");
             deleteButton.type = "button";
             deleteButton.className = "delete-book-button";
-            deleteButton.setAttribute("aria-label", "Xóa tài liệu");
-            deleteButton.title = "Xóa tài liệu";
+            deleteButton.setAttribute("aria-label", i18n.t("interface.xoa-tai-lieu"));
+            deleteButton.title = i18n.t("interface.xoa-tai-lieu");
             deleteButton.textContent = "×";
 
             deleteButton.addEventListener("click", async event => {
@@ -1055,7 +1056,7 @@ function renderCollectionGrid() {
 
 async function loadItemRating(itemId) {
     itemRatingStatus.textContent = "";
-    itemRatingSummary.textContent = "Đang tải...";
+    itemRatingSummary.textContent = i18n.t("interface.ang-tai");
     paintRatingStars(0);
 
     const reviewsRef = collection(libraryDb, "libraryItems", itemId, "ratings");
@@ -1078,7 +1079,7 @@ async function loadItemRating(itemId) {
     paintRatingStars(myRating);
 
     if (!currentUser) {
-        itemRatingStatus.textContent = "Đăng nhập bằng tài khoản Học sinh/Khách tham quan đi để đánh giá.";
+        itemRatingStatus.textContent = i18n.t("interface.ang-nhap-bang-tai-khoan-hoc-sinh-khach-tham-quan-di-de-danh-gia");
         itemRatingStars.forEach(button => button.disabled = true);
         return;
     }
@@ -1093,23 +1094,23 @@ async function loadItemRating(itemId) {
     itemRatingStars.forEach(button => button.disabled = !canRate);
 
     if (!canRate) {
-        itemRatingStatus.textContent = "Chỉ tài khoản Học sinh hoặc Khách tham quan mới có thể đánh giá.";
+        itemRatingStatus.textContent = i18n.t("interface.chi-tai-khoan-hoc-sinh-hoac-khach-tham-quan-moi-co-the-danh-gia");
     } else if (myRating) {
         itemRatingStatus.textContent = "Bạn đã đánh giá " + myRating + "/5 sao. Có thể chọn lại đánh giá-ấn lại thôi.";
     } else {
-        itemRatingStatus.textContent = "Chọn số sao để đánh giá.";
+        itemRatingStatus.textContent = i18n.t("interface.chon-so-sao-de-danh-gia");
     }
 }
 
 async function saveItemRating(itemId, rating) {
     const user = libraryAuth.currentUser;
     if (!user) {
-        itemRatingStatus.textContent = "Vui lòng đăng nhập để đánh giá.";
+        itemRatingStatus.textContent = i18n.t("interface.vui-long-dang-nhap-de-danh-gia");
         return;
     }
 
     itemRatingStars.forEach(button => button.disabled = true);
-    itemRatingStatus.textContent = "Đang lưu đánh giá...";
+    itemRatingStatus.textContent = i18n.t("interface.ang-luu-danh-gia");
 
     try {
         const ratingRef = doc(libraryDb, "libraryItems", itemId, "ratings", user.uid);
@@ -1124,7 +1125,7 @@ async function saveItemRating(itemId, rating) {
         await fetchSpotlightRating(itemId);
     } catch (error) {
         console.error("Digital Library rating:", error);
-        itemRatingStatus.textContent = "Không thể lưu đánh giá. Kiểm tra quyền tài khoản và thử lại.";
+        itemRatingStatus.textContent = i18n.t("interface.khong-the-luu-danh-gia-kiem-tra-quyen-tai-khoan-va-thu-lai");
         itemRatingStars.forEach(button => button.disabled = false);
     }
 }
@@ -1190,7 +1191,7 @@ async function renderItemPreview(itemId, item, assets) {
         canvas.className = "pdf-first-page";
         itemPreview.append(canvas);
         appendMetadata("Dung lượng", formatBytes(asset.sizeBytes));
-        appendMetadata("Trang", "Đang tải...");
+        appendMetadata("Trang", i18n.t("interface.ang-tai"));
 
         try {
             const pdfjs = await getPdfJs();
@@ -1239,8 +1240,8 @@ async function openItemModal(itemId) {
     activeItemId = itemId;
     itemModal.hidden = false;
     document.body.classList.add("modal-open");
-    itemModalType.textContent = "ĐANG TẢI TÀI LIỆU";
-    itemModalTitle.textContent = "Đang tải...";
+    itemModalType.textContent = i18n.t("interface.ang-tai-tai-lieu");
+    itemModalTitle.textContent = i18n.t("interface.ang-tai");
     itemModalDescription.textContent = "";
     itemMetadata.replaceChildren();
     itemPreview.innerHTML = '<div class="preview-loading">Đang tải bản xem trước...</div>';
@@ -1256,7 +1257,7 @@ async function openItemModal(itemId) {
             { headers: { accept: "application/json" } }
         );
         const data = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(data.error || "Không thể tải thông tin tài liệu.");
+        if (!response.ok) throw new Error(data.error || i18n.t("interface.khong-the-tai-thong-tin-tai-lieu"));
 
         const item = data.item || {};
         const assets = Array.isArray(data.assets) ? data.assets : [];
@@ -1265,7 +1266,7 @@ async function openItemModal(itemId) {
 
         itemModalType.textContent = String(item.contentType || item.type || "TÀI LIỆU SỐ").toUpperCase();
         itemModalTitle.textContent = item.title || "Tài liệu";
-        itemModalDescription.textContent = item.description || "Chưa có mô tả.";
+        itemModalDescription.textContent = item.description || i18n.t("interface.chua-co-mo-ta");
         appendMetadata("Thể loại", item.categoryId || item.contentType || item.type || "—");
         if (Array.isArray(item.authors) && item.authors.length) appendMetadata("Tác giả", item.authors.join(", "));
         if (item.language) appendMetadata("Ngôn ngữ", item.language.toUpperCase());
@@ -1303,7 +1304,7 @@ async function openItemModal(itemId) {
         await renderItemPreview(itemId, item, assets);
         await loadItemRating(itemId);
     } catch (error) {
-        itemModalStatus.textContent = error.message || "Không thể tải thông tin tài liệu.";
+        itemModalStatus.textContent = error.message || i18n.t("interface.khong-the-tai-thong-tin-tai-lieu");
         itemPreview.innerHTML = '<div class="preview-placeholder"><strong>Không thể tải bản xem trước</strong><small>Hãy thử lại sau.</small></div>';
     }
 }
@@ -1344,9 +1345,9 @@ document.addEventListener("keydown", event => {
 qrCopyButton.addEventListener("click", async () => {
     try {
         await navigator.clipboard.writeText(qrTargetUrl.textContent);
-        itemModalStatus.textContent = "Đã sao chép liên kết tài liệu.";
+        itemModalStatus.textContent = i18n.t("interface.a-sao-chep-lien-ket-tai-lieu");
     } catch {
-        itemModalStatus.textContent = "Không thể sao chép tự động. Hãy sao chép liên kết bên trên.";
+        itemModalStatus.textContent = i18n.t("interface.khong-the-sao-chep-tu-dong-hay-sao-chep-lien-ket-ben-tren");
     }
 });
 
@@ -1362,7 +1363,7 @@ function setAuthMode(mode) {
     modeButtons.forEach(button => {
         button.classList.toggle("active", button.dataset.mode === mode);
     });
-    authSubmit.textContent = mode === "login" ? "Đăng nhập" : "Tạo tài khoản";
+    authSubmit.textContent = mode === "login" ? "Đăng nhập" : i18n.t("interface.tao-tai-khoan");
     authPassword.autocomplete = mode === "login" ? "current-password" : "new-password";
     authStatus.textContent = "";
 }
@@ -1408,7 +1409,7 @@ function addDiagnosticValue(label, value) {
 async function chooseAudience(audienceType) {
     if (!["guest", "student"].includes(audienceType)) return;
     audienceButtons.forEach(button => button.disabled = true);
-    audienceStatus.textContent = "Đang lưu lựa chọn...";
+    audienceStatus.textContent = i18n.t("interface.ang-luu-lua-chon");
     try {
         const user = libraryAuth.currentUser;
         if (!user) throw new Error("Vui lòng đăng nhập lại.");
@@ -1424,10 +1425,10 @@ async function chooseAudience(audienceType) {
         });
         const data = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(data.error || "Không thể lưu lựa chọn.");
-        audienceStatus.textContent = "Đã lưu lựa chọn. Đang cập nhật hồ sơ...";
+        audienceStatus.textContent = i18n.t("interface.a-luu-lua-chon-ang-cap-nhat-ho-so");
         await refreshAccountDiagnostics(user);
     } catch (error) {
-        audienceStatus.textContent = error.message || "Có lỗi xảy ra. Hãy thử lại.";
+        audienceStatus.textContent = error.message || i18n.t("interface.co-loi-xay-ra-hay-thu-lai");
     } finally {
         audienceButtons.forEach(button => button.disabled = false);
     }
@@ -1880,7 +1881,7 @@ if (siteMenuToggle && siteMenu) {
         siteMenu.classList.remove("active");
         siteMenu.inert = true;
         siteMenuToggle.setAttribute("aria-expanded", "false");
-        siteMenuToggle.setAttribute("aria-label", "Mở menu điều hướng");
+        siteMenuToggle.setAttribute("aria-label", i18n.t("interface.mo-menu-dieu-huong"));
         siteMenuToggle.focus();
     };
 
@@ -1888,7 +1889,7 @@ if (siteMenuToggle && siteMenu) {
         const isOpen = siteMenu.classList.toggle("active");
         siteMenu.inert = !isOpen;
         siteMenuToggle.setAttribute("aria-expanded", String(isOpen));
-        siteMenuToggle.setAttribute("aria-label", isOpen ? "Đóng menu điều hướng" : "Mở menu điều hướng");
+        siteMenuToggle.setAttribute("aria-label", isOpen ? i18n.t("interface.dong-menu-dieu-huong") : i18n.t("interface.mo-menu-dieu-huong"));
     });
 
     siteMenu.addEventListener("click", event => {
@@ -1896,7 +1897,7 @@ if (siteMenuToggle && siteMenu) {
             siteMenu.classList.remove("active");
             siteMenu.inert = true;
             siteMenuToggle.setAttribute("aria-expanded", "false");
-            siteMenuToggle.setAttribute("aria-label", "Mở menu điều hướng");
+            siteMenuToggle.setAttribute("aria-label", i18n.t("interface.mo-menu-dieu-huong"));
         }
     });
 
@@ -1938,5 +1939,14 @@ function escapeHtml(str) {
         .replace(/'/g, "&#039;");
 }
 
+const languageSwitcher = document.getElementById("languageSwitcher");
+if (languageSwitcher) {
+    languageSwitcher.value = getLanguageMode();
+    languageSwitcher.addEventListener("change", event => {
+        setLanguage(event.target.value);
+    });
+}
+
+i18n.translatePage();
 createAmbientParticles();
 loadPublishedItems();
