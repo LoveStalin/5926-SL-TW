@@ -25,6 +25,12 @@ export default {
         error: "发生错误。"
     },
     ui: {
+        "Tạm dừng": "暂停",
+        "Âm hưởng thư viện số": "图书馆背景音",
+        "Đang phát · Yên tĩnh": "正在播放 · 安静",
+        "Phát": "播放",
+        "Không gian đọc A5": "A5阅读空间",
+        "Bấm để bật âm hưởng": "点击播放背景音",
         "VIDEO (MP4)": "视频 (MP4)",
         "PODCAST (MP3)": "播客 (MP3)",
         "Video (MP4)": "视频 (MP4)",
