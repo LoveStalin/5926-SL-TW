@@ -117,6 +117,10 @@ class LibraryI18n {
         if (match) return this.currentLanguage === "en" ? `Rating saved: ${match[1]}/5 stars.` : this.currentLanguage === "zh-CN" ? `评分已保存：${match[1]}/5星。` : source;
         match = source.match(/^Bạn đã đánh giá (\d)\/5 sao\. Có thể chọn lại đánh giá-ấn lại thôi\.$/);
         if (match) return this.currentLanguage === "en" ? `You rated this item ${match[1]}/5. You can change your rating.` : this.currentLanguage === "zh-CN" ? `您已评为${match[1]}/5星，可以重新评分。` : source;
+        match = source.match(/^Đang tải (.+) \(([\d.]+) MB\) lên thư viện\.\.\.$/);
+        if (match) return this.currentLanguage === "en" ? `Uploading ${match[1]} (${match[2]} MB) to the library...` : this.currentLanguage === "zh-CN" ? `正在上传 ${match[1]}（${match[2]} MB）到图书馆……` : source;
+        match = source.match(/^Xóa tài liệu này khỏi database\?\n\n([\s\S]+)\n\nFile và metadata sẽ bị xóa vĩnh viễn khỏi Backblaze B2 và Firestore Database\(đối với dev mode\)\.$/);
+        if (match) return this.currentLanguage === "en" ? `Delete this item from the database?\n\n${match[1]}\n\nThe file and its details will be deleted for good.` : this.currentLanguage === "zh-CN" ? `确定从数据库中删除此资料吗？\n\n${match[1]}\n\n文件及相关信息将被永久删除。` : source;
         return source;
     }
 
