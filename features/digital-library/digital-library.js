@@ -1272,9 +1272,18 @@ async function openItemModal(itemId) {
         itemOpenButton.disabled = !primaryAsset;
         const primaryFormat = String(primaryAsset?.format || "").toLowerCase();
         const primaryType = String(item.contentType || item.type || "").toLowerCase();
-        const isAudioItem = primaryType === "audio" || primaryType === "podcast" ||
-            ["mp3", "wav", "m4a", "ogg", "flac", "aac", "opus"].includes(primaryFormat);
-        if (isAudioItem) itemOpenButton.textContent = "Nghe podcast / Mở trình phát";
+        const audioFormats = ["mp3", "wav", "m4a", "ogg", "oga", "flac", "aac", "opus", "weba"];
+        const videoFormats = ["mp4", "webm", "mov", "m4v", "ogv", "avi"];
+        const isAudioItem = primaryType === "audio" || primaryType === "podcast" || audioFormats.includes(primaryFormat);
+        const isVideoItem = primaryType === "video" || videoFormats.includes(primaryFormat);
+
+        // Always reset the label: this modal is reused for different library items.
+        itemOpenButton.textContent = isAudioItem
+            ? "Nghe podcast / Mở trình phát"
+            : isVideoItem
+                ? "Xem video / Mở trình phát"
+                : "Mở tài liệu / Đọc ngay";
+
         itemOpenButton.onclick = () => {
             if (!primaryAsset) return;
 
@@ -1283,10 +1292,10 @@ async function openItemModal(itemId) {
             const isMedia = mediaType === "audio" ||
                 mediaType === "podcast" ||
                 mediaType === "video" ||
-                ["mp3", "wav", "m4a", "ogg", "flac", "mp4", "webm", "mov", "m4v"].includes(mediaFormat);
+                audioFormats.includes(mediaFormat) ||
+                videoFormats.includes(mediaFormat);
 
-            if (mediaType === "audio" || mediaType === "podcast" ||
-                ["mp3", "wav", "m4a", "ogg", "flac", "aac", "opus"].includes(mediaFormat)) {
+            if (mediaType === "audio" || mediaType === "podcast" || audioFormats.includes(mediaFormat)) {
                 window.open(audioPlayerUrl(itemId), "_blank", "noopener,noreferrer");
                 return;
             }
