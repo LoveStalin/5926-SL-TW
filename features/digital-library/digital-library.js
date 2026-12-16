@@ -311,11 +311,6 @@ function audioPlayerUrl(itemId) {
     return "./audio-player.html" + query + (USE_LOCAL_WORKER ? "&api=local" : "");
 }
 
-function videoPlayerUrl(itemId) {
-    const query = "?item=" + encodeURIComponent(itemId);
-    return "./video-player.html" + query + (USE_LOCAL_WORKER ? "&api=local" : "");
-}
-
 function getPrimaryAsset(assets = []) {
     return assets.find(asset => asset.isPrimary === true)
         || assets.find(asset => asset.assetType === "original")
@@ -336,7 +331,7 @@ function appendMetadata(label, value) {
 
 function formatRatingSummary(ratingCount, averageRating) {
     if (!ratingCount) return "Chưa có đánh giá";
-    return averageRating.toFixed(1) + "/5 · " + ratingCount + " đánh giá";
+    return averageRating.toFixed(1) + "/5-" + ratingCount + " đánh giá";
 }
 
 function paintRatingStars(rating) {
@@ -667,7 +662,7 @@ function renderBookshelf() {
         if (category === "podcast") {
             const vinyl = document.createElement("div");
             vinyl.className = "podcast-vinyl-disc";
-            vinyl.innerHTML = '<div class="vinyl-center-label">A5 · MP3</div>';
+            vinyl.innerHTML = '<div class="vinyl-center-label">A5-MP3</div>';
             box.append(vinyl);
         } else if (category === "video") {
             const videoOverlay = document.createElement("div");
@@ -796,9 +791,7 @@ function updateSpotlight(item) {
         spotlightOpenBtn.onclick = () => {
             const openUrl = category === "podcast"
                 ? audioPlayerUrl(item.id)
-                : category === "video"
-                    ? videoPlayerUrl(item.id)
-                    : assetUrl(item.id);
+                : assetUrl(item.id);
             window.open(openUrl, "_blank", "noopener,noreferrer");
         };
     }
@@ -832,7 +825,7 @@ async function fetchSpotlightRating(itemId) {
         const count = snapshot.size;
         const avg = count ? total / count : 0;
         if (spotlightRatingSummary) {
-            spotlightRatingSummary.textContent = count ? `${avg.toFixed(1)}/5 · ${count} đánh giá` : "Chưa có đánh giá";
+            spotlightRatingSummary.textContent = count ? `${avg.toFixed(1)}/5-${count} đánh giá` : "Chưa có đánh giá";
         }
         if (spotlightRatingStars) {
             const rounded = Math.round(avg);
@@ -882,7 +875,7 @@ function startAmbientAudio() {
         if (ambientMusicCapsule) ambientMusicCapsule.classList.add("is-playing");
         if (ambientPlayIcon) ambientPlayIcon.textContent = "Tạm dừng";
         if (ambientTrackTitle) ambientTrackTitle.textContent = "Âm hưởng thư viện số";
-        if (ambientTrackSub) ambientTrackSub.textContent = "Đang phát · Yên tĩnh";
+        if (ambientTrackSub) ambientTrackSub.textContent = "Đang phát-Yên tĩnh";
     } catch (err) {
         console.warn("Web Audio pad error:", err);
     }
@@ -954,7 +947,7 @@ function renderCollectionGrid() {
         coverTitle.textContent = item.title || "TÀI LIỆU";
 
         const coverMeta = document.createElement("span");
-        coverMeta.textContent = `A5 · ${item.year || "2026"}`;
+        coverMeta.textContent = `A5-${item.year || "2026"}`;
 
         const cardCanvas = document.createElement("canvas");
         cardCanvas.className = "card-canvas-cover";
@@ -1279,18 +1272,9 @@ async function openItemModal(itemId) {
         itemOpenButton.disabled = !primaryAsset;
         const primaryFormat = String(primaryAsset?.format || "").toLowerCase();
         const primaryType = String(item.contentType || item.type || "").toLowerCase();
-        const audioFormats = ["mp3", "wav", "m4a", "ogg", "oga", "flac", "aac", "opus", "weba"];
-        const videoFormats = ["mp4", "webm", "mov", "m4v", "ogv", "avi"];
-        const isAudioItem = primaryType === "audio" || primaryType === "podcast" || audioFormats.includes(primaryFormat);
-        const isVideoItem = primaryType === "video" || videoFormats.includes(primaryFormat);
-
-        // Always reset the label: this modal is reused for different library items.
-        itemOpenButton.textContent = isAudioItem
-            ? "Nghe podcast / Mở trình phát"
-            : isVideoItem
-                ? "Xem video / Mở trình phát"
-                : "Mở tài liệu / Đọc ngay";
-
+        const isAudioItem = primaryType === "audio" || primaryType === "podcast" ||
+            ["mp3", "wav", "m4a", "ogg", "flac", "aac", "opus"].includes(primaryFormat);
+        if (isAudioItem) itemOpenButton.textContent = "Nghe podcast / Mở trình phát";
         itemOpenButton.onclick = () => {
             if (!primaryAsset) return;
 
@@ -1299,8 +1283,7 @@ async function openItemModal(itemId) {
             const isMedia = mediaType === "audio" ||
                 mediaType === "podcast" ||
                 mediaType === "video" ||
-                audioFormats.includes(mediaFormat) ||
-                videoFormats.includes(mediaFormat);
+                ["mp3", "wav", "m4a", "ogg", "flac", "mp4", "webm", "mov", "m4v"].includes(mediaFormat);
 
             if (mediaType === "audio" || mediaType === "podcast" || audioFormats.includes(mediaFormat)) {
                 window.open(audioPlayerUrl(itemId), "_blank", "noopener,noreferrer");
