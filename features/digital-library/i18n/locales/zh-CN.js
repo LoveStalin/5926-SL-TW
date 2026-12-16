@@ -216,7 +216,13 @@ export default {
         "danh-gia-san-pham": "作品评分",
         "dieu-huong-chinh": "主导航",
         "dong-cua-so": "关闭窗口",
-        "danh-gia-tu-1-den-5-sao": "1至5星评分"
+        "danh-gia-tu-1-den-5-sao": "1至5星评分",
+        "mo-menu-ieu-huong": "打开导航菜单",
+        "menu-ieu-huong": "导航菜单",
+        "vi-du-thep-a-toi-the-ay": "例如：钢铁是怎样炼成的",
+        "trending-tiktok-lich-su-oi-thuong-chua-lanh": "例如：历史、文学、生活……",
+        "anh-gia-tu-1-en-5-sao": "1至5星评分",
+        "dong-menu-dieu-huong": "关闭导航菜单"
     },
     ui: {
         "Tạm dừng": "暂停",
