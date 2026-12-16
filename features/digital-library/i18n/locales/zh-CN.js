@@ -24,7 +24,7 @@ export default {
         success: "完成",
         error: "发生错误。"
     },
-    interface: {    interface: {
+    interface: {
         "tu-sach-so-cua-lop-a5": "A5班级数字图书馆",
         "a5-k68-digital-library": "A5 · K68数字图书馆",
         "tri-thuc-la-nen-mong-cua-su-phat-trien": "知识是发展的基石",
@@ -197,7 +197,6 @@ export default {
         "khong-co-mo-ta-cho-tac-pham-nay": "此作品暂无介绍。",
         "name-example-com": "name@example.com"
     },
-
     ui: {
         "Tạm dừng": "暂停",
         "Âm hưởng thư viện số": "图书馆背景音",
