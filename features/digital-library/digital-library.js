@@ -1881,7 +1881,7 @@ if (siteMenuToggle && siteMenu) {
         siteMenu.classList.remove("active");
         siteMenu.inert = true;
         siteMenuToggle.setAttribute("aria-expanded", "false");
-        siteMenuToggle.setAttribute("aria-label", "Mở menu điều hướng");
+        siteMenuToggle.setAttribute("aria-label", i18n.t("interface.mo-menu-dieu-huong"));
         siteMenuToggle.focus();
     };
 
@@ -1889,7 +1889,7 @@ if (siteMenuToggle && siteMenu) {
         const isOpen = siteMenu.classList.toggle("active");
         siteMenu.inert = !isOpen;
         siteMenuToggle.setAttribute("aria-expanded", String(isOpen));
-        siteMenuToggle.setAttribute("aria-label", isOpen ? "Đóng menu điều hướng" : "Mở menu điều hướng");
+        siteMenuToggle.setAttribute("aria-label", isOpen ? i18n.t("interface.dong-menu-dieu-huong") : i18n.t("interface.mo-menu-dieu-huong"));
     });
 
     siteMenu.addEventListener("click", event => {
@@ -1897,7 +1897,7 @@ if (siteMenuToggle && siteMenu) {
             siteMenu.classList.remove("active");
             siteMenu.inert = true;
             siteMenuToggle.setAttribute("aria-expanded", "false");
-            siteMenuToggle.setAttribute("aria-label", "Mở menu điều hướng");
+            siteMenuToggle.setAttribute("aria-label", i18n.t("interface.mo-menu-dieu-huong"));
         }
     });
 
