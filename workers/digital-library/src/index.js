@@ -636,6 +636,42 @@ async function getPrimaryLibraryAsset(itemId, token, env) {
         || null;
 }
 
+function getLibraryAssetMimeType(asset) {
+    const mimeByFormat = {
+        pdf: "application/pdf",
+        mp3: "audio/mpeg",
+        wav: "audio/wav",
+        m4a: "audio/mp4",
+        ogg: "audio/ogg",
+        oga: "audio/ogg",
+        flac: "audio/flac",
+        aac: "audio/aac",
+        opus: "audio/opus",
+        weba: "audio/webm",
+        mp4: "video/mp4",
+        webm: "video/webm",
+        mov: "video/quicktime",
+        m4v: "video/x-m4v",
+        png: "image/png",
+        jpg: "image/jpeg",
+        jpeg: "image/jpeg",
+        webp: "image/webp",
+        gif: "image/gif",
+        svg: "image/svg+xml",
+        txt: "text/plain"
+    };
+    const format = String(asset.format || "").trim().toLowerCase();
+    return mimeByFormat[format] || String(asset.mimeType || "application/octet-stream").trim();
+}
+
+function setInlineAssetHeaders(headers, asset) {
+    headers.set("content-type", getLibraryAssetMimeType(asset));
+    headers.set("content-disposition", "inline");
+    headers.set("accept-ranges", "bytes");
+    headers.set("x-content-type-options", "nosniff");
+    headers.set("cache-control", "public, max-age=86400, immutable");
+}
+
 async function serveLibraryAsset(request, itemId, token, env) {
     const item = await getDocument("libraryItems", itemId, token || "", env);
     if (item.data.status !== "published") {
@@ -648,9 +684,13 @@ async function serveLibraryAsset(request, itemId, token, env) {
     }
 
     const storageProvider = String(asset.storageProvider || env.DIGITAL_LIBRARY_STORAGE_PROVIDER || "dev").trim().toLowerCase();
+    const isHead = request.method === "HEAD";
 
     if (storageProvider === "b2") {
-        const response = await b2GetObject(request, env, asset.storageKey);
+        const response = isHead
+            ? await b2Client(env).fetch(b2ObjectUrl(env, asset.storageKey), { method: "HEAD" })
+            : await b2GetObject(request, env, asset.storageKey);
+
         if (response.status === 404) throw new HttpError(404, "File không tồn tại trong Storage.");
         if (!response.ok && response.status !== 304 && response.status !== 206) {
             const detail = await response.text().catch(() => "");
@@ -658,41 +698,9 @@ async function serveLibraryAsset(request, itemId, token, env) {
         }
 
         const headers = new Headers(response.headers);
-        headers.set("cache-control", "public, max-age=86400, immutable");
+        setInlineAssetHeaders(headers, asset);
         headers.set("cdn-cache-control", "public, max-age=86400");
-        headers.set("accept-ranges", "bytes");
-        headers.set("x-content-type-options", "nosniff");
-
-        // Published files must open in a browser tab when the browser supports
-        // their media/document format. Never inherit B2's attachment disposition.
-        headers.set("content-disposition", "inline");
-
-        const mimeByFormat = {
-            pdf: "application/pdf",
-            mp3: "audio/mpeg",
-            wav: "audio/wav",
-            m4a: "audio/mp4",
-            ogg: "audio/ogg",
-            flac: "audio/flac",
-            aac: "audio/aac",
-            opus: "audio/opus",
-            mp4: "video/mp4",
-            webm: "video/webm",
-            mov: "video/quicktime",
-            m4v: "video/x-m4v",
-            png: "image/png",
-            jpg: "image/jpeg",
-            jpeg: "image/jpeg",
-            webp: "image/webp",
-            gif: "image/gif",
-            svg: "image/svg+xml",
-            txt: "text/plain",
-            html: "text/html"
-        };
-        const format = String(asset.format || "").toLowerCase();
-        const resolvedMimeType = mimeByFormat[format] || String(asset.mimeType || "").trim();
-        if (resolvedMimeType) headers.set("content-type", resolvedMimeType);
-
+        if (isHead) return new Response(null, { status: response.status, headers });
         return new Response(response.body, { status: response.status, headers });
     }
 
@@ -701,6 +709,17 @@ async function serveLibraryAsset(request, itemId, token, env) {
     }
 
     const bucket = requireR2(env);
+    if (isHead) {
+        const object = await bucket.head(asset.storageKey);
+        if (!object) throw new HttpError(404, "File không tồn tại trong Storage.");
+        const headers = new Headers();
+        object.writeHttpMetadata(headers);
+        headers.set("etag", object.httpEtag);
+        headers.set("content-length", String(object.size));
+        setInlineAssetHeaders(headers, asset);
+        return new Response(null, { status: 200, headers });
+    }
+
     const object = await bucket.get(asset.storageKey, {
         onlyIf: request.headers,
         range: request.headers
@@ -710,9 +729,7 @@ async function serveLibraryAsset(request, itemId, token, env) {
     const headers = new Headers();
     object.writeHttpMetadata(headers);
     headers.set("etag", object.httpEtag);
-    headers.set("cache-control", "public, max-age=3600");
-    headers.set("accept-ranges", "bytes");
-    headers.set("x-content-type-options", "nosniff");
+    setInlineAssetHeaders(headers, asset);
 
     if (object.range) {
         const range = object.range;
@@ -726,7 +743,6 @@ async function serveLibraryAsset(request, itemId, token, env) {
     headers.set("content-length", String(object.size));
     return new Response(object.body, { status: 200, headers });
 }
-
 async function createDirectUploadUrl(request, itemId, claims, profile, token, env) {
     if (profile.accountStatus !== "active") {
         throw new HttpError(403, "Tài khoản thư viện chưa được kích hoạt.");
@@ -1034,7 +1050,7 @@ async function handle(request, env) {
     }
 
     const publicFileMatch = path.match(/^\/api\/v1\/library\/([a-zA-Z0-9_-]+)\/file$/);
-    if (method === "GET" && publicFileMatch) {
+    if ((method === "GET" || method === "HEAD") && publicFileMatch) {
         return withHeaders(await serveLibraryAsset(request, publicFileMatch[1], null, env), cors);
     }
 
