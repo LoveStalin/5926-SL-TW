@@ -216,7 +216,13 @@ export default {
         "danh-gia-san-pham": "ĐÁNH GIÁ SẢN PHẨM",
         "dieu-huong-chinh": "Điều hướng chính",
         "dong-cua-so": "Đóng cửa sổ",
-        "danh-gia-tu-1-den-5-sao": "Đánh giá từ 1 đến 5 sao"
+        "danh-gia-tu-1-den-5-sao": "Đánh giá từ 1 đến 5 sao",
+        "mo-menu-ieu-huong": "Mở menu điều hướng",
+        "menu-ieu-huong": "Menu điều hướng",
+        "vi-du-thep-a-toi-the-ay": "Ví dụ: Thép đã tôi thế đấy",
+        "trending-tiktok-lich-su-oi-thuong-chua-lanh": "Ví dụ: lịch sử, văn học, đời sống...",
+        "anh-gia-tu-1-en-5-sao": "Đánh giá từ 1 đến 5 sao",
+        "dong-menu-dieu-huong": "Đóng menu điều hướng"
     },
     ui: {
         "Tạm dừng": "Tạm dừng",
