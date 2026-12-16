@@ -779,7 +779,7 @@ function updateSpotlight(item) {
         if (category === "video") {
             spotlightOpenBtn.textContent = i18n.t("interface.xem-video-mo-file");
         } else if (category === "podcast") {
-            spotlightOpenBtn.innerHTML = "<span>Nghe podcast / Mở file</span>";
+            spotlightOpenBtn.innerHTML = "<span>Nghe podcast / Mở trình phát</span>";
         } else {
             spotlightOpenBtn.innerHTML = "<span>Mở tài liệu / Đọc ngay</span>";
         }
@@ -1168,24 +1168,13 @@ async function renderItemPreview(itemId, item, assets) {
         return;
     }
 
-    if (type === "audio" || type === "podcast" || ["mp3", "wav", "m4a", "ogg", "flac"].includes(format)) {
-        const audio = document.createElement("audio");
-        audio.src = fileUrl;
-        audio.preload = "metadata";
-        audio.controls = true;
-        audio.style.width = "100%";
-        audio.style.marginTop = "16px";
-
-        audio.addEventListener("loadedmetadata", () => {
-            appendMetadata("Thời lượng", formatDuration(audio.duration));
-        }, { once: true });
-
+    if (type === "audio" || type === "podcast" || ["mp3", "wav", "m4a", "ogg", "flac", "aac", "opus"].includes(format)) {
         const holder = document.createElement("div");
         holder.className = "preview-placeholder";
-        holder.innerHTML = "<strong>Tệp âm thanh số</strong><small>Nghe trực tiếp podcast trong thư viện</small>";
-        holder.append(audio);
+        holder.innerHTML = "<strong>Podcast sẵn sàng</strong><small>Mở trình phát riêng để nghe trực tiếp trong tab mới.</small>";
         itemPreview.append(holder);
         appendMetadata("Dung lượng", formatBytes(asset.sizeBytes));
+        appendMetadata("Định dạng", format.toUpperCase() || "AUDIO");
         return;
     }
 
@@ -1276,6 +1265,11 @@ async function openItemModal(itemId) {
 
         qrTargetUrl.textContent = targetUrl;
         itemOpenButton.disabled = !primaryAsset;
+        const primaryFormat = String(primaryAsset?.format || "").toLowerCase();
+        const primaryType = String(item.contentType || item.type || "").toLowerCase();
+        const isAudioItem = primaryType === "audio" || primaryType === "podcast" ||
+            ["mp3", "wav", "m4a", "ogg", "flac", "aac", "opus"].includes(primaryFormat);
+        if (isAudioItem) itemOpenButton.textContent = "Nghe podcast / Mở trình phát";
         itemOpenButton.onclick = () => {
             if (!primaryAsset) return;
 
