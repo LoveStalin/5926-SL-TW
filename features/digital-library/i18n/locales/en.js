@@ -35,7 +35,7 @@ export default {
         "tu-dong": "Auto",
         "tieng-viet": "越南语",
         "english": "英语",
-        "": "简体中文",
+        "language-simplified-chinese": "简体中文",
         "ke-sach": "Bookshelf",
         "tim-kiem-sach-va-cac-san-pham": "⊞ Find books and other items",
         "tai-khoan": "Account",
