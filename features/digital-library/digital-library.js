@@ -784,7 +784,10 @@ function updateSpotlight(item) {
             spotlightOpenBtn.innerHTML = "<span>Mở tài liệu / Đọc ngay</span>";
         }
         spotlightOpenBtn.onclick = () => {
-            window.open(assetUrl(item.id), "_blank", "noopener,noreferrer");
+            const openUrl = category === "podcast"
+                ? "./audio-player.html?item=" + encodeURIComponent(item.id)
+                : assetUrl(item.id);
+            window.open(openUrl, "_blank", "noopener,noreferrer");
         };
     }
 
@@ -1282,6 +1285,12 @@ async function openItemModal(itemId) {
                 mediaType === "podcast" ||
                 mediaType === "video" ||
                 ["mp3", "wav", "m4a", "ogg", "flac", "mp4", "webm", "mov", "m4v"].includes(mediaFormat);
+
+            if (mediaType === "audio" || mediaType === "podcast" ||
+                ["mp3", "wav", "m4a", "ogg", "flac", "aac", "opus"].includes(mediaFormat)) {
+                window.open("./audio-player.html?item=" + encodeURIComponent(itemId), "_blank", "noopener,noreferrer");
+                return;
+            }
 
             if (isMedia) {
                 const player = itemPreview.querySelector("audio, video");
