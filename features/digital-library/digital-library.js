@@ -306,6 +306,11 @@ function assetUrl(itemId) {
         "/api/v1/library/" + encodeURIComponent(itemId) + "/file";
 }
 
+function audioPlayerUrl(itemId) {
+    const query = "?item=" + encodeURIComponent(itemId);
+    return "./audio-player.html" + query + (USE_LOCAL_WORKER ? "&api=local" : "");
+}
+
 function getPrimaryAsset(assets = []) {
     return assets.find(asset => asset.isPrimary === true)
         || assets.find(asset => asset.assetType === "original")
@@ -785,7 +790,7 @@ function updateSpotlight(item) {
         }
         spotlightOpenBtn.onclick = () => {
             const openUrl = category === "podcast"
-                ? "./audio-player.html?item=" + encodeURIComponent(item.id)
+                ? audioPlayerUrl(item.id)
                 : assetUrl(item.id);
             window.open(openUrl, "_blank", "noopener,noreferrer");
         };
@@ -1282,7 +1287,7 @@ async function openItemModal(itemId) {
 
             if (mediaType === "audio" || mediaType === "podcast" ||
                 ["mp3", "wav", "m4a", "ogg", "flac", "aac", "opus"].includes(mediaFormat)) {
-                window.open("./audio-player.html?item=" + encodeURIComponent(itemId), "_blank", "noopener,noreferrer");
+                window.open(audioPlayerUrl(itemId), "_blank", "noopener,noreferrer");
                 return;
             }
 
