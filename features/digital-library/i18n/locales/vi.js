@@ -24,7 +24,7 @@ export default {
         success: "Thành công",
         error: "Đã xảy ra lỗi."
     },
-    interface: {    interface: {
+    interface: {
         "tu-sach-so-cua-lop-a5": "Tủ Sách Số của lớp A5",
         "a5-k68-digital-library": "A5 · K68 DIGITAL LIBRARY",
         "tri-thuc-la-nen-mong-cua-su-phat-trien": "Tri thức là nền móng của sự phát triển",
@@ -197,7 +197,6 @@ export default {
         "khong-co-mo-ta-cho-tac-pham-nay": "Không có mô tả cho tác phẩm này.",
         "name-example-com": "name@example.com"
     },
-
     ui: {
         "Tạm dừng": "Tạm dừng",
         "Âm hưởng thư viện số": "Âm hưởng thư viện số",
