@@ -25,6 +25,10 @@ export default {
         error: "发生错误。"
     },
     ui: {
+        "VIDEO (MP4)": "视频 (MP4)",
+        "PODCAST (MP3)": "播客 (MP3)",
+        "Video (MP4)": "视频 (MP4)",
+        "Podcast (MP3)": "播客 (MP3)",
         "Ngôn ngữ": "语言",
         "Xem video": "观看视频",
         "Nghe": "收听",
