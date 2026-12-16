@@ -216,7 +216,13 @@ export default {
         "danh-gia-san-pham": "RATE THIS ITEM",
         "dieu-huong-chinh": "Main navigation",
         "dong-cua-so": "Close window",
-        "danh-gia-tu-1-den-5-sao": "Rate from 1 to 5 stars"
+        "danh-gia-tu-1-den-5-sao": "Rate from 1 to 5 stars",
+        "mo-menu-ieu-huong": "Open menu",
+        "menu-ieu-huong": "Main menu",
+        "vi-du-thep-a-toi-the-ay": "Example: The Old Man and the Sea",
+        "trending-tiktok-lich-su-oi-thuong-chua-lanh": "Example: history, books, daily life...",
+        "anh-gia-tu-1-en-5-sao": "Rate from 1 to 5 stars",
+        "dong-menu-dieu-huong": "Close menu"
     },
     ui: {
         "Tạm dừng": "Pause",
