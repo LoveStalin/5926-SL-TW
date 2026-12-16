@@ -24,7 +24,7 @@ export default {
         success: "Done",
         error: "Something went wrong."
     },
-    interface: {    interface: {
+    interface: {
         "tu-sach-so-cua-lop-a5": "A5 Digital Library",
         "a5-k68-digital-library": "A5 · K68 DIGITAL LIBRARY",
         "tri-thuc-la-nen-mong-cua-su-phat-trien": "Knowledge helps us grow",
@@ -197,7 +197,6 @@ export default {
         "khong-co-mo-ta-cho-tac-pham-nay": "This item has no description.",
         "name-example-com": "name@example.com"
     },
-
     ui: {
         "Tạm dừng": "Pause",
         "Âm hưởng thư viện số": "Library sounds",
