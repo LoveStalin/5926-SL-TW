@@ -107,15 +107,15 @@ class LibraryI18n {
         const dictionaryValue = current[source] ?? fallback[source];
         if (dictionaryValue !== undefined) return dictionaryValue;
 
-        let match = source.match(/^Tác phẩm (\\d+ \\/ \\d+)$/);
+        let match = source.match(/^Tác phẩm (\d+ \/ \d+)$/);
         if (match) return this.currentLanguage === "en" ? `Item ${match[1]}` : this.currentLanguage === "zh-CN" ? `作品 ${match[1]}` : source;
-        match = source.match(/^Đang hiển thị (\\d+) tài liệu từ cơ sở dữ liệu\\.$/);
+        match = source.match(/^Đang hiển thị (\d+) tài liệu từ cơ sở dữ liệu\\.$/);
         if (match) return this.currentLanguage === "en" ? `Showing ${match[1]} items from the database.` : this.currentLanguage === "zh-CN" ? `正在显示数据库中的 ${match[1]} 项资料。` : source;
-        match = source.match(/^(\\d+(?:\\.\\d+)?)\\/5 · (\\d+) đánh giá$/);
+        match = source.match(/^(\d+(?:\\.\d+)?)\/5 · (\d+) đánh giá$/);
         if (match) return this.currentLanguage === "en" ? `${match[1]}/5 · ${match[2]} ratings` : this.currentLanguage === "zh-CN" ? `${match[1]}/5 · ${match[2]}条评分` : source;
-        match = source.match(/^Đã lưu đánh giá (\\d)\\/5 sao\\.$/);
+        match = source.match(/^Đã lưu đánh giá (\d)\/5 sao\\.$/);
         if (match) return this.currentLanguage === "en" ? `Rating saved: ${match[1]}/5 stars.` : this.currentLanguage === "zh-CN" ? `评分已保存：${match[1]}/5星。` : source;
-        match = source.match(/^Bạn đã đánh giá (\\d)\\/5 sao\\. Có thể chọn lại đánh giá-ấn lại thôi\\.$/);
+        match = source.match(/^Bạn đã đánh giá (\d)\/5 sao\\. Có thể chọn lại đánh giá-ấn lại thôi\\.$/);
         if (match) return this.currentLanguage === "en" ? `You rated this item ${match[1]}/5. You can change your rating.` : this.currentLanguage === "zh-CN" ? `您已评为${match[1]}/5星，可以重新评分。` : source;
         return source;
     }
