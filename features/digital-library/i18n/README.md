@@ -46,3 +46,8 @@ or fetching the library data again.
 - Simplified Chinese can use natural wording without the A2-B1 restriction.
 - Keep user-submitted book titles, author names and descriptions unchanged.
 - Add the same keys to all three locale files. Missing keys fall back to Vietnamese.
+
+
+## UI translations
+
+The `ui` map in each locale contains exact Vietnamese interface text and its translation. The page applies these translations to static text, accessibility labels, placeholders, and text added by the frontend after loading. User-submitted titles, authors, descriptions, account names, and file names are kept as entered. The language picker is shown in the library navigation and supports automatic browser detection or a saved manual choice.
