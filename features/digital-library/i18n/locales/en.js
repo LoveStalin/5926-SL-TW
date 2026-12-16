@@ -25,6 +25,10 @@ export default {
         error: "Something went wrong."
     },
     ui: {
+        "VIDEO (MP4)": "VIDEO (MP4)",
+        "PODCAST (MP3)": "PODCAST (MP3)",
+        "Video (MP4)": "Video (MP4)",
+        "Podcast (MP3)": "Podcast (MP3)",
         "Ngôn ngữ": "Language",
         "Xem video": "Watch video",
         "Nghe": "Listen",
