@@ -61,7 +61,7 @@
             const item = data.item || {};
             const asset = getPrimaryAsset(Array.isArray(data.assets) ? data.assets : []);
             if (!asset || asset.access === "private") throw new Error("Video chưa có file công khai.");
-            void fetch(apiBase.replace(/\\/$/, "") + "/api/v1/library/" + encodeURIComponent(itemId) + "/view", {
+            void fetch(apiBase.replace(/\/+$/, "") + "/api/v1/library/" + encodeURIComponent(itemId) + "/view", {
                 method: "POST",
                 headers: { accept: "application/json" }
             }).catch(error => console.warn("[Digital Library] View count failed:", error));
