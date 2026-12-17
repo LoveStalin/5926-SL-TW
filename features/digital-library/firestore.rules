@@ -219,6 +219,17 @@ service cloud.firestore {
       );
 
       allow update: if (
+        resource.data.status == "published"
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "viewCount", "lastViewedAt"
+        ])
+        && request.resource.data.diff(resource.data).affectedKeys().hasAll([
+          "viewCount", "lastViewedAt"
+        ])
+        && request.resource.data.viewCount is int
+        && request.resource.data.viewCount == resource.data.get("viewCount", 0) + 1
+        && request.resource.data.lastViewedAt is timestamp
+      ) || (
         isStaff()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
           "status", "archivedBy", "archivedAt", "updatedAt", "fileStatus"

@@ -85,6 +85,11 @@
                 throw new Error("Tài liệu này không phải file âm thanh được hỗ trợ.");
             }
 
+            void fetch(apiBase.replace(/\/+$/, "") + "/api/v1/library/" + encodeURIComponent(itemId) + "/view", {
+                method: "POST",
+                headers: { accept: "application/json" }
+            }).catch(error => console.warn("[Digital Library] View count failed:", error));
+
             titleEl.textContent = item.title || "Podcast";
             authorEl.textContent = getAuthors(item);
             descriptionEl.textContent = item.description || "";

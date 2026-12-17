@@ -1770,6 +1770,31 @@ button {
     flex: 1;
 }
 
+.book-card-views,
+.item-view-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ink-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.book-card-views::before,
+.item-view-count::before {
+    content: "◉";
+    color: var(--accent);
+    font-size: 13px;
+}
+
+.book-card-views {
+    margin-top: 12px;
+}
+
+.item-view-count {
+    margin: -12px 0 22px;
+}
+
 .book-type {
     font-family: var(--font-mono);
     font-size: 9px;
