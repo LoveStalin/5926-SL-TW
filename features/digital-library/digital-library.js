@@ -366,7 +366,7 @@ function updateLocalViewCount(itemId, count) {
 async function recordItemView(itemId) {
     try {
         const response = await fetch(
-            WORKER_API_BASE_URL.replace(/\\/$/, "") +
+            WORKER_API_BASE_URL.replace(/\/+$/, "") +
             "/api/v1/library/" + encodeURIComponent(itemId) + "/view",
             { method: "POST", headers: { accept: "application/json" } }
         );
