@@ -25,6 +25,7 @@ export default {
         error: "Something went wrong."
     },
     interface: {
+        "luot-xem": "views",
         "tu-sach-so-cua-lop-a5": "A5 Digital Library",
         "a5-k68-digital-library": "A5-K68 DIGITAL LIBRARY",
         "tri-thuc-la-nen-mong-cua-su-phat-trien": "Awareness helps us grow",
