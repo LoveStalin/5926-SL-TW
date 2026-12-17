@@ -334,6 +334,52 @@ function appendMetadata(label, value) {
     itemMetadata.append(row);
 }
 
+function formatViewCount(value) {
+    const count = Number.isSafeInteger(Number(value)) && Number(value) >= 0
+        ? Number(value)
+        : 0;
+    return new Intl.NumberFormat(i18n.language).format(count) + " " +
+        i18n.t("interface.luot-xem");
+}
+
+function updateLocalViewCount(itemId, count) {
+    const normalizedCount = Number.isSafeInteger(Number(count)) && Number(count) >= 0
+        ? Number(count)
+        : 0;
+
+    for (const item of [...allLibraryItems, ...filteredLibraryItems]) {
+        if (item && item.id === itemId) item.viewCount = normalizedCount;
+    }
+
+    document.querySelectorAll("[data-view-count-for]").forEach(element => {
+        if (element.dataset.viewCountFor === itemId) {
+            element.textContent = formatViewCount(normalizedCount);
+        }
+    });
+
+    const modalCount = document.getElementById("itemViewCount");
+    if (activeItemId === itemId && modalCount) {
+        modalCount.textContent = formatViewCount(normalizedCount);
+    }
+}
+
+async function recordItemView(itemId) {
+    try {
+        const response = await fetch(
+            WORKER_API_BASE_URL.replace(/\\/$/, "") +
+            "/api/v1/library/" + encodeURIComponent(itemId) + "/view",
+            { method: "POST", headers: { accept: "application/json" } }
+        );
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || "Không thể ghi nhận lượt xem.");
+        updateLocalViewCount(itemId, Number(data.viewCount || 0));
+        return Number(data.viewCount || 0);
+    } catch (error) {
+        console.warn("[Digital Library] Không thể ghi nhận lượt xem:", error);
+        return null;
+    }
+}
+
 function formatRatingSummary(ratingCount, averageRating) {
     if (!ratingCount) return "Chưa có đánh giá";
     return averageRating.toFixed(1) + "/5-" + ratingCount + " đánh giá";
@@ -799,6 +845,7 @@ function updateSpotlight(item) {
                 : category === "video"
                     ? videoPlayerUrl(item.id)
                     : assetUrl(item.id);
+            if (category !== "podcast" && category !== "video") void recordItemView(item.id);
             window.open(openUrl, "_blank", "noopener,noreferrer");
         };
     }
@@ -975,6 +1022,11 @@ function renderCollectionGrid() {
         const description = document.createElement("p");
         description.textContent = item.description || i18n.t("interface.chua-co-mo-ta");
 
+        const viewCount = document.createElement("span");
+        viewCount.className = "book-card-views";
+        viewCount.dataset.viewCountFor = item.id;
+        viewCount.textContent = formatViewCount(item.viewCount);
+
         const cardActions = document.createElement("div");
         cardActions.className = "book-card-actions";
 
@@ -1000,7 +1052,7 @@ function renderCollectionGrid() {
         });
 
         cardActions.append(openBtn, qrButton);
-        body.append(type, title, description, cardActions);
+        body.append(type, title, description, viewCount, cardActions);
         card.append(visual, body);
 
         if (["admin", "teacher"].includes(accountRole.dataset.role)) {
@@ -1271,6 +1323,9 @@ async function openItemModal(itemId) {
         itemModalType.textContent = String(item.contentType || item.type || "TÀI LIỆU SỐ").toUpperCase();
         itemModalTitle.textContent = item.title || "Tài liệu";
         itemModalDescription.textContent = item.description || i18n.t("interface.chua-co-mo-ta");
+        const modalViewCount = document.getElementById("itemViewCount");
+        if (modalViewCount) modalViewCount.textContent = formatViewCount(item.viewCount);
+        void recordItemView(itemId);
         appendMetadata("Thể loại", item.categoryId || item.contentType || item.type || "—");
         if (Array.isArray(item.authors) && item.authors.length) appendMetadata("Tác giả", item.authors.join(", "));
         if (item.language) appendMetadata("Ngôn ngữ", item.language.toUpperCase());
@@ -1309,6 +1364,7 @@ async function openItemModal(itemId) {
                 return;
             }
 
+            void recordItemView(itemId);
             window.open(assetUrl(itemId), "_blank");
         };
 
