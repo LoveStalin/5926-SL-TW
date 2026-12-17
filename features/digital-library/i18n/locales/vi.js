@@ -25,6 +25,7 @@ export default {
         error: "Đã xảy ra lỗi."
     },
     interface: {
+        "luot-xem": "lượt xem",
         "tu-sach-so-cua-lop-a5": "Tủ Sách Số của lớp A5",
         "a5-k68-digital-library": "A5 - K68 DIGITAL LIBRARY",
         "tri-thuc-la-nen-mong-cua-su-phat-trien": "Tri thức là nền móng của sự phát triển",
