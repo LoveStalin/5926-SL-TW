@@ -838,6 +838,44 @@ async function getPublishedItem(id, token, env) {
     return item;
 }
 
+async function recordLibraryView(itemId, env) {
+    const item = await getPublishedItem(itemId, null, env);
+    const documentName = firestoreBase(env) + "/libraryItems/" + encodeURIComponent(itemId);
+    const now = new Date().toISOString();
+
+    await firestoreRequest(":commit", null, {
+        env,
+        method: "POST",
+        body: {
+            writes: [{
+                update: {
+                    name: documentName,
+                    fields: {
+                        lastViewedAt: { timestampValue: now }
+                    }
+                },
+                updateMask: { fieldPaths: ["lastViewedAt"] },
+                updateTransforms: [{
+                    fieldPath: "viewCount",
+                    increment: { integerValue: "1" }
+                }],
+                currentDocument: { exists: true }
+            }]
+        }
+    });
+
+    const updated = await getDocument("libraryItems", itemId, null, env);
+    if (updated.data.status !== "published") {
+        throw new HttpError(404, "Không tìm thấy tài liệu đã xuất bản.");
+    }
+
+    return json({
+        itemId,
+        viewCount: Number(updated.data.viewCount || 0),
+        lastViewedAt: updated.data.lastViewedAt || now
+    });
+}
+
 async function listMySubmissions(claims, token, env, url) {
     const submissions = await runQuery("submissions", {
         where: {
@@ -1030,6 +1068,11 @@ async function handle(request, env) {
 
     if ((method === "GET" || method === "HEAD") && path === "/api/v1/theme/video") {
         return withHeaders(await serveThemeVideo(request, env), cors);
+    }
+
+    const publicViewMatch = path.match(/^\/api\/v1\/library\/([a-zA-Z0-9_-]+)\/view$/);
+    if (method === "POST" && publicViewMatch) {
+        return withHeaders(await recordLibraryView(publicViewMatch[1], env), cors);
     }
 
     const publicItemMatch = path.match(/^\/api\/v1\/library\/([a-zA-Z0-9_-]+)$/);
