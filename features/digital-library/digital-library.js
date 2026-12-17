@@ -311,6 +311,11 @@ function audioPlayerUrl(itemId) {
     return "./audio-player.html" + query + (USE_LOCAL_WORKER ? "&api=local" : "");
 }
 
+function videoPlayerUrl(itemId) {
+    const query = "?item=" + encodeURIComponent(itemId);
+    return "./video-player.html" + query + (USE_LOCAL_WORKER ? "&api=local" : "");
+}
+
 function getPrimaryAsset(assets = []) {
     return assets.find(asset => asset.isPrimary === true)
         || assets.find(asset => asset.assetType === "original")
@@ -791,7 +796,9 @@ function updateSpotlight(item) {
         spotlightOpenBtn.onclick = () => {
             const openUrl = category === "podcast"
                 ? audioPlayerUrl(item.id)
-                : assetUrl(item.id);
+                : category === "video"
+                    ? videoPlayerUrl(item.id)
+                    : assetUrl(item.id);
             window.open(openUrl, "_blank", "noopener,noreferrer");
         };
     }
@@ -1271,40 +1278,38 @@ async function openItemModal(itemId) {
         qrTargetUrl.textContent = targetUrl;
         itemOpenButton.disabled = !primaryAsset;
         const primaryFormat = String(primaryAsset?.format || "").toLowerCase();
+        const primaryMime = String(primaryAsset?.mimeType || "").toLowerCase();
         const primaryType = String(item.contentType || item.type || "").toLowerCase();
+        const audioFormats = ["mp3", "wav", "m4a", "ogg", "oga", "flac", "aac", "opus", "weba"];
+        const videoFormats = ["mp4", "webm", "mov", "m4v", "ogv", "avi"];
         const isAudioItem = primaryType === "audio" || primaryType === "podcast" ||
-            ["mp3", "wav", "m4a", "ogg", "flac", "aac", "opus"].includes(primaryFormat);
-        if (isAudioItem) itemOpenButton.textContent = "Nghe podcast / Mở trình phát";
-        itemOpenButton.onclick = () => {
+            audioFormats.includes(primaryFormat) || primaryMime.startsWith("audio/");
+        const isVideoItem = primaryType === "video" ||
+            videoFormats.includes(primaryFormat) || primaryMime.startsWith("video/");
+
+        // The modal is reused; always reset its action label for the current item.
+        itemOpenButton.textContent = isAudioItem
+            ? "Nghe podcast / Mở trình phát"
+            : isVideoItem
+                ? "Xem video / Mở trình phát"
+                : "Mở tài liệu / Đọc ngay";
+
+        itemOpenButton.onclick = event => {
+            event?.preventDefault();
             if (!primaryAsset) return;
 
-            const mediaType = String(item.contentType || item.type || "").toLowerCase();
-            const mediaFormat = String(primaryAsset.format || "").toLowerCase();
-            const isMedia = mediaType === "audio" ||
-                mediaType === "podcast" ||
-                mediaType === "video" ||
-                ["mp3", "wav", "m4a", "ogg", "flac", "mp4", "webm", "mov", "m4v"].includes(mediaFormat);
-
-            if (mediaType === "audio" || mediaType === "podcast" || audioFormats.includes(mediaFormat)) {
-                window.open(audioPlayerUrl(itemId), "_blank", "noopener,noreferrer");
+            // Open directly from the click handler so browsers do not block the new tab.
+            if (isAudioItem) {
+                window.open(audioPlayerUrl(itemId), "_blank");
                 return;
             }
 
-            if (mediaType === "video" || videoFormats.includes(mediaFormat)) {
-                window.open(videoPlayerUrl(itemId), "_blank", "noopener,noreferrer");
+            if (isVideoItem) {
+                window.open(videoPlayerUrl(itemId), "_blank");
                 return;
             }
 
-            if (isMedia) {
-                const player = itemPreview.querySelector("audio, video");
-                if (player) {
-                    player.scrollIntoView({ behavior: "smooth", block: "center" });
-                    void player.play().catch(() => {});
-                }
-                return;
-            }
-
-            window.open(assetUrl(itemId), "_blank", "noopener,noreferrer");
+            window.open(assetUrl(itemId), "_blank");
         };
 
         await QRCode.toCanvas(qrCanvas, targetUrl, {
