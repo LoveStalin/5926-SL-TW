@@ -2020,6 +2020,19 @@ if (languageSwitcher) {
     });
 }
 
+document.addEventListener("digital-library:language-change", () => {
+    document.querySelectorAll("[data-view-count-for]").forEach(element => {
+        const item = allLibraryItems.find(candidate => candidate.id === element.dataset.viewCountFor);
+        if (item) element.textContent = formatViewCount(item.viewCount);
+    });
+
+    if (activeItemId) {
+        const item = allLibraryItems.find(candidate => candidate.id === activeItemId);
+        const modalCount = document.getElementById("itemViewCount");
+        if (item && modalCount) modalCount.textContent = formatViewCount(item.viewCount);
+    }
+});
+
 i18n.translatePage();
 createAmbientParticles();
 loadPublishedItems();
