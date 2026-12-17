@@ -60,7 +60,7 @@
             if (!response.ok) throw new Error(data.error || "Không thể tải thông tin video.");
             const item = data.item || {};
             const asset = getPrimaryAsset(Array.isArray(data.assets) ? data.assets : []);
-            if (!asset || !asset.storageKey || asset.access === "private") throw new Error("Video chưa có file công khai.");
+            if (!asset || asset.access === "private") throw new Error("Video chưa có file công khai.");
             const format = String(asset.format || "").toLowerCase();
             const videoFormats = ["mp4","webm","mov","m4v","ogv","avi"];
             if (!videoFormats.includes(format) && !String(asset.mimeType || "").startsWith("video/")) {
