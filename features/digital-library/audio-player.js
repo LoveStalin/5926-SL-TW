@@ -79,6 +79,11 @@
             const asset = getPrimaryAsset(Array.isArray(data.assets) ? data.assets : []);
             if (!asset || asset.access === "private") throw new Error("Podcast chưa có file công khai.");
 
+            void fetch(apiBase.replace(/\\/$/, "") + "/api/v1/library/" + encodeURIComponent(itemId) + "/view", {
+                method: "POST",
+                headers: { accept: "application/json" }
+            }).catch(error => console.warn("[Digital Library] View count failed:", error));
+
             const format = String(asset.format || "").toLowerCase();
             const audioFormats = ["mp3", "wav", "m4a", "ogg", "oga", "flac", "aac", "opus", "weba"];
             if (!audioFormats.includes(format) && !String(asset.mimeType || "").startsWith("audio/")) {
