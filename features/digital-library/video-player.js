@@ -69,9 +69,9 @@
             titleEl.textContent = item.title || "Video";
             authorEl.textContent = getAuthors(item);
             descriptionEl.textContent = item.description || "";
-            formatEl.textContent = "VIDEO · " + (format || "MEDIA").toUpperCase();
+            formatEl.textContent = "VIDEO-" + (format || "MEDIA").toUpperCase();
             sizeEl.textContent = formatBytes(Number(asset.sizeBytes || 0));
-            document.title = (item.title || "Video") + " · A5 Digital Library";
+            document.title = (item.title || "Video") + "-A5 Digital Library";
             video.src = base + "/api/v1/library/" + encodeURIComponent(itemId) + "/file";
             video.preload = "metadata";
             video.load();
