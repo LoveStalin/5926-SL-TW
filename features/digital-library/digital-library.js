@@ -343,13 +343,18 @@ function formatViewCount(value) {
 }
 
 function updateLocalViewCount(itemId, count) {
-    const normalizedCount = Number.isSafeInteger(Number(count)) && Number(count) >= 0
+    const requestedCount = Number.isSafeInteger(Number(count)) && Number(count) >= 0
         ? Number(count)
         : 0;
+    const matchingItems = [...allLibraryItems, ...filteredLibraryItems]
+        .filter(item => item && item.id === itemId);
+    const knownCount = matchingItems.reduce(
+        (highest, item) => Math.max(highest, Number(item.viewCount) || 0),
+        0
+    );
+    const normalizedCount = Math.max(requestedCount, knownCount);
 
-    for (const item of [...allLibraryItems, ...filteredLibraryItems]) {
-        if (item && item.id === itemId) item.viewCount = normalizedCount;
-    }
+    matchingItems.forEach(item => { item.viewCount = normalizedCount; });
 
     document.querySelectorAll("[data-view-count-for]").forEach(element => {
         if (element.dataset.viewCountFor === itemId) {
