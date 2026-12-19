@@ -650,7 +650,7 @@ function renderBookshelf() {
         empty.innerHTML = `
             <div class="empty-book-icon">A5</div>
             <h3>Chưa có tài liệu nào</h3>
-            <p>${currentFilter === "all" ? "Hiện chưa có tác phẩm nào được xuất bản trong cơ sở dữ liệu." : "Không có tác phẩm nào thuộc mục này. Hãy chọn mục khác hoặc đăng tải tài liệu mới."}</p>
+            <p>${currentFilter === "all" ? "Hiện chưa có tác phẩm nào được xuất bản trong B2 Storage Bucket." : "Không có tác phẩm nào thuộc mục này. Hãy chọn mục khác hoặc đăng tải tài liệu mới."}</p>
         `;
         shelfTrack.append(empty);
         updateSpotlight(null);
@@ -980,7 +980,7 @@ function renderCollectionGrid() {
     }
 
     if (libraryStatus) {
-        libraryStatus.textContent = `Đang hiển thị ${filteredLibraryItems.length} tài liệu từ cơ sở dữ liệu.`;
+        libraryStatus.textContent = `Đang hiển thị ${filteredLibraryItems.length} tài liệu từ B2 Storage Bucket.`;
     }
 
     filteredLibraryItems.forEach(item => {
