@@ -31,6 +31,7 @@ digital-library/
 │   ├── video-player.js
 │   ├── video-theme.js
 │   ├── view-counter.js
+│   ├── formatters.js
 │   └── firebase.js
 ├── styles/                # Tệp CSS
 │   ├── digital-library.css
