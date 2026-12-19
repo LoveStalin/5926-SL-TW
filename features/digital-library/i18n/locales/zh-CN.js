@@ -26,6 +26,7 @@ export default {
     },
     interface: {
         "luot-xem": "次浏览",
+        "luot-xem-so-it": "次浏览",
         "tu-sach-so-cua-lop-a5": "A5班级数字图书馆",
         "a5-k68-digital-library": "A5-K68数字图书馆",
         "tri-thuc-la-nen-mong-cua-su-phat-trien": "知识是发展的基石",

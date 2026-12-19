@@ -26,6 +26,7 @@ export default {
     },
     interface: {
         "luot-xem": "lượt xem",
+        "luot-xem-so-it": "lượt xem",
         "tu-sach-so-cua-lop-a5": "Tủ Sách Số của lớp A5",
         "a5-k68-digital-library": "A5 - K68 DIGITAL LIBRARY",
         "tri-thuc-la-nen-mong-cua-su-phat-trien": "Tri thức là nền móng của sự phát triển",
@@ -394,7 +395,7 @@ export default {
     "Chưa có mô tả.": "Chưa có mô tả.",
     "Mở đọc": "Mở đọc",
     "Xóa tài liệu": "Xóa tài liệu",
-    "Xóa tài liệu này khỏi database?\\n\\n": "Xóa tài liệu này khỏi cơ sở dữ liệu?\\n\\n",
+    "Xóa tài liệu này khỏi database?\\n\\n": "Xóa tài liệu này khỏi B2 Storage Bucket?\\n\\n",
     "File và metadata sẽ bị xóa vĩnh viễn khỏi Backblaze B2 và Firestore Database(đối với dev mode).": "File và thông tin liên quan sẽ bị xóa vĩnh viễn khỏi hệ thống lưu trữ và Firestore.",
     "Phiên đăng nhập đã hết.Đăng nhập lại đê.": "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
     "Ko thể xóa tài liệu.": "Không thể xóa tài liệu.",

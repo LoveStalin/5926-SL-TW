@@ -1,5 +1,6 @@
 import { libraryAuth, libraryDb } from "./firebase.js";
-import { i18n, setLanguage, getLanguageMode } from "./i18n/index.js";
+import { recordLibraryView } from "./view-counter.js";
+import { i18n, setLanguage, getLanguageMode } from "../i18n/index.js";
 import QRCode from "https://cdn.jsdelivr.net/npm/qrcode@1.5.4/+esm";
 import {
     createUserWithEmailAndPassword,
@@ -268,7 +269,7 @@ function getDeterministicTheme(str = "") {
 }
 
 function buildLibraryItemUrl(itemId) {
-    return PUBLIC_LIBRARY_URL + "?item=" + encodeURIComponent(itemId);
+    return PUBLIC_LIBRARY_URL + "?item=" + encodeURIComponent(itemId) + "&source=qr";
 }
 
 function formatBytes(bytes) {
@@ -308,12 +309,12 @@ function assetUrl(itemId) {
 
 function audioPlayerUrl(itemId) {
     const query = "?item=" + encodeURIComponent(itemId);
-    return "./audio-player.html" + query + (USE_LOCAL_WORKER ? "&api=local" : "");
+    return "./pages/audio-player.html" + query + (USE_LOCAL_WORKER ? "&api=local" : "");
 }
 
 function videoPlayerUrl(itemId) {
     const query = "?item=" + encodeURIComponent(itemId);
-    return "./video-player.html" + query + (USE_LOCAL_WORKER ? "&api=local" : "");
+    return "./pages/video-player.html" + query + (USE_LOCAL_WORKER ? "&api=local" : "");
 }
 
 function getPrimaryAsset(assets = []) {
@@ -338,8 +339,10 @@ function formatViewCount(value) {
     const count = Number.isSafeInteger(Number(value)) && Number(value) >= 0
         ? Number(value)
         : 0;
-    return new Intl.NumberFormat(i18n.language).format(count) + " " +
-        i18n.t("interface.luot-xem");
+    const viewLabel = count === 1
+        ? i18n.t("interface.luot-xem-so-it")
+        : i18n.t("interface.luot-xem");
+    return new Intl.NumberFormat(i18n.language).format(count) + " " + viewLabel;
 }
 
 function updateLocalViewCount(itemId, count) {
@@ -370,15 +373,12 @@ function updateLocalViewCount(itemId, count) {
 
 async function recordItemView(itemId) {
     try {
-        const response = await fetch(
-            WORKER_API_BASE_URL.replace(/\/+$/, "") +
-            "/api/v1/library/" + encodeURIComponent(itemId) + "/view",
-            { method: "POST", headers: { accept: "application/json" } }
-        );
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(data.error || "Không thể ghi nhận lượt xem.");
-        updateLocalViewCount(itemId, Number(data.viewCount || 0));
-        return Number(data.viewCount || 0);
+        const knownCount = [...allLibraryItems, ...filteredLibraryItems]
+            .filter(item => item && item.id === itemId)
+            .reduce((highest, item) => Math.max(highest, Number(item.viewCount) || 0), 0);
+        await recordLibraryView(itemId);
+        updateLocalViewCount(itemId, knownCount + 1);
+        return knownCount + 1;
     } catch (error) {
         console.warn("[Digital Library] Không thể ghi nhận lượt xem:", error);
         return null;
@@ -650,7 +650,7 @@ function renderBookshelf() {
         empty.innerHTML = `
             <div class="empty-book-icon">A5</div>
             <h3>Chưa có tài liệu nào</h3>
-            <p>${currentFilter === "all" ? "Hiện chưa có tác phẩm nào được xuất bản trong cơ sở dữ liệu." : "Không có tác phẩm nào thuộc mục này. Hãy chọn mục khác hoặc đăng tải tài liệu mới."}</p>
+            <p>${currentFilter === "all" ? "Hiện chưa có tác phẩm nào được xuất bản trong B2 Storage Bucket." : "Không có tác phẩm nào thuộc mục này. Hãy chọn mục khác hoặc đăng tải tài liệu mới."}</p>
         `;
         shelfTrack.append(empty);
         updateSpotlight(null);
@@ -980,7 +980,7 @@ function renderCollectionGrid() {
     }
 
     if (libraryStatus) {
-        libraryStatus.textContent = `Đang hiển thị ${filteredLibraryItems.length} tài liệu từ cơ sở dữ liệu.`;
+        libraryStatus.textContent = `Đang hiển thị ${filteredLibraryItems.length} tài liệu từ B2 Storage Bucket.`;
     }
 
     filteredLibraryItems.forEach(item => {
@@ -1330,7 +1330,6 @@ async function openItemModal(itemId) {
         itemModalDescription.textContent = item.description || i18n.t("interface.chua-co-mo-ta");
         const modalViewCount = document.getElementById("itemViewCount");
         if (modalViewCount) modalViewCount.textContent = formatViewCount(item.viewCount);
-        void recordItemView(itemId);
         appendMetadata("Thể loại", item.categoryId || item.contentType || item.type || "—");
         if (Array.isArray(item.authors) && item.authors.length) appendMetadata("Tác giả", item.authors.join(", "));
         if (item.language) appendMetadata("Ngôn ngữ", item.language.toUpperCase());
@@ -1716,7 +1715,7 @@ async function refreshAccountDiagnostics(user = libraryAuth.currentUser) {
         audienceSelection.hidden = true;
         const roleLabels = {
             admin: "ADMIN",
-            teacher: "TEACHER",
+                       teacher: "TEACHER",
             project_member: "PROJECT MEMBER",
             viewer: profile.audienceType === "guest" ? "GUEST-VIEWER" : "STUDENT-VIEWER",
             student: "STUDENT-VIEWER"
@@ -1897,11 +1896,14 @@ async function loadPublishedItems() {
         updateCategoryCounters();
         filterLibraryItems();
 
-        const requestedItemId = new URLSearchParams(window.location.search).get("item");
+        const pageParams = new URLSearchParams(window.location.search);
+        const requestedItemId = pageParams.get("item");
+        const openedFromQr = pageParams.get("source") === "qr";
         if (requestedItemId) {
             const matchIdx = filteredLibraryItems.findIndex(i => i.id === requestedItemId);
             if (matchIdx !== -1) {
                 setActiveShelfBook(matchIdx);
+                if (openedFromQr) await recordItemView(requestedItemId);
                 await openItemModal(requestedItemId);
             }
         }

@@ -1782,9 +1782,9 @@ button {
 
 .book-card-views::before,
 .item-view-count::before {
-    content: "◉";
-    color: var(--accent);
-    font-size: 13px;
+    content: "👀";
+    color: var(--ink-secondary);
+    font-size: 14px;
 }
 
 .book-card-views {

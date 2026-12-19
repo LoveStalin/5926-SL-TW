@@ -1,3 +1,5 @@
+import { recordLibraryView } from "./view-counter.js";
+
 (() => {
     "use strict";
 
@@ -63,7 +65,7 @@
             return;
         }
 
-        const itemUrl = "./digital-library.html?item=" + encodeURIComponent(itemId) +
+        const itemUrl = "../digital-library.html?item=" + encodeURIComponent(itemId) +
             (params.get("api") === "local" ? "&api=local" : "");
         backLink.href = itemUrl;
         itemLink.href = itemUrl;
@@ -85,10 +87,9 @@
                 throw new Error("Tài liệu này không phải file âm thanh được hỗ trợ.");
             }
 
-            void fetch(apiBase.replace(/\/+$/, "") + "/api/v1/library/" + encodeURIComponent(itemId) + "/view", {
-                method: "POST",
-                headers: { accept: "application/json" }
-            }).catch(error => console.warn("[Digital Library] View count failed:", error));
+            void recordLibraryView(itemId).catch(error => {
+                console.warn("[Digital Library] View count failed:", error);
+            });
 
             titleEl.textContent = item.title || "Podcast";
             authorEl.textContent = getAuthors(item);

@@ -1,3 +1,5 @@
+import { recordLibraryView } from "./view-counter.js";
+
 (() => {
     "use strict";
 
@@ -48,7 +50,7 @@
         if (!itemId || !/^[a-zA-Z0-9_-]+$/.test(itemId)) {
             titleEl.textContent = "Không tìm thấy video"; setStatus("Đường dẫn video không hợp lệ.", true); video.hidden = true; return;
         }
-        const itemUrl = "./digital-library.html?item=" + encodeURIComponent(itemId)
+        const itemUrl = "../digital-library.html?item=" + encodeURIComponent(itemId)
             + (params.get("api") === "local" ? "&api=local" : "");
         backLink.href = itemUrl; itemLink.href = itemUrl;
         try {
@@ -66,10 +68,9 @@
             if (!videoFormats.includes(format) && !String(asset.mimeType || "").startsWith("video/")) {
                 throw new Error("Tài liệu này không phải file video được hỗ trợ.");
             }
-            void fetch(apiBase.replace(/\/+$/, "") + "/api/v1/library/" + encodeURIComponent(itemId) + "/view", {
-                method: "POST",
-                headers: { accept: "application/json" }
-            }).catch(error => console.warn("[Digital Library] View count failed:", error));
+            void recordLibraryView(itemId).catch(error => {
+                console.warn("[Digital Library] View count failed:", error);
+            });
 
             titleEl.textContent = item.title || "Video";
             authorEl.textContent = getAuthors(item);

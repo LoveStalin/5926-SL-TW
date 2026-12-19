@@ -62,7 +62,7 @@ When R2 is ready, restore the bucket binding, upload implementation and file-ser
 ## Account diagnostics in the website
 
 After deploying the Worker, copy its exact `workers.dev` URL and set
-`WORKER_API_BASE_URL` near the top of `features/digital-library/digital-library.js`.
+`WORKER_API_BASE_URL` near the top of `features/digital-library/scripts/digital-library.js`.
 The account panel then checks:
 
 - Firebase Authentication session, verified email and UID.
