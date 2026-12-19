@@ -6,11 +6,8 @@
 :root {
     color-scheme: dark;
     --bg: #090d0b;
-    --bg-gradient: radial-gradient(circle at 50% 0%, #15221b 0%, #090d0b 70%);
     --surface: #101613;
-    --surface-2: #151e19;
     --surface-glass: rgba(16, 23, 19, 0.78);
-    --surface-glass-border: rgba(255, 255, 255, 0.09);
     --ink: #f4f6f3;
     --ink-secondary: #9ea8a1;
     --ink-muted: #677169;
@@ -29,7 +26,6 @@
     --font-sans: "Times New Roman", Times, serif;
     --font-mono: "Times New Roman", Times, serif;
     --ease-spring: cubic-bezier(0.2, 0.9, 0.3, 1);
-    --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *, *::before, *::after {
@@ -297,36 +293,6 @@ button {
     z-index: 2;
 }
 
-.hero-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 14px;
-    background: rgba(92, 227, 152, 0.08);
-    border: 1px solid var(--line-accent);
-    border-radius: var(--radius-full);
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    margin-bottom: 24px;
-}
-
-.hero-kicker-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 12px var(--accent);
-    animation: pulseDot 2s infinite ease-in-out;
-}
-
-@keyframes pulseDot {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.4); opacity: 0.6; }
-}
-
 .hero-title {
     margin: 0 0 20px;
     font-family: var(--font-serif);
@@ -350,30 +316,6 @@ button {
     color: var(--ink-secondary);
     font-size: clamp(15px, 1.6vw, 18px);
     line-height: 1.8;
-}
-
-.hero-highlights {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 34px;
-}
-
-.highlight-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 7px 14px;
-    border-radius: var(--radius-full);
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--line);
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--ink);
-}
-
-.highlight-chip span {
-    font-size: 13px;
 }
 
 .hero-actions {
@@ -401,17 +343,6 @@ button {
 .hero-cta:hover {
     transform: translateY(-3px) scale(1.02);
     box-shadow: 0 18px 48px rgba(92, 227, 152, 0.45);
-}
-
-.cta-arrow {
-    display: grid;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: #09130d;
-    color: var(--accent);
-    font-size: 13px;
 }
 
 .hero-secondary-cta {
@@ -922,6 +853,11 @@ button {
     background: var(--accent);
     box-shadow: 0 0 16px var(--accent);
     animation: pulseDot 1.2s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.6; }
 }
 
 /* ==========================================================================
@@ -1477,74 +1413,6 @@ button {
     color: var(--ink-muted);
 }
 
-.ambient-music-capsule {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 7px 18px;
-    border-radius: var(--radius-full);
-    background: rgba(18, 25, 21, 0.85);
-    border: 1px solid var(--line);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-}
-
-.capsule-eq {
-    display: flex;
-    align-items: flex-end;
-    gap: 3px;
-    height: 14px;
-}
-
-.capsule-eq span {
-    width: 2px;
-    height: 4px;
-    border-radius: 1px;
-    background: var(--accent);
-    transition: height 0.2s ease;
-}
-
-.ambient-music-capsule.is-playing .capsule-eq span:nth-child(1) { animation: eqBar 0.8s ease-in-out infinite alternate; }
-.ambient-music-capsule.is-playing .capsule-eq span:nth-child(2) { animation: eqBar 0.5s ease-in-out infinite alternate; }
-.ambient-music-capsule.is-playing .capsule-eq span:nth-child(3) { animation: eqBar 0.9s ease-in-out infinite alternate; }
-.ambient-music-capsule.is-playing .capsule-eq span:nth-child(4) { animation: eqBar 0.6s ease-in-out infinite alternate; }
-
-@keyframes eqBar {
-    from { height: 3px; }
-    to { height: 14px; }
-}
-
-.capsule-text {
-    display: flex;
-    flex-direction: column;
-}
-
-.capsule-text strong {
-    font-size: 11px;
-    color: var(--ink);
-}
-
-.capsule-text small {
-    font-size: 9px;
-    color: var(--ink-muted);
-}
-
-.ambient-play-button {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: #08110b;
-    display: grid;
-    place-items: center;
-    font-size: 11px;
-    box-shadow: 0 0 12px var(--accent-glow);
-    transition: transform 0.2s;
-}
-
-.ambient-play-button:hover {
-    transform: scale(1.1);
-}
-
 /* ==========================================================================
    SECONDARY COLLECTION GRID & SEARCH
    ========================================================================== */
@@ -1577,14 +1445,6 @@ button {
     color: var(--ink);
 }
 
-.section-subtitle {
-    margin: 0;
-    max-width: 600px;
-    color: var(--ink-secondary);
-    font-size: 14px;
-    line-height: 1.7;
-}
-
 .collection-search-wrap {
     min-width: 320px;
 }
@@ -1593,14 +1453,6 @@ button {
     position: relative;
     display: flex;
     align-items: center;
-}
-
-.search-icon {
-    position: absolute;
-    left: 14px;
-    font-size: 14px;
-    color: var(--ink-muted);
-    pointer-events: none;
 }
 
 .search-input-box input {
@@ -2078,12 +1930,6 @@ button {
     background: var(--accent-subtle);
 }
 
-.file-zone-icon {
-    font-size: 32px;
-    display: block;
-    margin-bottom: 8px;
-}
-
 .file-zone-hint {
     font-size: 13px;
     color: var(--ink-secondary);
@@ -2382,13 +2228,6 @@ button {
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
 }
 
-.item-preview-pdf {
-    width: 100%;
-    height: 520px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-}
-
 .preview-placeholder {
     display: flex;
     flex-direction: column;
@@ -2402,7 +2241,7 @@ button {
     font-size: 48px;
 }
 
-.item-info-panel {
+    .item-info-panel {
     padding: 40px 36px;
     display: flex;
     flex-direction: column;
@@ -2641,11 +2480,7 @@ button {
         max-height: 38vh;
     }
 
-    .item-preview-pdf {
-        height: min(42vh, 420px);
-    }
-
-    .item-info-panel {
+.item-info-panel {
         max-height: none;
         overflow: visible;
         padding: 28px 20px 24px;
@@ -2735,10 +2570,6 @@ button {
 
     .topbar-nav .nav-pill {
         display: none;
-    }
-
-    .page-shell {
-        width: calc(100% - 28px);
     }
 
     .shelf-stage-viewport {
@@ -2864,11 +2695,6 @@ button {
         min-width: 0;
     }
 
-    .book-card-title,
-    .book-card-description {
-        overflow-wrap: anywhere;
-        word-break: break-word;
-    }
 }
 
 @media (max-width: 480px) {
@@ -2894,7 +2720,6 @@ button {
         height: 175px;
     }
 }
-
 
 /* Language picker */
 .language-switcher {

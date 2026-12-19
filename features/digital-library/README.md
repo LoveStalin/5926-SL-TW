@@ -31,6 +31,12 @@ digital-library/
 │   ├── video-player.js
 │   ├── video-theme.js
 │   ├── view-counter.js
+│   ├── formatters.js
+│   ├── thumbnail-renderer.js
+│   ├── ratings.js
+│   ├── account-manager.js
+│   ├── library-view.js
+│   ├── item-modal.js
 │   └── firebase.js
 ├── styles/                # Tệp CSS
 │   ├── digital-library.css
@@ -69,6 +75,12 @@ Chứa logic ứng dụng:
 - `video-theme.js`: tạo hiệu ứng nền video của trang chính
 - `view-counter.js`: ghi nhận và cập nhật lượt xem
 - `firebase.js`: khởi tạo Firebase Authentication và Firestore
+- `formatters.js`: các hàm định dạng dữ liệu, phân loại tài liệu, tạo chủ đề bìa, escape HTML và sắp xếp tài liệu theo ngày xuất bản
+- `thumbnail-renderer.js`: tải và kết xuất thumbnail PDF/video theo vùng hiển thị, có giới hạn số tác vụ đồng thời; đồng thời cung cấp PDF.js loader cho phần xem trước
+- `ratings.js`: đọc, hiển thị và lưu đánh giá tài liệu qua Firestore
+- `account-manager.js`: xử lý trạng thái đăng nhập, chọn nhóm người dùng và chẩn đoán kết nối Firebase/Cloudflare Worker
+- `library-view.js`: dựng kệ sách 3D, khu vực spotlight và lưới tài liệu
+- `item-modal.js`: quản lý cửa sổ chi tiết, QR và bản xem trước PDF/audio/video/image
 
 ### `styles/`
 
@@ -83,7 +95,9 @@ Chứa lớp đa ngôn ngữ và các từ điển:
 
 ### `config/`
 
-Chứa các quy tắc bảo mật hoặc cấu hình liên quan đến backend của thư viện.
+- `firestore.rules`: quy tắc bảo mật truy cập Firestore của Digital Library.
+- File này được tham chiếu từ `firebase.json` ở thư mục gốc repository; đây là cấu hình bảo mật backend, không phải cấu hình giao diện.
+- Mọi thay đổi đối với Security Rules cần được rà soát và kiểm thử riêng trước khi triển khai, không gộp tùy tiện vào các đợt cleanup frontend.
 
 ## Thứ tự tài nguyên của trang chính
 

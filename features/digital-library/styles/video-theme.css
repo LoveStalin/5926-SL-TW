@@ -6,11 +6,8 @@
 :root {
     color-scheme: light;
     --bg: #f5f7f4;
-    --bg-gradient: linear-gradient(180deg, #ffffff 0%, #f3f6f2 100%);
     --surface: rgba(255, 255, 255, 0.86);
-    --surface-2: #f7f9f7;
     --surface-glass: rgba(255, 255, 255, 0.72);
-    --surface-glass-border: rgba(20, 40, 28, 0.10);
     --ink: #172019;
     --ink-secondary: #5f6c63;
     --ink-muted: #8b958e;
@@ -167,8 +164,6 @@ main,
     color: var(--ink);
 }
 
-.brand-text small,
-.hero-kicker,
 .shelf-eyebrow,
 .book-type,
 .metadata-heading {
@@ -199,12 +194,6 @@ main,
     position: relative;
 }
 
-.hero-kicker {
-    background: rgba(255,255,255,0.72);
-    border-color: rgba(35,122,75,0.18);
-    box-shadow: 0 8px 30px rgba(25,45,30,0.05);
-}
-
 .hero-title em {
     color: var(--accent);
     text-shadow: none;
@@ -219,13 +208,6 @@ main,
     color: var(--ink-secondary);
 }
 
-.highlight-chip {
-    color: #334139;
-    background: rgba(255,255,255,0.68);
-    border-color: rgba(20,40,28,0.10);
-    box-shadow: 0 5px 20px rgba(25,45,30,0.04);
-}
-
 .hero-cta,
 .primary-button {
     background: var(--accent);
@@ -236,11 +218,6 @@ main,
 .hero-cta:hover,
 .primary-button:hover:not(:disabled) {
     box-shadow: 0 14px 34px rgba(35,122,75,0.26);
-}
-
-.cta-arrow {
-    background: #fff;
-    color: var(--accent);
 }
 
 .hero-secondary-cta,
@@ -400,27 +377,6 @@ body * {
 
 .shelf-bottom-bar {
     color: #667168;
-}
-
-.ambient-music-capsule {
-    background: rgba(255,255,255,0.82) !important;
-    border-color: rgba(20,40,28,0.10) !important;
-    box-shadow: 0 10px 28px rgba(38,60,45,0.07);
-}
-
-.ambient-track-title,
-.capsule-text strong {
-    color: var(--ink) !important;
-}
-
-.ambient-track-sub,
-.capsule-text small {
-    color: var(--ink-secondary) !important;
-}
-
-.ambient-play-button {
-    background: var(--accent) !important;
-    color: #fff !important;
 }
 
 .library-section,
@@ -604,7 +560,6 @@ body * {
         transition: none;
     }
 }
-
 
 /* Mobile: never hide primary page sections while waiting for IntersectionObserver. */
 @media (max-width: 768px) {
