@@ -1782,7 +1782,7 @@ button {
 
 .book-card-views::before,
 .item-view-count::before {
-    content: "👁";
+    content: "👀";
     color: var(--ink-secondary);
     font-size: 14px;
 }
