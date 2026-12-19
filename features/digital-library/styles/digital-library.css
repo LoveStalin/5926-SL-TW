@@ -2240,7 +2240,7 @@ button {
     font-size: 48px;
 }
 
-.item-info-panel {
+    .item-info-panel {
     padding: 40px 36px;
     display: flex;
     flex-direction: column;
