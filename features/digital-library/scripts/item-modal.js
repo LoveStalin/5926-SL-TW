@@ -16,7 +16,6 @@ export function createItemModal({
     qrTargetUrl,
     itemOpenButton,
     qrCanvas,
-    libraryAuth,
     i18n,
     getPrimaryAsset,
     assetUrl,
@@ -33,7 +32,6 @@ export function createItemModal({
     recordItemView,
     QRCode,
     workerApiBaseUrl,
-    getActiveItemId,
     setActiveItemId
 }) {
 function appendMetadata(label, value) {
