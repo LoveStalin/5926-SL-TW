@@ -37,7 +37,6 @@ export function createLibraryView({
     formatViewCount,
     libraryAuth,
     workerApiBaseUrl,
-    fetchImpl = fetch,
     loadPublishedItems,
     getFilteredLibraryItems,
     getCurrentFilter
@@ -397,7 +396,7 @@ function renderCollectionGrid() {
 
                     const idToken = await user.getIdToken();
                     const response = await fetch(
-                        WORKER_API_BASE_URL.replace(/\/$/, "") +
+                        workerApiBaseUrl.replace(/\/$/, "") +
                         "/api/v1/admin/library/" + encodeURIComponent(item.id),
                         {
                             method: "DELETE",
