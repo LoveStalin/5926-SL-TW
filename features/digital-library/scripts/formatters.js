@@ -38,7 +38,7 @@ export function getPrimaryAsset(assets = []) {
         || null;
 }
 
-function formatDuration(seconds) {
+export function formatDuration(seconds) {
     if (!Number.isFinite(seconds) || seconds < 0) return "—";
     const total = Math.round(seconds);
     const hours = Math.floor(total / 3600);
@@ -49,12 +49,12 @@ function formatDuration(seconds) {
     return secs + " giây";
 }
 
-function formatRatingSummary(ratingCount, averageRating) {
+export function formatRatingSummary(ratingCount, averageRating) {
     if (!ratingCount) return "Chưa có đánh giá";
     return averageRating.toFixed(1) + "/5-" + ratingCount + " đánh giá";
 }
 
-function getItemCategory(item) {
+export function getItemCategory(item) {
     if (!item) return "other";
 
     const format = String(item.format || item.primaryAsset?.format || "").trim().toLowerCase();
@@ -170,7 +170,7 @@ const BOOK_THEMES = [
     }
 ];
 
-function getDeterministicTheme(str = "") {
+export function getDeterministicTheme(str = "") {
     let hash = 0;
     for (let i = 0; i < str.length; i++) {
         hash = (hash << 5) - hash + str.charCodeAt(i);
@@ -184,7 +184,7 @@ function getDeterministicTheme(str = "") {
     };
 }
 
-function escapeHtml(str) {
+export function escapeHtml(str) {
     return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
