@@ -1056,10 +1056,44 @@ const DEFAULT_ALLOWED_ORIGINS = [
     "https://a5-k68-website.pages.dev",
     "http://127.0.0.1:5500",
     "http://localhost:5500",
+    "http://192.168.1.103:5500",
     "http://192.168.1.104:5500"
 ];
 
 function corsHeaders(request, env) {
+    const origin = request.headers.get("origin");
+    const configured = String(env.ALLOWED_ORIGINS || "")
+        .split(",")
+        .map(value => value.trim())
+        .filter(Boolean);
+    const allowed = [...new Set([...DEFAULT_ALLOWED_ORIGINS, ...configured])];
+
+    let isCloudflarePreview = false;
+    if (origin) {
+        try {
+            const parsedOrigin = new URL(origin);
+            isCloudflarePreview = parsedOrigin.protocol === "https:"
+                && parsedOrigin.hostname.endsWith(".a5-k68-website.pages.dev")
+                && parsedOrigin.port === "";
+        } catch {
+            isCloudflarePreview = false;
+        }
+    }
+
+    if (origin && !allowed.includes(origin) && !isCloudflarePreview) {
+        throw new HttpError(403, "Origin không được phép truy cập API.");
+    }
+
+    const headers = {
+        "access-control-allow-methods": "GET, HEAD, POST, PUT, DELETE, OPTIONS",
+        "access-control-allow-headers": "Authorization, Content-Type, X-File-Name",
+        "access-control-max-age": "86400",
+        "vary": "Origin"
+    };
+    if (origin) headers["access-control-allow-origin"] = origin;
+    return headers;
+}
+
     const origin = request.headers.get("origin");
     const configured = String(env.ALLOWED_ORIGINS || "")
         .split(",")
