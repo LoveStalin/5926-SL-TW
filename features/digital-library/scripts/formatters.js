@@ -192,3 +192,26 @@ export function escapeHtml(str) {
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
 }
+
+/**
+ * Convert Firestore Timestamp, date strings, or missing values into a
+ * comparable millisecond value.
+ */
+function getLibraryTimestamp(value) {
+    if (value?.toMillis) return value.toMillis();
+    const parsed = Date.parse(value || "");
+    return Number.isFinite(parsed) ? parsed : 0;
+}
+
+/**
+ * Sorts published library items newest-first, preferring publishedAt and
+ * falling back to createdAt when the publication timestamp is unavailable.
+ */
+export function sortLibraryItemsByPublishedDate(items) {
+    if (!Array.isArray(items)) return items;
+    items.sort((a, b) =>
+        (getLibraryTimestamp(b.publishedAt) || getLibraryTimestamp(b.createdAt))
+        - (getLibraryTimestamp(a.publishedAt) || getLibraryTimestamp(a.createdAt))
+    );
+    return items;
+}
