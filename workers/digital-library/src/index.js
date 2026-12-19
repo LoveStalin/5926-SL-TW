@@ -1094,27 +1094,6 @@ function corsHeaders(request, env) {
     return headers;
 }
 
-    const origin = request.headers.get("origin");
-    const configured = String(env.ALLOWED_ORIGINS || "")
-        .split(",")
-        .map(value => value.trim())
-        .filter(Boolean);
-    const allowed = [...new Set([...DEFAULT_ALLOWED_ORIGINS, ...configured])];
-
-    if (origin && !allowed.includes(origin)) {
-        throw new HttpError(403, "Origin không được phép truy cập API.");
-    }
-
-    const headers = {
-        "access-control-allow-methods": "GET, HEAD, POST, PUT, DELETE, OPTIONS",
-        "access-control-allow-headers": "Authorization, Content-Type, X-File-Name",
-        "access-control-max-age": "86400",
-        "vary": "Origin"
-    };
-    if (origin) headers["access-control-allow-origin"] = origin;
-    return headers;
-}
-
 async function handle(request, env) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, "") || "/";
