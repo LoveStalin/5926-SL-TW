@@ -6,11 +6,8 @@
 :root {
     color-scheme: light;
     --bg: #f5f7f4;
-    --bg-gradient: linear-gradient(180deg, #ffffff 0%, #f3f6f2 100%);
     --surface: rgba(255, 255, 255, 0.86);
-    --surface-2: #f7f9f7;
     --surface-glass: rgba(255, 255, 255, 0.72);
-    --surface-glass-border: rgba(20, 40, 28, 0.10);
     --ink: #172019;
     --ink-secondary: #5f6c63;
     --ink-muted: #8b958e;
