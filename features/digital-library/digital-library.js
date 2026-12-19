@@ -1813,23 +1813,65 @@ onAuthStateChanged(libraryAuth, user => {
 // Load the published library items.
 async function loadPublishedItems() {
     try {
-        // One catalogue request replaces the per-item Firestore/Worker requests.
-        const response = await fetch(
-            WORKER_API_BASE_URL.replace(/\/$/, "") + "/api/v1/library?limit=50",
-            { headers: { accept: "application/json" } }
-        );
-        const payload = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(payload.error || "Không thể tải danh sách thư viện.");
+        // Prefer the batched Worker response. If it is empty, fall back to the
+        // known-good Firebase client query so a Worker read/config issue never
+        // makes an existing library appear empty.
+        let documents = [];
+        let workerLoadError = null;
 
-        const documents = (Array.isArray(payload.items) ? payload.items : []).map(item => {
-            const primaryAsset = item.primaryAsset || null;
-            return {
-                ...item,
-                primaryAsset,
-                format: String(item.format || primaryAsset?.format || "").toLowerCase(),
-                mimeType: String(item.mimeType || primaryAsset?.mimeType || "").toLowerCase()
-            };
-        });
+        try {
+            const response = await fetch(
+                WORKER_API_BASE_URL.replace(/\/$/, "") + "/api/v1/library?limit=50",
+                { headers: { accept: "application/json" } }
+            );
+            const payload = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(payload.error || "Worker không tải được thư viện.");
+            documents = (Array.isArray(payload.items) ? payload.items : []).map(item => {
+                const primaryAsset = item.primaryAsset || null;
+                return {
+                    ...item,
+                    primaryAsset,
+                    format: String(item.format || primaryAsset?.format || "").toLowerCase(),
+                    mimeType: String(item.mimeType || primaryAsset?.mimeType || "").toLowerCase()
+                };
+            });
+        } catch (error) {
+            workerLoadError = error;
+            console.warn("Worker catalogue request failed; falling back to Firestore.", error);
+        }
+
+        if (!documents.length) {
+            const publishedQuery = query(
+                collection(libraryDb, "libraryItems"),
+                where("status", "==", "published"),
+                limit(50)
+            );
+            const snapshot = await getDocs(publishedQuery);
+
+            documents = await Promise.all(snapshot.docs.map(async docSnap => {
+                const data = docSnap.data();
+                let primaryAsset = null;
+                let format = "";
+                let mimeType = "";
+
+                try {
+                    const assetsSnap = await getDocs(collection(libraryDb, "libraryItems", docSnap.id, "assets"));
+                    const assets = assetsSnap.docs.map(asset => ({ id: asset.id, ...asset.data() }));
+                    primaryAsset = assets.find(asset => asset.isPrimary === true)
+                        || assets.find(asset => asset.assetType === "original")
+                        || assets[0]
+                        || null;
+                    if (primaryAsset) {
+                        format = String(primaryAsset.format || "").toLowerCase();
+                        mimeType = String(primaryAsset.mimeType || "").toLowerCase();
+                    }
+                } catch (error) {
+                    console.warn("Asset metadata fallback failed for", docSnap.id, error);
+                }
+
+                return { id: docSnap.id, ...data, primaryAsset, format, mimeType };
+            }));
+        }
 
         if (!documents.length) {
             allLibraryItems = [];
@@ -1862,6 +1904,10 @@ async function loadPublishedItems() {
                 setActiveShelfBook(matchIdx);
                 await openItemModal(requestedItemId);
             }
+        }
+
+        if (workerLoadError) {
+            console.warn("Library is shown using Firestore fallback; investigate Worker catalogue endpoint.");
         }
     } catch (error) {
         console.error("Digital Library loading error:", error);
