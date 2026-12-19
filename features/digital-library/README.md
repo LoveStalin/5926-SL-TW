@@ -32,6 +32,7 @@ digital-library/
 │   ├── video-theme.js
 │   ├── view-counter.js
 │   ├── formatters.js
+│   ├── thumbnail-renderer.js
 │   └── firebase.js
 ├── styles/                # Tệp CSS
 │   ├── digital-library.css
@@ -70,7 +71,8 @@ Chứa logic ứng dụng:
 - `video-theme.js`: tạo hiệu ứng nền video của trang chính
 - `view-counter.js`: ghi nhận và cập nhật lượt xem
 - `firebase.js`: khởi tạo Firebase Authentication và Firestore
-- `formatters.js`: các hàm định dạng dữ liệu, phân loại tài liệu và chọn asset độc lập với giao diện
+- `formatters.js`: các hàm định dạng dữ liệu, phân loại tài liệu, tạo chủ đề bìa và escape HTML
+- `thumbnail-renderer.js`: tải và kết xuất thumbnail PDF/video theo vùng hiển thị, có giới hạn số tác vụ đồng thời
 
 ### `styles/`
 
