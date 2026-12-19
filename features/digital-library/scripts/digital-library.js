@@ -123,7 +123,7 @@ let currentSearchQuery = "";
 let allLibraryItems = [];
 let filteredLibraryItems = [];
 
-const { scheduleThumbnailRender, disconnectThumbnailObserver } = createThumbnailRenderer({
+const { scheduleThumbnailRender, getPdfJs, disconnectThumbnailObserver } = createThumbnailRenderer({
     getAssetUrl: assetUrl,
     maxConcurrentRenders: IS_SMALL_SCREEN ? 1 : 2
 });
