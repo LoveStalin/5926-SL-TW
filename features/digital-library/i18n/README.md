@@ -7,7 +7,7 @@ This folder contains the language core for the A5 Digital Library.
 ## Basic use
 Import the helpers from the library page or another frontend module:
 ```js
-import { t, i18n, setLanguage } from "./i18n/index.js";
+import { t, i18n, setLanguage } from "./index.js";
 
 const label = t("common.loading");
 const message = t("common.fileSize", { size: "12 MB" });

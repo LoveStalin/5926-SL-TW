@@ -50,7 +50,7 @@ import { recordLibraryView } from "./view-counter.js";
         if (!itemId || !/^[a-zA-Z0-9_-]+$/.test(itemId)) {
             titleEl.textContent = "Không tìm thấy video"; setStatus("Đường dẫn video không hợp lệ.", true); video.hidden = true; return;
         }
-        const itemUrl = "./digital-library.html?item=" + encodeURIComponent(itemId)
+        const itemUrl = "../digital-library.html?item=" + encodeURIComponent(itemId)
             + (params.get("api") === "local" ? "&api=local" : "");
         backLink.href = itemUrl; itemLink.href = itemUrl;
         try {

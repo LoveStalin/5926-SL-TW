@@ -1,6 +1,6 @@
 import { libraryAuth, libraryDb } from "./firebase.js";
 import { recordLibraryView } from "./view-counter.js";
-import { i18n, setLanguage, getLanguageMode } from "./i18n/index.js";
+import { i18n, setLanguage, getLanguageMode } from "../i18n/index.js";
 import QRCode from "https://cdn.jsdelivr.net/npm/qrcode@1.5.4/+esm";
 import {
     createUserWithEmailAndPassword,
@@ -309,12 +309,12 @@ function assetUrl(itemId) {
 
 function audioPlayerUrl(itemId) {
     const query = "?item=" + encodeURIComponent(itemId);
-    return "./audio-player.html" + query + (USE_LOCAL_WORKER ? "&api=local" : "");
+    return "./pages/audio-player.html" + query + (USE_LOCAL_WORKER ? "&api=local" : "");
 }
 
 function videoPlayerUrl(itemId) {
     const query = "?item=" + encodeURIComponent(itemId);
-    return "./video-player.html" + query + (USE_LOCAL_WORKER ? "&api=local" : "");
+    return "./pages/video-player.html" + query + (USE_LOCAL_WORKER ? "&api=local" : "");
 }
 
 function getPrimaryAsset(assets = []) {
@@ -1715,7 +1715,7 @@ async function refreshAccountDiagnostics(user = libraryAuth.currentUser) {
         audienceSelection.hidden = true;
         const roleLabels = {
             admin: "ADMIN",
-            teacher: "TEACHER",
+                       teacher: "TEACHER",
             project_member: "PROJECT MEMBER",
             viewer: profile.audienceType === "guest" ? "GUEST-VIEWER" : "STUDENT-VIEWER",
             student: "STUDENT-VIEWER"
