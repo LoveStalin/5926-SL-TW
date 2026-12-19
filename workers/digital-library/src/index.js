@@ -828,8 +828,34 @@ async function listPublished(url, token, env) {
     const categoryId = url.searchParams.get("categoryId");
     const contentType = url.searchParams.get("contentType") || url.searchParams.get("type");
     const tag = url.searchParams.get("tag");
-    const filtered = items.filter(item => (!categoryId || item.categoryId === categoryId) && (!contentType || item.contentType === contentType || (!item.contentType && item.type === contentType) || (contentType === "ebook" && item.type === "pdf") || (contentType === "podcast" && item.type === "audio") || (contentType === "postcard" && item.type === "image")) && (!tag || (Array.isArray(item.tags) && item.tags.includes(tag))));
-    return json({ items: filtered });
+    const filtered = items.filter(item => (!categoryId || item.categoryId === categoryId) && (!contentType || item.contentType === contentType || (!item.contentType && item.type === contentType) || (contentType === "ebook" && item.type === "pdf") || (contentType === "podcast" && item.type === "audio") || (contentType === "postcard" && item.type === "image")) && (!tag || (Array.isArray(item.tags) && item.tags.includes(tag)));
+
+    // Resolve asset metadata server-side in parallel. Return public metadata only.
+    const enriched = await Promise.all(filtered.map(async item => {
+        const assets = await listSubcollection("libraryItems/" + item.id, "assets", token || "", env);
+        const primary = assets.find(asset => asset.isPrimary === true)
+            || assets.find(asset => asset.assetType === "original")
+            || assets[0]
+            || null;
+        const primaryAsset = primary ? {
+            id: primary.id,
+            assetType: primary.assetType || "original",
+            format: primary.format || "",
+            mimeType: primary.mimeType || "",
+            sizeBytes: Number(primary.sizeBytes || 0),
+            isPrimary: primary.isPrimary === true,
+            access: primary.access || "public"
+        } : null;
+
+        return {
+            ...item,
+            primaryAsset,
+            format: String(primaryAsset?.format || "").toLowerCase(),
+            mimeType: String(primaryAsset?.mimeType || "").toLowerCase()
+        };
+    }));
+
+    return json({ items: enriched });
 }
 
 async function getPublishedItem(id, token, env) {
