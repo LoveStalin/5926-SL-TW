@@ -33,6 +33,10 @@ digital-library/
 │   ├── view-counter.js
 │   ├── formatters.js
 │   ├── thumbnail-renderer.js
+│   ├── ratings.js
+│   ├── account-manager.js
+│   ├── library-view.js
+│   ├── item-modal.js
 │   └── firebase.js
 ├── styles/                # Tệp CSS
 │   ├── digital-library.css
@@ -72,7 +76,11 @@ Chứa logic ứng dụng:
 - `view-counter.js`: ghi nhận và cập nhật lượt xem
 - `firebase.js`: khởi tạo Firebase Authentication và Firestore
 - `formatters.js`: các hàm định dạng dữ liệu, phân loại tài liệu, tạo chủ đề bìa, escape HTML và sắp xếp tài liệu theo ngày xuất bản
-- `thumbnail-renderer.js`: tải và kết xuất thumbnail PDF/video theo vùng hiển thị, có giới hạn số tác vụ đồng thời
+- `thumbnail-renderer.js`: tải và kết xuất thumbnail PDF/video theo vùng hiển thị, có giới hạn số tác vụ đồng thời; đồng thời cung cấp PDF.js loader cho phần xem trước
+- `ratings.js`: đọc, hiển thị và lưu đánh giá tài liệu qua Firestore
+- `account-manager.js`: xử lý trạng thái đăng nhập, chọn nhóm người dùng và chẩn đoán kết nối Firebase/Cloudflare Worker
+- `library-view.js`: dựng kệ sách 3D, khu vực spotlight và lưới tài liệu
+- `item-modal.js`: quản lý cửa sổ chi tiết, QR và bản xem trước PDF/audio/video/image
 
 ### `styles/`
 
