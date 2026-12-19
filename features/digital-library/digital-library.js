@@ -1,4 +1,5 @@
 import { libraryAuth, libraryDb } from "./firebase.js";
+import { recordLibraryView } from "./view-counter.js";
 import { i18n, setLanguage, getLanguageMode } from "./i18n/index.js";
 import QRCode from "https://cdn.jsdelivr.net/npm/qrcode@1.5.4/+esm";
 import {
@@ -268,7 +269,7 @@ function getDeterministicTheme(str = "") {
 }
 
 function buildLibraryItemUrl(itemId) {
-    return PUBLIC_LIBRARY_URL + "?item=" + encodeURIComponent(itemId);
+    return PUBLIC_LIBRARY_URL + "?item=" + encodeURIComponent(itemId) + "&source=qr";
 }
 
 function formatBytes(bytes) {
@@ -370,15 +371,12 @@ function updateLocalViewCount(itemId, count) {
 
 async function recordItemView(itemId) {
     try {
-        const response = await fetch(
-            WORKER_API_BASE_URL.replace(/\/+$/, "") +
-            "/api/v1/library/" + encodeURIComponent(itemId) + "/view",
-            { method: "POST", headers: { accept: "application/json" } }
-        );
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(data.error || "Không thể ghi nhận lượt xem.");
-        updateLocalViewCount(itemId, Number(data.viewCount || 0));
-        return Number(data.viewCount || 0);
+        const knownCount = [...allLibraryItems, ...filteredLibraryItems]
+            .filter(item => item && item.id === itemId)
+            .reduce((highest, item) => Math.max(highest, Number(item.viewCount) || 0), 0);
+        await recordLibraryView(itemId);
+        updateLocalViewCount(itemId, knownCount + 1);
+        return knownCount + 1;
     } catch (error) {
         console.warn("[Digital Library] Không thể ghi nhận lượt xem:", error);
         return null;
@@ -1330,7 +1328,6 @@ async function openItemModal(itemId) {
         itemModalDescription.textContent = item.description || i18n.t("interface.chua-co-mo-ta");
         const modalViewCount = document.getElementById("itemViewCount");
         if (modalViewCount) modalViewCount.textContent = formatViewCount(item.viewCount);
-        void recordItemView(itemId);
         appendMetadata("Thể loại", item.categoryId || item.contentType || item.type || "—");
         if (Array.isArray(item.authors) && item.authors.length) appendMetadata("Tác giả", item.authors.join(", "));
         if (item.language) appendMetadata("Ngôn ngữ", item.language.toUpperCase());
@@ -1897,11 +1894,14 @@ async function loadPublishedItems() {
         updateCategoryCounters();
         filterLibraryItems();
 
-        const requestedItemId = new URLSearchParams(window.location.search).get("item");
+        const pageParams = new URLSearchParams(window.location.search);
+        const requestedItemId = pageParams.get("item");
+        const openedFromQr = pageParams.get("source") === "qr";
         if (requestedItemId) {
             const matchIdx = filteredLibraryItems.findIndex(i => i.id === requestedItemId);
             if (matchIdx !== -1) {
                 setActiveShelfBook(matchIdx);
+                if (openedFromQr) await recordItemView(requestedItemId);
                 await openItemModal(requestedItemId);
             }
         }
