@@ -26,6 +26,7 @@ export default {
     },
     interface: {
         "luot-xem": "views",
+        "luot-xem-so-it": "view",
         "tu-sach-so-cua-lop-a5": "A5 Digital Library",
         "a5-k68-digital-library": "A5-K68 DIGITAL LIBRARY",
         "tri-thuc-la-nen-mong-cua-su-phat-trien": "Awareness helps us grow",
