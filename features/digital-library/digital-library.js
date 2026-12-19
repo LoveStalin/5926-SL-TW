@@ -1813,14 +1813,25 @@ onAuthStateChanged(libraryAuth, user => {
 // Load the published library items.
 async function loadPublishedItems() {
     try {
-        const publishedQuery = query(
-            collection(libraryDb, "libraryItems"),
-            where("status", "==", "published"),
-            limit(50)
+        // One catalogue request replaces the per-item Firestore/Worker requests.
+        const response = await fetch(
+            WORKER_API_BASE_URL.replace(/\/$/, "") + "/api/v1/library?limit=50",
+            { headers: { accept: "application/json" } }
         );
-        const snapshot = await getDocs(publishedQuery);
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(payload.error || "Không thể tải danh sách thư viện.");
 
-        if (snapshot.empty) {
+        const documents = (Array.isArray(payload.items) ? payload.items : []).map(item => {
+            const primaryAsset = item.primaryAsset || null;
+            return {
+                ...item,
+                primaryAsset,
+                format: String(item.format || primaryAsset?.format || "").toLowerCase(),
+                mimeType: String(item.mimeType || primaryAsset?.mimeType || "").toLowerCase()
+            };
+        });
+
+        if (!documents.length) {
             allLibraryItems = [];
             filteredLibraryItems = [];
             updateCategoryCounters();
@@ -1830,65 +1841,17 @@ async function loadPublishedItems() {
             return;
         }
 
-        // Read asset details from Firestore, then fall back to the Worker if needed.
-        const documents = await Promise.all(snapshot.docs.map(async docSnap => {
-            const data = docSnap.data();
-            let primaryAsset = null;
-            let format = "";
-            let mimeType = "";
-
-            try {
-                const assetsSnap = await getDocs(collection(libraryDb, "libraryItems", docSnap.id, "assets"));
-                const assets = assetsSnap.docs.map(a => ({ id: a.id, ...a.data() }));
-                primaryAsset = assets.find(a => a.isPrimary === true)
-                    || assets.find(a => a.assetType === "original")
-                    || assets[0]
-                    || null;
-                if (primaryAsset) {
-                    format = String(primaryAsset.format || "").toLowerCase();
-                    mimeType = String(primaryAsset.mimeType || "").toLowerCase();
-                }
-            } catch (err) {
-                console.warn("Subcollection read fallback for", docSnap.id, err);
-            }
-
-            if (!format) {
-                try {
-                    const resp = await fetch(
-                        WORKER_API_BASE_URL.replace(/\/$/, "") + "/api/v1/library/" + encodeURIComponent(docSnap.id),
-                        { headers: { accept: "application/json" } }
-                    );
-                    if (resp.ok) {
-                        const wData = await resp.json().catch(() => ({}));
-                        const wAssets = Array.isArray(wData.assets) ? wData.assets : [];
-                        primaryAsset = getPrimaryAsset(wAssets);
-                        if (primaryAsset) {
-                            format = String(primaryAsset.format || "").toLowerCase();
-                            mimeType = String(primaryAsset.mimeType || "").toLowerCase();
-                        }
-                    }
-                } catch (err) {
-                    console.warn("Worker item fetch fallback for", docSnap.id, err);
-                }
-            }
-
-            return {
-                id: docSnap.id,
-                ...data,
-                primaryAsset,
-                format,
-                mimeType
-            };
-        }));
-
-        documents.sort((a, b) => {
-            const aTime = a.publishedAt?.toMillis?.() || a.createdAt?.toMillis?.() || 0;
-            const bTime = b.publishedAt?.toMillis?.() || b.createdAt?.toMillis?.() || 0;
-            return bTime - aTime;
-        });
+        const getTimestamp = value => {
+            if (value?.toMillis) return value.toMillis();
+            const parsed = Date.parse(value || "");
+            return Number.isFinite(parsed) ? parsed : 0;
+        };
+        documents.sort((a, b) =>
+            (getTimestamp(b.publishedAt) || getTimestamp(b.createdAt))
+            - (getTimestamp(a.publishedAt) || getTimestamp(a.createdAt))
+        );
 
         allLibraryItems = documents;
-
         updateCategoryCounters();
         filterLibraryItems();
 
@@ -1901,14 +1864,14 @@ async function loadPublishedItems() {
             }
         }
     } catch (error) {
-        console.error("Digital Library Firestore error:", error);
+        console.error("Digital Library loading error:", error);
         allLibraryItems = [];
         filteredLibraryItems = [];
         updateCategoryCounters();
         renderBookshelf();
         renderCollectionGrid();
         if (libraryStatus) {
-            libraryStatus.textContent = "Chưa kết nối được Firestore. Hãy kiểm tra cấu hình mạng và Security Rules.";
+            libraryStatus.textContent = "Chưa kết nối được thư viện. Hãy kiểm tra kết nối mạng và thử tải lại trang.";
         }
     }
 }
