@@ -828,8 +828,44 @@ async function listPublished(url, token, env) {
     const categoryId = url.searchParams.get("categoryId");
     const contentType = url.searchParams.get("contentType") || url.searchParams.get("type");
     const tag = url.searchParams.get("tag");
-    const filtered = items.filter(item => (!categoryId || item.categoryId === categoryId) && (!contentType || item.contentType === contentType || (!item.contentType && item.type === contentType) || (contentType === "ebook" && item.type === "pdf") || (contentType === "podcast" && item.type === "audio") || (contentType === "postcard" && item.type === "image")) && (!tag || (Array.isArray(item.tags) && item.tags.includes(tag))));
-    return json({ items: filtered });
+    const filtered = items.filter(item => {
+        const matchesCategory = !categoryId || item.categoryId === categoryId;
+        const matchesType = !contentType
+            || item.contentType === contentType
+            || (!item.contentType && item.type === contentType)
+            || (contentType === "ebook" && item.type === "pdf")
+            || (contentType === "podcast" && item.type === "audio")
+            || (contentType === "postcard" && item.type === "image");
+        const matchesTag = !tag || (Array.isArray(item.tags) && item.tags.includes(tag));
+        return matchesCategory && matchesType && matchesTag;
+    });
+
+    // Resolve asset metadata server-side in parallel. Return public metadata only.
+    const enriched = await Promise.all(filtered.map(async item => {
+        const assets = await listSubcollection("libraryItems/" + item.id, "assets", token || "", env);
+        const primary = assets.find(asset => asset.isPrimary === true)
+            || assets.find(asset => asset.assetType === "original")
+            || assets[0]
+            || null;
+        const primaryAsset = primary ? {
+            id: primary.id,
+            assetType: primary.assetType || "original",
+            format: primary.format || "",
+            mimeType: primary.mimeType || "",
+            sizeBytes: Number(primary.sizeBytes || 0),
+            isPrimary: primary.isPrimary === true,
+            access: primary.access || "public"
+        } : null;
+
+        return {
+            ...item,
+            primaryAsset,
+            format: String(primaryAsset?.format || "").toLowerCase(),
+            mimeType: String(primaryAsset?.mimeType || "").toLowerCase()
+        };
+    }));
+
+    return json({ items: enriched });
 }
 
 async function getPublishedItem(id, token, env) {
@@ -1020,6 +1056,7 @@ const DEFAULT_ALLOWED_ORIGINS = [
     "https://a5-k68-website.pages.dev",
     "http://127.0.0.1:5500",
     "http://localhost:5500",
+    "http://192.168.1.103:5500",
     "http://192.168.1.104:5500"
 ];
 
@@ -1031,7 +1068,19 @@ function corsHeaders(request, env) {
         .filter(Boolean);
     const allowed = [...new Set([...DEFAULT_ALLOWED_ORIGINS, ...configured])];
 
-    if (origin && !allowed.includes(origin)) {
+    let isCloudflarePreview = false;
+    if (origin) {
+        try {
+            const parsedOrigin = new URL(origin);
+            isCloudflarePreview = parsedOrigin.protocol === "https:"
+                && parsedOrigin.hostname.endsWith(".a5-k68-website.pages.dev")
+                && parsedOrigin.port === "";
+        } catch {
+            isCloudflarePreview = false;
+        }
+    }
+
+    if (origin && !allowed.includes(origin) && !isCloudflarePreview) {
         throw new HttpError(403, "Origin không được phép truy cập API.");
     }
 
