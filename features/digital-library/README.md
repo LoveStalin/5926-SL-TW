@@ -69,6 +69,7 @@ Chứa logic ứng dụng:
 - `video-theme.js`: tạo hiệu ứng nền video của trang chính
 - `view-counter.js`: ghi nhận và cập nhật lượt xem
 - `firebase.js`: khởi tạo Firebase Authentication và Firestore
+- `formatters.js`: các hàm định dạng dữ liệu và chọn asset độc lập với giao diện
 
 ### `styles/`
 
