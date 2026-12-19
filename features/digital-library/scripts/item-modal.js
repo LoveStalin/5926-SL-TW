@@ -16,7 +16,6 @@ export function createItemModal({
     qrTargetUrl,
     itemOpenButton,
     qrCanvas,
-    itemMetadata,
     libraryAuth,
     i18n,
     getPrimaryAsset,
