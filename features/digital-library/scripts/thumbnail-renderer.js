@@ -220,6 +220,7 @@ export function createThumbnailRenderer({ getAssetUrl, maxConcurrentRenders = 2 
 
     return {
         scheduleThumbnailRender,
+        getPdfJs,
         disconnectThumbnailObserver() {
             if (thumbnailRenderObserver) thumbnailRenderObserver.disconnect();
         }
