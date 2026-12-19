@@ -604,3 +604,15 @@ body * {
         transition: none;
     }
 }
+
+
+/* Mobile: never hide primary page sections while waiting for IntersectionObserver. */
+@media (max-width: 768px) {
+    .reveal-on-scroll,
+    .reveal-on-scroll.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        will-change: auto;
+    }
+}
