@@ -828,7 +828,17 @@ async function listPublished(url, token, env) {
     const categoryId = url.searchParams.get("categoryId");
     const contentType = url.searchParams.get("contentType") || url.searchParams.get("type");
     const tag = url.searchParams.get("tag");
-    const filtered = items.filter(item => (!categoryId || item.categoryId === categoryId) && (!contentType || item.contentType === contentType || (!item.contentType && item.type === contentType) || (contentType === "ebook" && item.type === "pdf") || (contentType === "podcast" && item.type === "audio") || (contentType === "postcard" && item.type === "image")) && (!tag || (Array.isArray(item.tags) && item.tags.includes(tag)));
+    const filtered = items.filter(item => {
+        const matchesCategory = !categoryId || item.categoryId === categoryId;
+        const matchesType = !contentType
+            || item.contentType === contentType
+            || (!item.contentType && item.type === contentType)
+            || (contentType === "ebook" && item.type === "pdf")
+            || (contentType === "podcast" && item.type === "audio")
+            || (contentType === "postcard" && item.type === "image");
+        const matchesTag = !tag || (Array.isArray(item.tags) && item.tags.includes(tag));
+        return matchesCategory && matchesType && matchesTag;
+    });
 
     // Resolve asset metadata server-side in parallel. Return public metadata only.
     const enriched = await Promise.all(filtered.map(async item => {
