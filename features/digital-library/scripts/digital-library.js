@@ -92,11 +92,6 @@ const librarySearchInput = document.getElementById("librarySearchInput");
 const clearSearchBtn = document.getElementById("clearSearchBtn");
 const siteMenuToggle = document.getElementById("siteMenuToggle");
 const siteMenu = document.getElementById("siteMenu");
-const ambientMusicCapsule = document.getElementById("ambientMusicCapsule");
-const ambientToggleBtn = document.getElementById("ambientToggleBtn");
-const ambientPlayIcon = document.getElementById("ambientPlayIcon");
-const ambientTrackTitle = document.getElementById("ambientTrackTitle");
-const ambientTrackSub = document.getElementById("ambientTrackSub");
 const particlesContainer = document.getElementById("particlesContainer");
 
 const countAllEl = document.getElementById("countAll");
@@ -327,72 +322,6 @@ function filterLibraryItems() {
     resetActiveShelfIndex();
     renderBookshelf();
     renderCollectionGrid();
-}
-
-
-
-
-
-
-
-let ambientAudioCtx = null;
-let ambientGain = null;
-let isAmbientPlaying = false;
-
-function toggleAmbientAudio() {
-    if (isAmbientPlaying) {
-        stopAmbientAudio();
-    } else {
-        startAmbientAudio();
-    }
-}
-
-function startAmbientAudio() {
-    try {
-        if (!ambientAudioCtx) {
-            ambientAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (ambientAudioCtx.state === "suspended") {
-            void ambientAudioCtx.resume();
-        }
-
-        ambientGain = ambientAudioCtx.createGain();
-        ambientGain.gain.setValueAtTime(0.001, ambientAudioCtx.currentTime);
-        ambientGain.gain.exponentialRampToValueAtTime(0.04, ambientAudioCtx.currentTime + 2);
-        ambientGain.connect(ambientAudioCtx.destination);
-
-        const frequencies = [220, 261.63, 329.63, 392, 440];
-        frequencies.forEach(freq => {
-            const osc = ambientAudioCtx.createOscillator();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(freq, ambientAudioCtx.currentTime);
-            osc.connect(ambientGain);
-            osc.start();
-        });
-
-        isAmbientPlaying = true;
-        if (ambientMusicCapsule) ambientMusicCapsule.classList.add("is-playing");
-        if (ambientPlayIcon) ambientPlayIcon.textContent = "Tạm dừng";
-        if (ambientTrackTitle) ambientTrackTitle.textContent = "Âm hưởng thư viện số";
-        if (ambientTrackSub) ambientTrackSub.textContent = "Đang phát-Yên tĩnh";
-    } catch (err) {
-        console.warn("Web Audio pad error:", err);
-    }
-}
-
-function stopAmbientAudio() {
-    if (ambientGain && ambientAudioCtx) {
-        ambientGain.gain.exponentialRampToValueAtTime(0.0001, ambientAudioCtx.currentTime + 0.8);
-        setTimeout(() => {
-            try { ambientAudioCtx.close(); } catch {}
-            ambientAudioCtx = null;
-        }, 850);
-    }
-    isAmbientPlaying = false;
-    if (ambientMusicCapsule) ambientMusicCapsule.classList.remove("is-playing");
-    if (ambientPlayIcon) ambientPlayIcon.textContent = "Phát";
-    if (ambientTrackTitle) ambientTrackTitle.textContent = "Không gian đọc A5";
-    if (ambientTrackSub) ambientTrackSub.textContent = "Bấm để bật âm hưởng";
 }
 
 function createAmbientParticles() {
@@ -816,10 +745,6 @@ if (clearSearchBtn) {
             filterLibraryItems();
         }
     });
-}
-
-if (ambientToggleBtn) {
-    ambientToggleBtn.addEventListener("click", toggleAmbientAudio);
 }
 
 if (siteMenuToggle && siteMenu) {
