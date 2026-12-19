@@ -2737,10 +2737,6 @@ button {
         display: none;
     }
 
-    .page-shell {
-        width: calc(100% - 28px);
-    }
-
     .shelf-stage-viewport {
         padding: 20px 10px 10px;
     }
