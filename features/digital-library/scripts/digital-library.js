@@ -253,12 +253,11 @@ const {
 } = createItemModal({
     itemPreview, itemMetadata, itemModal, itemModalType, itemModalTitle,
     itemModalDescription, itemModalStatus, itemRatingSummary, itemRatingStatus,
-    itemRatingStars, qrTargetUrl, itemOpenButton, qrCanvas, libraryAuth, i18n,
+    itemRatingStars, qrTargetUrl, itemOpenButton, qrCanvas, i18n,
     getPrimaryAsset, assetUrl, formatDuration, formatRatio, formatBytes,
     getPdfJs, formatViewCount, paintRatingStars, loadItemRating,
     buildLibraryItemUrl, audioPlayerUrl, videoPlayerUrl, recordItemView,
     QRCode, workerApiBaseUrl: WORKER_API_BASE_URL,
-    getActiveItemId: () => activeItemId,
     setActiveItemId: value => { activeItemId = value; }
 });
 
