@@ -6,11 +6,8 @@
 :root {
     color-scheme: dark;
     --bg: #090d0b;
-    --bg-gradient: radial-gradient(circle at 50% 0%, #15221b 0%, #090d0b 70%);
     --surface: #101613;
-    --surface-2: #151e19;
     --surface-glass: rgba(16, 23, 19, 0.78);
-    --surface-glass-border: rgba(255, 255, 255, 0.09);
     --ink: #f4f6f3;
     --ink-secondary: #9ea8a1;
     --ink-muted: #677169;
@@ -29,7 +26,6 @@
     --font-sans: "Times New Roman", Times, serif;
     --font-mono: "Times New Roman", Times, serif;
     --ease-spring: cubic-bezier(0.2, 0.9, 0.3, 1);
-    --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *, *::before, *::after {
