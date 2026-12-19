@@ -1,3 +1,5 @@
+import { recordLibraryView } from "./view-counter.js";
+
 (() => {
     "use strict";
 
@@ -66,10 +68,9 @@
             if (!videoFormats.includes(format) && !String(asset.mimeType || "").startsWith("video/")) {
                 throw new Error("Tài liệu này không phải file video được hỗ trợ.");
             }
-            void fetch(apiBase.replace(/\/+$/, "") + "/api/v1/library/" + encodeURIComponent(itemId) + "/view", {
-                method: "POST",
-                headers: { accept: "application/json" }
-            }).catch(error => console.warn("[Digital Library] View count failed:", error));
+            void recordLibraryView(itemId).catch(error => {
+                console.warn("[Digital Library] View count failed:", error);
+            });
 
             titleEl.textContent = item.title || "Video";
             authorEl.textContent = getAuthors(item);
