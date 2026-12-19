@@ -95,7 +95,9 @@ Chứa lớp đa ngôn ngữ và các từ điển:
 
 ### `config/`
 
-Chứa các quy tắc bảo mật hoặc cấu hình liên quan đến backend của thư viện.
+- `firestore.rules`: quy tắc bảo mật truy cập Firestore của Digital Library.
+- File này được tham chiếu từ `firebase.json` ở thư mục gốc repository; đây là cấu hình bảo mật backend, không phải cấu hình giao diện.
+- Mọi thay đổi đối với Security Rules cần được rà soát và kiểm thử riêng trước khi triển khai, không gộp tùy tiện vào các đợt cleanup frontend.
 
 ## Thứ tự tài nguyên của trang chính
 
