@@ -1,6 +1,7 @@
 import { libraryAuth, libraryDb } from "./firebase.js";
 import { recordLibraryView } from "./view-counter.js";
 import { i18n, setLanguage, getLanguageMode } from "../i18n/index.js";
+import { formatBytes, formatRatio, getPrimaryAsset } from "./formatters.js";
 import QRCode from "https://cdn.jsdelivr.net/npm/qrcode@1.5.4/+esm";
 import {
     createUserWithEmailAndPassword,
@@ -272,18 +273,6 @@ function buildLibraryItemUrl(itemId) {
     return PUBLIC_LIBRARY_URL + "?item=" + encodeURIComponent(itemId) + "&source=qr";
 }
 
-function formatBytes(bytes) {
-    if (!Number.isFinite(bytes) || bytes <= 0) return "—";
-    const units = ["B", "KB", "MB", "GB"];
-    let value = bytes;
-    let index = 0;
-    while (value >= 1024 && index < units.length - 1) {
-        value /= 1024;
-        index++;
-    }
-    return value >= 10 || index === 0 ? value.toFixed(0) + " " + units[index] : value.toFixed(1) + " " + units[index];
-}
-
 function formatDuration(seconds) {
     if (!Number.isFinite(seconds) || seconds < 0) return "—";
     const total = Math.round(seconds);
@@ -293,13 +282,6 @@ function formatDuration(seconds) {
     if (hours > 0) return hours + " giờ " + minutes + " phút " + secs + " giây";
     if (minutes > 0) return minutes + " phút " + secs + " giây";
     return secs + " giây";
-}
-
-function formatRatio(width, height) {
-    if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) return "—";
-    const gcd = (a, b) => b ? gcd(b, a % b) : a;
-    const divisor = gcd(Math.round(width), Math.round(height));
-    return Math.round(width / divisor) + ":" + Math.round(height / divisor);
 }
 
 function assetUrl(itemId) {
@@ -315,13 +297,6 @@ function audioPlayerUrl(itemId) {
 function videoPlayerUrl(itemId) {
     const query = "?item=" + encodeURIComponent(itemId);
     return "./pages/video-player.html" + query + (USE_LOCAL_WORKER ? "&api=local" : "");
-}
-
-function getPrimaryAsset(assets = []) {
-    return assets.find(asset => asset.isPrimary === true)
-        || assets.find(asset => asset.assetType === "original")
-        || assets[0]
-        || null;
 }
 
 function appendMetadata(label, value) {
