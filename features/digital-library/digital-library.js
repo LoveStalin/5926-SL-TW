@@ -339,8 +339,10 @@ function formatViewCount(value) {
     const count = Number.isSafeInteger(Number(value)) && Number(value) >= 0
         ? Number(value)
         : 0;
-    return new Intl.NumberFormat(i18n.language).format(count) + " " +
-        i18n.t("interface.luot-xem");
+    const viewLabel = count === 1
+        ? i18n.t("interface.luot-xem-so-it")
+        : i18n.t("interface.luot-xem");
+    return new Intl.NumberFormat(i18n.language).format(count) + " " + viewLabel;
 }
 
 function updateLocalViewCount(itemId, count) {
