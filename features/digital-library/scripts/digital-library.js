@@ -1,7 +1,7 @@
 import { libraryAuth, libraryDb } from "./firebase.js";
 import { recordLibraryView } from "./view-counter.js";
 import { i18n, setLanguage, getLanguageMode } from "../i18n/index.js";
-import { formatBytes, formatRatio, getPrimaryAsset, formatDuration, formatRatingSummary, getItemCategory, getDeterministicTheme, escapeHtml } from "./formatters.js";
+import { formatBytes, formatRatio, getPrimaryAsset, formatDuration, formatRatingSummary, getItemCategory, getDeterministicTheme, escapeHtml, sortLibraryItemsByPublishedDate } from "./formatters.js";
 import { createThumbnailRenderer } from "./thumbnail-renderer.js";
 import QRCode from "https://cdn.jsdelivr.net/npm/qrcode@1.5.4/+esm";
 import {
@@ -1506,15 +1506,7 @@ async function loadPublishedItems() {
             return;
         }
 
-        const getTimestamp = value => {
-            if (value?.toMillis) return value.toMillis();
-            const parsed = Date.parse(value || "");
-            return Number.isFinite(parsed) ? parsed : 0;
-        };
-        documents.sort((a, b) =>
-            (getTimestamp(b.publishedAt) || getTimestamp(b.createdAt))
-            - (getTimestamp(a.publishedAt) || getTimestamp(a.createdAt))
-        );
+        sortLibraryItemsByPublishedDate(documents);
 
         allLibraryItems = documents;
         updateCategoryCounters();
