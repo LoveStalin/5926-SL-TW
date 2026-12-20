@@ -224,3 +224,18 @@ The audience selection dialog now has a clearer welcome identity:
 - Added the motto to Vietnamese, English and Simplified Chinese locale dictionaries.
 
 Only the homepage HTML, locale dictionaries and visual CSS were changed for this refinement. No authentication, audience-selection event handling, backend or storage behavior was modified.
+
+
+## 18. Phase 5 implementation notes
+
+Responsive and accessibility polish was added as a final CSS-only layer:
+- Corrected mobile bottom-dock safe-area spacing so the home-indicator inset is applied once.
+- Allowed long global navigation labels to wrap cleanly on narrow phones.
+- Added bottom clearance so the fixed dock does not cover the end of homepage content.
+- Standardized comfortable mobile tap heights for primary controls and filters.
+- Added visible keyboard-focus rings across navigation, bookshelf, catalog, account and modal actions.
+- Improved small-screen audience-dialog scrolling and retained a viewport-height fallback.
+- Expanded reduced-motion support to suppress non-essential transitions and animations.
+- Added a stronger solid-surface fallback for browsers without backdrop-filter.
+
+No HTML, JavaScript, authentication, Worker, Firestore, database, storage, upload or media-player files were changed in Phase 5. Visual validation on actual devices and full end-to-end regression remain manual Preview tasks.
