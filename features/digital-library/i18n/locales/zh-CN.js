@@ -349,6 +349,7 @@ export default {
     "Đăng xuất": "退出登录",
     "CHÀO MỪNG ĐẾN VỚI THƯ VIỆN SỐ CỦA TẬP THỂ A5-K68": "欢迎来到A5-K68班级数字图书馆",
     "Bạn là:": "您的身份是：",
+    "Tri thức. Chạm là hiểu.": "知识，触手可及。",
     "Hãy chọn một nhóm để trải nghiệm thư viện của tập thể chúng mình!": "请选择身份，开始使用我们的图书馆！",
     "Học sinh": "学生",
     "Sử dụng thư viện để học tập và khám phá các tài liệu": "使用图书馆学习并查找资料",
