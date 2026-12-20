@@ -195,3 +195,20 @@ The Library Catalog visual layer was redesigned without changing catalog markup 
 - Reduced-motion and no-backdrop-filter fallbacks retained.
 
 The existing search query, filtering, thumbnail rendering, QR modal, open-item behavior, view counts and admin delete logic were left in the existing JavaScript module unchanged. Browser-level validation remains pending.
+
+
+## 16. Phase 4 implementation notes
+
+The Account & Publishing visual layer was updated in CSS only:
+- Login/register card, mode switch, labels and fields use the Glass Light system.
+- Account identity, role chip, diagnostics rows and status messaging receive clearer hierarchy.
+- File drop zone is restyled while preserving the existing native file input and its click target.
+- Audience selection dialog receives a light glass backdrop and responsive option cards.
+- Primary actions, refresh and sign-out controls receive consistent visual treatment.
+- Mobile layout, reduced-motion behavior and no-backdrop-filter fallbacks are included.
+
+Safety boundary for this phase:
+- No HTML or JavaScript files changed.
+- Firebase Authentication calls, email verification, Worker endpoints, request headers/bodies, upload limits, metadata, role checks and account state transitions remain in their existing implementation.
+- No Firestore rules, Worker code, storage configuration, schema or environment settings changed.
+- Browser-level auth/upload regression tests remain pending and must be completed in Preview before merge/deploy.
