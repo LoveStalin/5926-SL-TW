@@ -348,6 +348,7 @@ export default {
     "Đăng xuất": "Log out",
     "CHÀO MỪNG ĐẾN VỚI THƯ VIỆN SỐ CỦA TẬP THỂ A5-K68": "WELCOME TO THE A5-K68 DIGITAL LIBRARY",
     "Bạn là:": "I am a:",
+    "Tri thức. Chạm là hiểu.": "Knowledge. One touch away.",
     "Hãy chọn một nhóm để trải nghiệm thư viện của tập thể chúng mình!": "Choose a group to use our library!",
     "Học sinh": "Student",
     "Sử dụng thư viện để học tập và khám phá các tài liệu": "Use the library to study and find new things",
