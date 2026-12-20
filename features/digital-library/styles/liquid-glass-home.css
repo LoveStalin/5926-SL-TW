@@ -2108,3 +2108,383 @@ body.video-scrolled .library-video-overlay {
     transform: none;
   }
 }
+
+
+/* ==========================================================================
+   AUDIENCE WELCOME — EDITORIAL DETAILS & CLEARER CHOICE CARDS
+   ========================================================================== */
+
+.audience-dialog {
+  position: relative;
+  isolation: isolate;
+  max-width: 620px;
+  padding: clamp(26px, 4vw, 42px);
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(93,177,255,.15), transparent 42%),
+    radial-gradient(ellipse at 100% 22%, rgba(163,190,255,.13), transparent 38%),
+    linear-gradient(145deg, rgba(255,255,255,.84), rgba(255,255,255,.62) 58%, rgba(246,250,255,.76));
+}
+
+.audience-dialog::before,
+.audience-dialog::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  filter: blur(42px);
+  pointer-events: none;
+}
+
+.audience-dialog::before {
+  top: -145px;
+  left: -85px;
+  background: rgba(76,163,255,.2);
+}
+
+.audience-dialog::after {
+  right: -120px;
+  bottom: -150px;
+  background: rgba(126,160,255,.16);
+}
+
+.audience-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 auto 24px;
+  padding: 7px 14px 7px 7px;
+  border: 1px solid rgba(255,255,255,.88);
+  border-radius: 17px;
+  background: rgba(255,255,255,.46);
+  box-shadow: 0 7px 22px rgba(45,75,110,.055), inset 0 1px 0 rgba(255,255,255,.96);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+}
+
+.audience-brand-mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(145deg, #2998f6, #0067d8);
+  box-shadow: 0 5px 13px rgba(0,113,227,.2), inset 0 1px 0 rgba(255,255,255,.4);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.audience-brand-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  color: #273647;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .055em;
+  line-height: 1.15;
+}
+
+.audience-brand-name span {
+  color: #8994a2;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+.audience-dialog > .eyebrow {
+  margin: 0 0 12px;
+  color: #3977b5;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .19em;
+  line-height: 1.6;
+}
+
+.audience-dialog h2 {
+  margin: 0;
+  color: #182331;
+  font-size: clamp(34px, 5vw, 43px);
+  font-weight: 750;
+  letter-spacing: -.055em;
+  line-height: 1.12;
+}
+
+.audience-intro {
+  max-width: 430px;
+  margin: 13px auto 0;
+  color: #6d7886;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.audience-manifesto {
+  margin: 18px 0 0;
+  color: #2677c3;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .015em;
+}
+
+.audience-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: min(100%, 250px);
+  margin: 23px auto 24px;
+}
+
+.audience-divider span {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, rgba(104,139,177,.25));
+}
+
+.audience-divider span:last-child {
+  transform: scaleX(-1);
+}
+
+.audience-divider i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(49,132,205,.55);
+  box-shadow: 0 0 0 4px rgba(49,132,205,.08);
+}
+
+.audience-options {
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.audience-option {
+  position: relative;
+  isolation: isolate;
+  min-height: 224px;
+  overflow: hidden;
+  padding: 24px 20px 22px;
+  gap: 10px;
+  border: 1px solid rgba(255,255,255,.94);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(112,181,255,.13), transparent 62%),
+    linear-gradient(145deg, rgba(255,255,255,.76), rgba(245,249,255,.48));
+  box-shadow:
+    0 12px 28px rgba(42,67,94,.065),
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 -1px 0 rgba(255,255,255,.4);
+  backdrop-filter: blur(24px) saturate(1.55);
+  -webkit-backdrop-filter: blur(24px) saturate(1.55);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background 220ms ease;
+}
+
+.audience-option::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -44px;
+  right: -35px;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: rgba(88,164,238,.1);
+  filter: blur(2px);
+}
+
+.audience-option::after {
+  content: "↗";
+  position: absolute;
+  top: 15px;
+  right: 16px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 50%;
+  color: #7c91a7;
+  background: rgba(255,255,255,.5);
+  font-size: 14px;
+  opacity: .72;
+  transition: transform 180ms ease, color 180ms ease, background 180ms ease;
+}
+
+.audience-option:hover:not(:disabled),
+.audience-option:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(92,164,232,.48);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(112,181,255,.19), transparent 65%),
+    linear-gradient(145deg, rgba(255,255,255,.9), rgba(239,247,255,.66));
+  box-shadow:
+    0 18px 36px rgba(42,93,145,.12),
+    inset 0 1px 0 rgba(255,255,255,1);
+}
+
+.audience-option:focus-visible {
+  outline: 3px solid rgba(0,113,227,.24);
+  outline-offset: 3px;
+}
+
+.audience-option:hover::after {
+  color: #0878d8;
+  background: rgba(255,255,255,.86);
+  transform: translate(2px,-2px);
+}
+
+.audience-icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  margin-bottom: 5px;
+  border: 1px solid rgba(255,255,255,.92);
+  border-radius: 19px;
+  color: #fff;
+  background: linear-gradient(145deg, #54aaf5, #176fc6);
+  box-shadow: 0 9px 20px rgba(27,119,202,.2), inset 0 1px 0 rgba(255,255,255,.48);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.audience-option:nth-child(2) .audience-icon {
+  color: #fff;
+  background: linear-gradient(145deg, #8d9ff0, #6478c7);
+  box-shadow: 0 9px 20px rgba(100,120,199,.2), inset 0 1px 0 rgba(255,255,255,.48);
+}
+
+.audience-option strong {
+  color: #1c2b3b;
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -.02em;
+}
+
+.audience-subtitle {
+  color: #4381b9;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.audience-option span:last-child {
+  max-width: 230px;
+  color: #687788;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.audience-status:empty {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .audience-modal {
+    padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+  }
+
+  .audience-dialog {
+    max-height: min(90dvh, 760px);
+    padding: 24px 18px;
+    border-radius: 25px;
+  }
+
+  .audience-brand {
+    margin-bottom: 19px;
+  }
+
+  .audience-dialog > .eyebrow {
+    font-size: 9px;
+    letter-spacing: .14em;
+  }
+
+  .audience-intro {
+    font-size: 13px;
+  }
+
+  .audience-manifesto {
+    margin-top: 14px;
+  }
+
+  .audience-divider {
+    margin: 18px auto;
+  }
+
+  .audience-options {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .audience-option {
+    min-height: 205px;
+    padding: 20px 12px 17px;
+    border-radius: 18px;
+  }
+
+  .audience-option::after {
+    top: 10px;
+    right: 10px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .audience-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    font-size: 15px;
+  }
+
+  .audience-option strong {
+    font-size: 14px;
+  }
+
+  .audience-option span:last-child {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 390px) {
+  .audience-options {
+    grid-template-columns: 1fr;
+  }
+
+  .audience-option {
+    min-height: 0;
+    padding: 18px 16px;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .audience-brand,
+  .audience-option,
+  .audience-option::after {
+    background: rgba(255,255,255,.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audience-option,
+  .audience-option::after {
+    transition: none;
+  }
+
+  .audience-option:hover:not(:disabled),
+  .audience-option:focus-visible {
+    transform: none;
+  }
+}
