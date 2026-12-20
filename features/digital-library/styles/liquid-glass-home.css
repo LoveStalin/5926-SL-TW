@@ -2131,7 +2131,7 @@ body.video-scrolled .library-video-overlay {
 .audience-dialog::after {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   width: 210px;
   height: 210px;
   border-radius: 50%;
@@ -2149,6 +2149,11 @@ body.video-scrolled .library-video-overlay {
   right: -120px;
   bottom: -150px;
   background: rgba(126,160,255,.16);
+}
+
+.audience-dialog > * {
+  position: relative;
+  z-index: 1;
 }
 
 .audience-brand {
@@ -2388,7 +2393,7 @@ body.video-scrolled .library-video-overlay {
   line-height: 1.6;
 }
 
-.audience-status:empty {
+#audienceStatus:empty {
   display: none;
 }
 
