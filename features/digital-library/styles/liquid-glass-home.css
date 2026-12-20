@@ -604,3 +604,29 @@ body.video-scrolled .library-video-overlay {
     transition: none;
   }
 }
+
+
+/* The mobile dock is the A5-wide destination switcher, not library section navigation. */
+@media (max-width: 700px) {
+  .topbar .topbar-nav > .nav-pill {
+    display: none;
+  }
+
+  .topbar .site-menu-toggle {
+    display: none;
+  }
+
+  .topbar .site-menu {
+    display: none;
+  }
+
+  .mobile-bottom-nav-item {
+    gap: 5px;
+    font-size: 9px;
+    letter-spacing: -.01em;
+  }
+
+  .mobile-bottom-nav-item span {
+    white-space: nowrap;
+  }
+}
