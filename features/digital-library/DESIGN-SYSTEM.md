@@ -169,3 +169,15 @@ The mobile bottom dock represents the three primary destinations of the wider A5
 - Class Management: ../../features/auth/class-login.html
 
 On mobile, hide the library-only section pills and the redundant hamburger menu. Keep the desktop top navigation and its existing site menu unchanged. The dock labels reuse the existing locale keys.
+
+
+## 14. Phase 2 implementation notes
+
+The 3D bookshelf presentation uses the Glass Light visual layer while preserving its existing DOM hooks and interaction implementation:
+- Light gallery-style stage with a restrained blue ambient highlight.
+- Translucent category filter container and clearer selected state.
+- Light shelf surface, navigation controls and spotlight panel.
+- Responsive category scrolling and spotlight stacking on narrow screens.
+- Reduced-motion and no-backdrop-filter fallbacks.
+
+No bookshelf JavaScript, item data, ratings, open/details actions, category filter behavior or backend contracts were changed. Visual validation on real mobile Safari remains required before proceeding.
