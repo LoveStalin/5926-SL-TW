@@ -1502,3 +1502,142 @@ body.video-scrolled .library-video-overlay {
     transform: none;
   }
 }
+
+
+/* ==========================================================================
+   PHASE 3 REFINEMENT — GLASS CARD SURFACES & TACTILE GLASS ACTIONS
+   ========================================================================== */
+
+.book-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.58), rgba(255,255,255,.34) 58%, rgba(255,255,255,.48));
+  border: 1px solid rgba(255,255,255,.76);
+  box-shadow:
+    0 16px 42px rgba(31,45,61,.075),
+    inset 0 1px 0 rgba(255,255,255,.9),
+    inset 0 -1px 0 rgba(255,255,255,.28);
+  backdrop-filter: blur(26px) saturate(1.55);
+  -webkit-backdrop-filter: blur(26px) saturate(1.55);
+}
+
+.book-card::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.95) 24%, rgba(255,255,255,.8) 76%, transparent);
+  pointer-events: none;
+}
+
+.book-card:hover {
+  border-color: rgba(255,255,255,.94);
+  box-shadow:
+    0 22px 52px rgba(31,45,61,.105),
+    0 0 0 1px rgba(0,113,227,.055),
+    inset 0 1px 0 rgba(255,255,255,.96);
+}
+
+.book-card-body {
+  position: relative;
+  z-index: 1;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.56), rgba(255,255,255,.32) 60%, rgba(255,255,255,.48));
+  border-top: 1px solid rgba(255,255,255,.7);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+}
+
+.book-card-actions .qr-card-button {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 14px;
+  box-shadow:
+    0 8px 22px rgba(31,45,61,.065),
+    inset 0 1px 0 rgba(255,255,255,.72);
+  backdrop-filter: blur(22px) saturate(1.55);
+  -webkit-backdrop-filter: blur(22px) saturate(1.55);
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.book-card-actions .qr-card-button::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: rgba(255,255,255,.82);
+  pointer-events: none;
+}
+
+.book-card-actions .primary-button {
+  color: #fff;
+  background:
+    linear-gradient(135deg, rgba(27,143,255,.9), rgba(0,101,218,.82));
+  border-color: rgba(255,255,255,.42);
+  box-shadow:
+    0 9px 24px rgba(0,113,227,.2),
+    inset 0 1px 0 rgba(255,255,255,.42),
+    inset 0 -1px 0 rgba(0,54,130,.12);
+}
+
+.book-card-actions .primary-button:hover:not(:disabled) {
+  color: #fff;
+  background:
+    linear-gradient(135deg, rgba(44,155,255,.96), rgba(0,105,224,.9));
+  box-shadow:
+    0 12px 28px rgba(0,113,227,.25),
+    inset 0 1px 0 rgba(255,255,255,.52);
+  transform: translateY(-2px);
+}
+
+.book-card-actions .secondary-button {
+  color: #303944;
+  background: rgba(255,255,255,.42);
+  border-color: rgba(255,255,255,.82);
+}
+
+.book-card-actions .secondary-button:hover:not(:disabled) {
+  color: #006fd6;
+  background: rgba(255,255,255,.62);
+  border-color: rgba(255,255,255,.96);
+  box-shadow:
+    0 10px 25px rgba(31,45,61,.085),
+    inset 0 1px 0 rgba(255,255,255,.92);
+  transform: translateY(-2px);
+}
+
+.book-card-actions .qr-card-button:active:not(:disabled) {
+  transform: translateY(0) scale(.985);
+  box-shadow: 0 4px 12px rgba(31,45,61,.07), inset 0 1px 2px rgba(31,45,61,.06);
+}
+
+.delete-book-button {
+  background: rgba(255,255,255,.48);
+  border-color: rgba(255,255,255,.76);
+  box-shadow: 0 8px 22px rgba(31,45,61,.075), inset 0 1px 0 rgba(255,255,255,.86);
+  backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .book-card,
+  .book-card-body,
+  .book-card-actions .qr-card-button,
+  .delete-book-button {
+    background: rgba(255,255,255,.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-card-actions .qr-card-button {
+    transition: none;
+  }
+}
