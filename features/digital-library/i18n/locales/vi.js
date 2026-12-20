@@ -101,6 +101,7 @@ export default {
         "ang-xuat": "Đăng xuất",
         "chao-mung-en-voi-thu-vien-so-cua-tap-the-a5-k68": "CHÀO MỪNG ĐẾN VỚI THƯ VIỆN SỐ A5-K68",
         "ban-la": "Bạn là:",
+        "tri-thuc-cham-la-hieu": "Tri thức. Chạm là hiểu.",
         "hay-chon-mot-nhom-de-trai-nghiem-thu-vien-cua-tap-the-chung-minh": "Hãy chọn một nhóm để trải nghiệm thư viện của lớp chúng mình!",
         "hs": "HS",
         "hoc-sinh": "Học sinh",
