@@ -512,3 +512,95 @@ body.video-scrolled .library-video-overlay {
   .hero-cta,
   .hero-secondary-cta { transition: none; }
 }
+
+
+/* Mobile primary navigation: a separate iOS-inspired glass dock.
+   The top header remains a compact utility strip for brand, language and menu. */
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .mobile-bottom-nav {
+    position: fixed;
+    z-index: 140;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    gap: 4px;
+    width: min(420px, calc(100% - 28px));
+    padding: 7px 9px calc(7px + env(safe-area-inset-bottom, 0px));
+    border: 1px solid rgba(255,255,255,.88);
+    border-bottom-color: rgba(0,0,0,.045);
+    border-radius: 23px 23px 0 0;
+    background: rgba(255,255,255,.82);
+    box-shadow:
+      0 -8px 32px rgba(29,29,31,.075),
+      inset 0 1px 0 rgba(255,255,255,.95);
+    backdrop-filter: blur(20px) saturate(1.35);
+    -webkit-backdrop-filter: blur(20px) saturate(1.35);
+  }
+
+  .mobile-bottom-nav-item {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 48px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 5px 3px;
+    border-radius: 15px;
+    color: #777780;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 550;
+    line-height: 1.2;
+    text-align: center;
+    transition: color 180ms ease, background 180ms ease;
+  }
+
+  .mobile-bottom-nav-item svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: 0 0 auto;
+  }
+
+  .mobile-bottom-nav-item:active,
+  .mobile-bottom-nav-item:focus-visible {
+    color: var(--accent);
+    background: rgba(0,113,227,.09);
+  }
+
+  .mobile-bottom-nav-item:focus-visible {
+    outline: 2px solid rgba(0,113,227,.72);
+    outline-offset: 1px;
+  }
+
+  .site-footer {
+    padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media (max-width: 700px) {
+    .mobile-bottom-nav {
+      background: rgba(255,255,255,.97);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-bottom-nav-item {
+    transition: none;
+  }
+}
