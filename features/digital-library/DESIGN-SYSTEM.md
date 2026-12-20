@@ -181,3 +181,17 @@ The 3D bookshelf presentation uses the Glass Light visual layer while preserving
 - Reduced-motion and no-backdrop-filter fallbacks.
 
 No bookshelf JavaScript, item data, ratings, open/details actions, category filter behavior or backend contracts were changed. Visual validation on real mobile Safari remains required before proceeding.
+
+
+## 15. Phase 3 implementation notes
+
+The Library Catalog visual layer was redesigned without changing catalog markup or JavaScript:
+- Search field: translucent glass surface, integrated search glyph, refined focus state.
+- Catalog heading and status row: modern sans-serif typography and quieter metadata.
+- Document grid: brighter gallery-style thumbnails, refined 3D cover presentation, softer card elevation and consistent radii.
+- Card content: improved hierarchy for type, title, description and view count.
+- Actions: clearer primary Open/Play and secondary QR actions.
+- Responsive layout: single-column cards on narrow screens and two-column tablet grid.
+- Reduced-motion and no-backdrop-filter fallbacks retained.
+
+The existing search query, filtering, thumbnail rendering, QR modal, open-item behavior, view counts and admin delete logic were left in the existing JavaScript module unchanged. Browser-level validation remains pending.
