@@ -1,0 +1,63 @@
+/* A5 Digital Library — Glass Light design tokens
+ * Phase 0 foundation only. This file is intentionally not imported yet,
+ * so it cannot change the current production or preview appearance.
+ */
+:root {
+  --dl-glass-canvas: #f5f5f7;
+  --dl-glass-surface: #ffffff;
+  --dl-glass-surface-raised: #ffffff;
+  --dl-glass-ink: #1d1d1f;
+  --dl-glass-ink-secondary: #6e6e73;
+  --dl-glass-ink-muted: #86868b;
+  --dl-glass-accent: #0071e3;
+  --dl-glass-accent-hover: #0077ed;
+  --dl-glass-accent-subtle: rgba(0, 113, 227, 0.08);
+  --dl-glass-border: rgba(0, 0, 0, 0.06);
+  --dl-glass-border-strong: rgba(0, 0, 0, 0.1);
+  --dl-glass-focus: #0071e3;
+  --dl-glass-danger: #d92d20;
+
+  --dl-glass-nav: rgba(255, 255, 255, 0.78);
+  --dl-glass-control: rgba(255, 255, 255, 0.82);
+  --dl-glass-panel: rgba(255, 255, 255, 0.88);
+  --dl-glass-blur-nav: 24px;
+  --dl-glass-blur-control: 18px;
+  --dl-glass-blur-panel: 14px;
+
+  --dl-glass-radius-sm: 12px;
+  --dl-glass-radius-md: 16px;
+  --dl-glass-radius-lg: 24px;
+  --dl-glass-radius-xl: 30px;
+  --dl-glass-radius-pill: 999px;
+
+  --dl-glass-font-sans: "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+
+  --dl-glass-shadow-card:
+    0 8px 28px rgba(29, 29, 31, 0.045),
+    0 1px 3px rgba(29, 29, 31, 0.035);
+  --dl-glass-shadow-float:
+    0 16px 44px rgba(29, 29, 31, 0.09),
+    0 2px 8px rgba(29, 29, 31, 0.04);
+
+  --dl-glass-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dl-glass-duration-fast: 180ms;
+  --dl-glass-duration-normal: 260ms;
+  --dl-glass-duration-slow: 320ms;
+}
+
+/* Progressive enhancement: browsers without backdrop-filter keep a solid,
+   legible surface rather than a transparent layer over moving content. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --dl-glass-supports-backdrop-filter: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dl-glass-duration-fast: 1ms;
+    --dl-glass-duration-normal: 1ms;
+    --dl-glass-duration-slow: 1ms;
+  }
+}
