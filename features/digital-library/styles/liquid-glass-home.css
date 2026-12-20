@@ -1114,3 +1114,391 @@ body.video-scrolled .library-video-overlay {
     background: rgba(255,255,255,.94);
   }
 }
+
+
+/* ==========================================================================
+   PHASE 3 — LIBRARY CATALOG, SEARCH & DOCUMENT CARDS
+   Visual-only layer: existing search, filtering, rendering and actions stay intact.
+   ========================================================================== */
+
+.library-section {
+  position: relative;
+  padding: clamp(64px, 8vw, 104px) 0 clamp(76px, 9vw, 116px);
+  border-top: 1px solid rgba(29,29,31,.07);
+  background:
+    radial-gradient(ellipse at 88% 4%, rgba(0,113,227,.045), transparent 34%),
+    linear-gradient(180deg, #f7f8fa 0%, #f5f5f7 100%);
+}
+
+.library-section .section-intro {
+  align-items: flex-end;
+  gap: clamp(22px, 4vw, 52px);
+  margin-bottom: 34px;
+}
+
+.library-section .section-intro > div:first-child {
+  min-width: 0;
+  max-width: 620px;
+}
+
+.library-section .eyebrow {
+  color: #3479b8;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .19em;
+}
+
+.library-section .section-intro h2 {
+  max-width: 620px;
+  margin: 12px 0 0;
+  color: #1d1d1f;
+  font-family: var(--font-sans);
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: 1.08;
+}
+
+.collection-search-wrap {
+  flex: 0 1 390px;
+  min-width: min(320px, 100%);
+}
+
+.search-input-box {
+  position: relative;
+  isolation: isolate;
+}
+
+.search-input-box::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 17px;
+  width: 16px;
+  height: 16px;
+  border: 1.7px solid #747d88;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.search-input-box::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 31px;
+  top: calc(50% + 7px);
+  width: 7px;
+  height: 1.7px;
+  border-radius: 2px;
+  background: #747d88;
+  transform: rotate(45deg);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.search-input-box input {
+  min-height: 54px;
+  padding: 14px 48px 14px 46px;
+  border: 1px solid rgba(255,255,255,.78);
+  border-radius: 18px;
+  color: #1d1d1f;
+  background: rgba(255,255,255,.48);
+  box-shadow: 0 12px 30px rgba(31,45,61,.045), inset 0 1px 0 rgba(255,255,255,.82);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  backdrop-filter: blur(26px) saturate(1.55);
+  -webkit-backdrop-filter: blur(26px) saturate(1.55);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.search-input-box input::placeholder {
+  color: #858b94;
+}
+
+.search-input-box input:focus {
+  border-color: rgba(0,113,227,.35);
+  background: rgba(255,255,255,.64);
+  box-shadow: 0 0 0 4px rgba(0,113,227,.07), 0 14px 32px rgba(31,45,61,.06);
+}
+
+.clear-search-button {
+  z-index: 2;
+  right: 14px;
+  width: 25px;
+  height: 25px;
+  color: #626b75;
+  background: rgba(29,29,31,.07);
+  font-size: 17px;
+}
+
+.library-section .section-heading {
+  min-height: 48px;
+  padding: 0 2px 16px;
+  border-bottom-color: rgba(29,29,31,.08);
+}
+
+.library-section .notice {
+  color: #777e87;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.library-section .public-label {
+  color: #7c838c;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .07em;
+}
+
+.library-section .public-label i {
+  background: #28a56a;
+  box-shadow: 0 0 10px rgba(40,165,106,.35);
+}
+
+.library-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  align-items: stretch;
+  gap: clamp(16px, 2.2vw, 24px);
+  margin-top: 26px;
+}
+
+.book-card {
+  min-width: 0;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 23px;
+  color: #1d1d1f;
+  background: rgba(255,255,255,.74);
+  box-shadow: 0 12px 34px rgba(31,45,61,.055), inset 0 1px 0 rgba(255,255,255,.96);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0,113,227,.18);
+  box-shadow: 0 20px 44px rgba(31,45,61,.105), inset 0 1px 0 #fff;
+}
+
+.book-card-visual {
+  height: clamp(174px, 19vw, 208px);
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.98), rgba(238,243,249,.92) 62%, rgba(226,233,242,.9)),
+    #edf1f6;
+  border-bottom: 1px solid rgba(29,29,31,.055);
+}
+
+.card-object {
+  width: 116px;
+  height: 154px;
+  border-radius: 4px 8px 8px 4px;
+  border-color: rgba(255,255,255,.48);
+  box-shadow: 12px 17px 28px rgba(28,42,58,.24), -2px 0 3px rgba(255,255,255,.45);
+  transform: perspective(700px) rotateY(-13deg) rotateX(3deg) rotateZ(-1deg);
+  transition: transform 260ms ease, box-shadow 260ms ease;
+}
+
+.book-card:hover .card-object {
+  transform: perspective(700px) rotateY(-5deg) rotateX(1deg) translateY(-4px) scale(1.035);
+  box-shadow: 15px 20px 32px rgba(28,42,58,.2), -2px 0 3px rgba(255,255,255,.5);
+}
+
+.card-object small {
+  color: rgba(255,255,255,.86);
+  font-family: var(--font-sans);
+  font-size: 7px;
+  font-weight: 700;
+}
+
+.card-object strong {
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.12;
+}
+
+.card-object span {
+  color: rgba(255,255,255,.78);
+  font-family: var(--font-sans);
+  font-size: 7px;
+}
+
+.card-canvas-cover {
+  border-radius: inherit;
+}
+
+.book-card-body {
+  min-height: 216px;
+  padding: 20px 20px 18px;
+}
+
+.book-type {
+  color: #3479b8;
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.book-card h3 {
+  margin: 9px 0 7px;
+  color: #1d1d1f;
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.24;
+}
+
+.book-card p {
+  min-height: 42px;
+  color: #747b84;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.book-card-views {
+  margin-top: 13px;
+  color: #858b93;
+  font-family: var(--font-sans);
+  font-size: 11px;
+}
+
+.book-card-actions {
+  gap: 9px;
+  padding-top: 18px;
+}
+
+.book-card-actions .qr-card-button {
+  min-height: 43px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.book-card-actions .primary-button {
+  color: #fff;
+  background: #0878e8;
+  box-shadow: 0 6px 16px rgba(0,113,227,.18);
+}
+
+.book-card-actions .primary-button:hover:not(:disabled) {
+  background: #0069d5;
+  box-shadow: 0 9px 20px rgba(0,113,227,.24);
+}
+
+.book-card-actions .secondary-button {
+  color: #3e4650;
+  border-color: rgba(29,29,31,.1);
+  background: rgba(255,255,255,.58);
+}
+
+.book-card-actions .secondary-button:hover:not(:disabled) {
+  color: #006fd6;
+  border-color: rgba(0,113,227,.2);
+  background: rgba(0,113,227,.055);
+}
+
+.delete-book-button {
+  color: #b4232d;
+  border-color: rgba(180,35,45,.18);
+  background: rgba(255,255,255,.82);
+  box-shadow: 0 5px 16px rgba(31,45,61,.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.delete-book-button:hover {
+  color: #fff;
+  background: #c93642;
+}
+
+@media (max-width: 760px) {
+  .library-section {
+    padding: 58px 0 76px;
+  }
+
+  .library-section .section-intro {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .library-section .section-intro h2 {
+    font-size: clamp(29px, 8vw, 38px);
+  }
+
+  .collection-search-wrap {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .search-input-box input {
+    min-height: 52px;
+    font-size: 14px;
+  }
+
+  .library-section .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+    padding-bottom: 14px;
+  }
+
+  .library-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .book-card {
+    border-radius: 20px;
+  }
+
+  .book-card-visual {
+    height: 194px;
+  }
+
+  .book-card-body {
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .book-card-actions .qr-card-button {
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1050px) {
+  .library-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .search-input-box input {
+    background: rgba(255,255,255,.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-card,
+  .card-object,
+  .search-input-box input {
+    transition: none;
+  }
+
+  .book-card:hover,
+  .book-card:hover .card-object {
+    transform: none;
+  }
+}
