@@ -215,8 +215,9 @@ body.video-scrolled .library-video-overlay {
 }
 .site-menu-toggle span { background: #303036; }
 .site-menu {
-  top: calc(100% + 10px);
-  right: 0;
+  position: fixed;
+  top: 92px;
+  right: max(18px, calc((100vw - 1320px) / 2 + 18px));
   width: min(320px, 86vw);
   height: auto;
   min-height: 190px;
@@ -425,6 +426,7 @@ body.video-scrolled .library-video-overlay {
   .brand-mark { width: 36px; height: 36px; border-radius: 11px; }
   .brand-text strong { font-size: 10px; letter-spacing: .045em; }
   .topbar-nav { gap: 5px; }
+  .site-menu { top: 76px; right: 12px; }
   .language-switcher select {
     max-width: 88px;
     min-height: 34px;
@@ -497,7 +499,7 @@ body.video-scrolled .library-video-overlay {
   .library-video-scroll {
     background: rgba(255,255,255,.96);
   }
-  .library-video-scroll { color: #1d1d1f; }
+  .library-video-scroll { color: #1d1d1f; border-color: rgba(0,0,0,.12); }
 }
 
 @media (prefers-reduced-motion: reduce) {
