@@ -2493,3 +2493,151 @@ body.video-scrolled .library-video-overlay {
     transform: none;
   }
 }
+
+
+/* ==========================================================================
+   PHASE 5 — RESPONSIVE, ACCESSIBILITY & FINAL POLISH
+   Homepage presentation only. No interaction or data behavior is changed.
+   ========================================================================== */
+
+/* iOS safe-area: account for the home-indicator inset once, not in both
+   the dock position and its internal padding. Keep labels readable/wrappable. */
+@media (max-width: 700px) {
+  .mobile-bottom-nav {
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    padding: 7px 9px;
+    width: min(440px, calc(100% - 24px));
+  }
+
+  .mobile-bottom-nav-item {
+    min-height: 52px;
+    padding: 6px 4px;
+    gap: 5px;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+
+  .mobile-bottom-nav-item span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .page-shell {
+    padding-bottom: 120px;
+  }
+
+  /* Keep form controls and category filters comfortable to tap. */
+  .topbar .language-switcher select,
+  .category-pill,
+  .spotlight-action-btn,
+  .mode-button,
+  .auth-card input,
+  .publish-form input,
+  .publish-form select,
+  .publish-form textarea,
+  .primary-button,
+  .secondary-button,
+  .search-input-box input,
+  .clear-search-button,
+  .rating-star {
+    min-height: 44px;
+  }
+
+  .file-upload-zone {
+    min-height: 112px;
+  }
+
+  .audience-modal {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .audience-dialog {
+    max-height: min(90vh, 760px);
+    max-height: min(90dvh, 760px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* At very narrow widths, keep the global destination labels from colliding. */
+@media (max-width: 360px) {
+  .mobile-bottom-nav {
+    gap: 2px;
+    padding-inline: 6px;
+  }
+
+  .mobile-bottom-nav-item {
+    padding-inline: 2px;
+    font-size: 9px;
+  }
+
+  .mobile-bottom-nav-item svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .topbar {
+    width: calc(100% - 20px);
+    padding-inline: 11px;
+  }
+
+  .brand-text strong {
+    font-size: 10px;
+    letter-spacing: .045em;
+  }
+
+  .language-switcher select {
+    max-width: 94px;
+  }
+}
+
+/* Keyboard focus is visible on all major homepage actions, not only the hero. */
+.topbar :is(a, button, select):focus-visible,
+.mobile-bottom-nav a:focus-visible,
+.hero-actions a:focus-visible,
+.shelf-category-bar button:focus-visible,
+.shelf-stage-container button:focus-visible,
+.spotlight-actions button:focus-visible,
+.library-section :is(input, button, a):focus-visible,
+.auth-section :is(input, button, select, textarea):focus-visible,
+.item-modal :is(button, a):focus-visible {
+  outline: 3px solid rgba(0, 113, 227, .76);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .hero-book-showcase,
+  .hero-orbit-one,
+  .hero-orbit-two,
+  .library-theme-video {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Keep the fixed mobile dock clear of content and the home indicator. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media (max-width: 700px) {
+    .mobile-bottom-nav {
+      background: rgba(255, 255, 255, .97);
+      border-color: rgba(0, 0, 0, .08);
+    }
+  }
+}
