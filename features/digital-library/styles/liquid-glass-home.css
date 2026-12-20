@@ -525,7 +525,7 @@ body.video-scrolled .library-video-overlay {
     position: fixed;
     z-index: 140;
     left: 50%;
-    bottom: 0;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     transform: translateX(-50%);
     display: flex;
     align-items: stretch;
@@ -535,7 +535,7 @@ body.video-scrolled .library-video-overlay {
     padding: 7px 9px calc(7px + env(safe-area-inset-bottom, 0px));
     border: 1px solid rgba(255,255,255,.88);
     border-bottom-color: rgba(0,0,0,.045);
-    border-radius: 23px 23px 0 0;
+    border-radius: 23px;
     background: rgba(255,255,255,.82);
     box-shadow:
       0 -8px 32px rgba(29,29,31,.075),
