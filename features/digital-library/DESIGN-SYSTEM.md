@@ -212,3 +212,15 @@ Safety boundary for this phase:
 - Firebase Authentication calls, email verification, Worker endpoints, request headers/bodies, upload limits, metadata, role checks and account state transitions remain in their existing implementation.
 - No Firestore rules, Worker code, storage configuration, schema or environment settings changed.
 - Browser-level auth/upload regression tests remain pending and must be completed in Preview before merge/deploy.
+
+
+## 17. Audience welcome refinement
+
+The audience selection dialog now has a clearer welcome identity:
+- Added a compact A5–K68 brand signature and the localized motto “Tri thức. Chạm là hiểu.”
+- Added a subtle editorial divider and ambient blue light.
+- Reworked Student and Guest choice cards with stronger visual separation, monogram tiles, and a quiet directional affordance.
+- Improved keyboard focus, narrow-screen layout, reduced-motion behavior and no-backdrop-filter fallback.
+- Added the motto to Vietnamese, English and Simplified Chinese locale dictionaries.
+
+Only the homepage HTML, locale dictionaries and visual CSS were changed for this refinement. No authentication, audience-selection event handling, backend or storage behavior was modified.
