@@ -159,3 +159,13 @@ The existing video source and 3D bookshelf mechanism must remain. The implementa
 - Keep the compact top utility header for the A5 brand, language selector and existing site menu; it is not a second primary navigation.
 - The bottom dock respects safe-area-inset-bottom, uses a restrained glass material and has a solid fallback when backdrop blur is unavailable.
 - Keep the dock clear of page content and the footer. Do not change navigation destinations or existing menu behavior.
+
+
+## 13. Mobile global navigation
+
+The mobile bottom dock represents the three primary destinations of the wider A5 website, not sections inside Digital Library:
+- Home: ../../index.html
+- Class Map: ../../features/seatmap/seatingchart.html
+- Class Management: ../../features/auth/class-login.html
+
+On mobile, hide the library-only section pills and the redundant hamburger menu. Keep the desktop top navigation and its existing site menu unchanged. The dock labels reuse the existing locale keys.
