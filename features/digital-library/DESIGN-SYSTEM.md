@@ -150,3 +150,12 @@ The existing video source and 3D bookshelf mechanism must remain. The implementa
 4. Phase 3 — Catalog, search, filters and document cards.
 5. Phase 4 — Account and publishing surfaces.
 6. Phase 5 — Responsive, accessibility and regression audit.
+
+
+## 12. Responsive navigation decision
+
+- Desktop and wide tablet: retain the floating top navigation.
+- Mobile (700px and below): provide a dedicated three-destination floating bottom dock for Bookshelf, Search and Account.
+- Keep the compact top utility header for the A5 brand, language selector and existing site menu; it is not a second primary navigation.
+- The bottom dock respects safe-area-inset-bottom, uses a restrained glass material and has a solid fallback when backdrop blur is unavailable.
+- Keep the dock clear of page content and the footer. Do not change navigation destinations or existing menu behavior.
