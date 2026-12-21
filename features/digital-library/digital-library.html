@@ -3,10 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#090c0b">
+    <meta name="theme-color" content="#F5F5F7">
     <title>Tủ Sách Số của lớp A5</title>
     <link rel="stylesheet" href="./styles/digital-library.css">
     <link rel="stylesheet" href="./styles/video-theme.css">
+    <link rel="stylesheet" href="./styles/liquid-glass-tokens.css">
+    <link rel="stylesheet" href="./styles/liquid-glass-home.css">
 </head>
 <body>
     <section class="library-video-hero" aria-label="Video giới thiệu thư viện số" data-i18n-aria="interface.video-gioi-thieu-thu-vien-so">
@@ -54,6 +56,22 @@
             </div>
         </nav>
     </header>
+
+    <!-- Mobile global navigation for the A5 website. -->
+    <nav class="mobile-bottom-nav" aria-label="Điều hướng website A5" data-i18n-aria="interface.menu-ieu-huong">
+        <a class="mobile-bottom-nav-item" href="../../index.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+            <span data-i18n="interface.trang-chu-a5">Home</span>
+        </a>
+        <a class="mobile-bottom-nav-item" href="../../features/seatmap/seatingchart.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v4m8-4v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg>
+            <span data-i18n="interface.so-do-lop">Class Map</span>
+        </a>
+        <a class="mobile-bottom-nav-item" href="../../features/auth/class-login.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V8l8-4 8 4v12M2 20h20M9 20v-6h6v6M8 10h.01M16 10h.01"/></svg>
+            <span data-i18n="interface.he-thong-quan-ly-lop">Class Management</span>
+        </a>
+    </nav>
 
     <main class="page-shell">
         <section class="hero">
@@ -317,9 +335,14 @@
 
             <section id="audienceSelection" class="audience-modal" hidden aria-labelledby="audienceHeading">
                 <div class="audience-dialog" role="dialog" aria-modal="true" aria-labelledby="audienceHeading">
+                    <div class="audience-brand" aria-label="A5-K68 Digital Library">
+                        <span class="audience-brand-mark" aria-hidden="true">A5</span>
+                        <span class="audience-brand-name">A5–K68 <span>DIGITAL LIBRARY</span></span>
+                    </div>
                     <p class="eyebrow"><span data-i18n="interface.chao-mung-den-voi-thu-vien-so-cua-tap-the-a5-k68">CHÀO MỪNG ĐẾN VỚI THƯ VIỆN SỐ CỦA TẬP THỂ A5-K68</span></p>
                     <h2 id="audienceHeading"><span data-i18n="interface.ban-la">Bạn là:</span></h2>
                     <p class="audience-intro"><span data-i18n="interface.hay-chon-mot-nhom-de-trai-nghiem-thu-vien-cua-tap-the-chung-minh">Hãy chọn một nhóm để trải nghiệm thư viện của tập thể chúng mình!</span></p>
+                    <div class="audience-divider" aria-hidden="true"><span></span><i></i><span></span></div>
                     <div class="audience-options">
                         <button class="audience-option" type="button" data-audience="student">
                             <span class="audience-icon" aria-hidden="true"><span data-i18n="interface.hs">HS</span></span>
