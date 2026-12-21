@@ -43,9 +43,9 @@ export function createLibraryView({
 }) {
     let activeShelfIndex = 0;
 
-function renderBookshelf() {
+function renderBookshelf(skipObserverReset = false) {
     if (!shelfTrack) return;
-    disconnectThumbnailObserver();
+    if (!skipObserverReset) disconnectThumbnailObserver();
     shelfTrack.replaceChildren();
 
     if (getFilteredLibraryItems().length === 0) {
@@ -289,9 +289,9 @@ function updateSpotlight(item) {
     void fetchSpotlightRating(item.id);
 }
 
-function renderCollectionGrid() {
+function renderCollectionGrid(skipObserverReset = false) {
     if (!libraryGrid) return;
-    disconnectThumbnailObserver();
+    if (!skipObserverReset) disconnectThumbnailObserver();
     libraryGrid.replaceChildren();
 
     if (getFilteredLibraryItems().length === 0) {
@@ -455,12 +455,21 @@ function renderCollectionGrid() {
     });
 }
 
+    function renderLocalizedContent() {
+        // Rebuild both views after one observer reset so lazy thumbnails in
+        // the bookshelf and catalog remain observed together.
+        disconnectThumbnailObserver();
+        renderBookshelf(true);
+        renderCollectionGrid(true);
+    }
+
     function resetActiveShelfIndex() {
         activeShelfIndex = 0;
     }
 
     return {
         renderBookshelf,
+        renderLocalizedContent,
         setActiveShelfBook,
         scrollActiveBookIntoView,
         navigateShelf,
