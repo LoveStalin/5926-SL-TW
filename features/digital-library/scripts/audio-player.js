@@ -101,11 +101,11 @@ import { recordLibraryView } from "./view-counter.js";
             audio.src = apiBase.replace(/\/$/, "") + "/api/v1/library/" + encodeURIComponent(itemId) + "/file";
             audio.preload = "metadata";
             audio.load();
-            setStatus("Đang sẵn sàng phát podcast...");
+            setStatus("Đang chuẩn bị phát podcast...");
 
             audio.addEventListener("loadedmetadata", () => {
                 durationEl.textContent = "Thời lượng: " + formatTime(audio.duration);
-                setStatus("Podcast đã sẵn sàng.Nhấn phát để bắt đầu nghe.");
+                setStatus("Nhấn phát để bắt đầu nghe.");
                 if ("mediaSession" in navigator) {
                     try {
                         navigator.mediaSession.metadata = new MediaMetadata({
@@ -122,12 +122,12 @@ import { recordLibraryView } from "./view-counter.js";
             });
             audio.addEventListener("playing", () => {
                 card.classList.add("is-playing");
-                setStatus("Đang phát podcast.");
+                setStatus("Thưởng thức vui vẻ");
             });
             audio.addEventListener("pause", () => card.classList.remove("is-playing"));
             audio.addEventListener("ended", () => {
                 card.classList.remove("is-playing");
-                setStatus("Podcast đã phát xong.");
+                setStatus("Hết rồi.");
             });
             audio.addEventListener("error", () => {
                 card.classList.remove("is-playing");
