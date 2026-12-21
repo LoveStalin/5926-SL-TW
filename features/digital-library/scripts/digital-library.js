@@ -311,6 +311,7 @@ const {
     navigateShelf,
     updateSpotlight,
     renderCollectionGrid,
+    renderLocalizedContent,
     resetActiveShelfIndex
 } = createLibraryView({
     shelfTrack, shelfPrevBtn, shelfNextBtn, spotlightTitle,
@@ -848,8 +849,7 @@ window.addEventListener("digital-library:language-change", () => {
     // Rebuild JavaScript-rendered content so labels, buttons and empty states
     // follow the newly selected locale without reloading the whole page.
     updateCategoryCounters();
-    renderBookshelf();
-    renderCollectionGrid();
+    renderLocalizedContent();
 
     document.querySelectorAll("[data-view-count-for]").forEach(element => {
         const item = allLibraryItems.find(candidate => candidate.id === element.dataset.viewCountFor);
