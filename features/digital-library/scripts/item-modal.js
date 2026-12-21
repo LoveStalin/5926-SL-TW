@@ -134,7 +134,7 @@ async function renderItemPreview(itemId, item, assets) {
 
     const fallback = document.createElement("div");
     fallback.className = "preview-placeholder";
-    fallback.innerHTML = '<strong>' + (asset.format || i18n.t("interface.tai-lieu-so")).toUpperCase() + '</strong><small>Xem tài liệu để mở nội dung đầy đủ.</small>';
+    fallback.innerHTML = '<strong>' + (asset.format || i18n.t("interface.tai-lieu-so")).toUpperCase() + '</strong><small>' + i18n.t("interface.bam-mo-tai-lieu-de-xem-day-du") + '</small>';
     itemPreview.append(fallback);
     appendMetadata(i18n.t("interface.format"), String(asset.format || i18n.t("interface.unknown-format")).toUpperCase());
     appendMetadata(i18n.t("interface.file-size"), formatBytes(asset.sizeBytes));
@@ -168,8 +168,8 @@ async function openItemModal(itemId) {
         const targetUrl = buildLibraryItemUrl(itemId);
         const primaryAsset = getPrimaryAsset(assets);
 
-        itemModalType.textContent = String(item.contentType || item.type || "TÀI LIỆU SỐ").toUpperCase();
-        itemModalTitle.textContent = item.title || "Tài liệu";
+        itemModalType.textContent = String(item.contentType || item.type || i18n.t("interface.tai-lieu-so")).toUpperCase();
+        itemModalTitle.textContent = item.title || i18n.t("interface.tai-lieu-chua-co-tieu-de");
         itemModalDescription.textContent = item.description || i18n.t("interface.chua-co-mo-ta");
         const modalViewCount = document.getElementById("itemViewCount");
         if (modalViewCount) modalViewCount.textContent = formatViewCount(item.viewCount);
