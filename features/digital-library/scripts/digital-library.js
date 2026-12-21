@@ -802,7 +802,7 @@ if (shelfTrack) {
 }
 
 
-
+// This thing need to add the refresh
 const languageSwitcher = document.getElementById("languageSwitcher");
 if (languageSwitcher) {
     languageSwitcher.value = getLanguageMode();
