@@ -368,3 +368,193 @@ html[data-theme="dark"] .publish-panel label {
   .theme-toggle-thumb { width: 18px; height: 18px; }
   html[data-theme="dark"] .theme-toggle-thumb { transform: translateX(12px); }
 }
+
+
+/* ==========================================================================
+   DARK MODE COMPONENT PARITY — cards, forms and account surfaces
+   These rules intentionally follow the Liquid Glass homepage layer so its
+   light-mode materials cannot leak into the dark appearance.
+   Presentation-only: no form, auth, upload or data behavior is changed.
+   ========================================================================== */
+
+html[data-theme="dark"] .book-card,
+html[data-theme="dark"] .book-card .book-card-body,
+html[data-theme="dark"] .shelf-spotlight,
+html[data-theme="dark"] .auth-section .auth-card,
+html[data-theme="dark"] .auth-section .account-panel,
+html[data-theme="dark"] .auth-section .publish-panel,
+html[data-theme="dark"] .auth-section .publish-form {
+  color: #edf3fc;
+  border-color: rgba(210, 225, 245, .15);
+  background:
+    linear-gradient(145deg, rgba(30, 39, 54, .96), rgba(19, 26, 38, .94));
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, .28),
+    inset 0 1px 0 rgba(255, 255, 255, .075);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  backdrop-filter: blur(24px) saturate(1.2);
+}
+
+html[data-theme="dark"] .book-card .book-card-body {
+  border-top-color: rgba(220, 232, 248, .12);
+  background:
+    linear-gradient(145deg, rgba(29, 38, 53, .94), rgba(20, 27, 39, .96));
+}
+
+html[data-theme="dark"] .book-card::before,
+html[data-theme="dark"] .auth-card::before,
+html[data-theme="dark"] .account-panel::before {
+  background: linear-gradient(90deg, transparent, rgba(220, 235, 255, .22), transparent);
+}
+
+html[data-theme="dark"] .book-card h3,
+html[data-theme="dark"] .book-card .book-title,
+html[data-theme="dark"] .auth-section .auth-card label,
+html[data-theme="dark"] .auth-section .publish-panel h2,
+html[data-theme="dark"] .auth-section .account-panel h2,
+html[data-theme="dark"] .account-identity-copy strong {
+  color: #f4f7fc;
+}
+
+html[data-theme="dark"] .book-card p,
+html[data-theme="dark"] .book-card-views,
+html[data-theme="dark"] .auth-intro .muted,
+html[data-theme="dark"] .auth-feature-item p,
+html[data-theme="dark"] .publish-panel > .muted,
+html[data-theme="dark"] .account-identity-copy span,
+html[data-theme="dark"] .diagnostics-message,
+html[data-theme="dark"] .form-status {
+  color: #aeb9ca;
+}
+
+html[data-theme="dark"] .auth-section .mode-switch {
+  border-color: rgba(215, 229, 248, .14);
+  background: rgba(10, 15, 24, .58);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .28);
+}
+
+html[data-theme="dark"] .auth-section .mode-button {
+  color: #aeb9ca;
+}
+
+html[data-theme="dark"] .auth-section .mode-button.active {
+  color: #eaf3ff;
+  border: 1px solid rgba(130, 185, 255, .2);
+  background: rgba(66, 128, 204, .24);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+html[data-theme="dark"] .auth-section .auth-card input,
+html[data-theme="dark"] .auth-section .publish-form input,
+html[data-theme="dark"] .auth-section .publish-form select,
+html[data-theme="dark"] .auth-section .publish-form textarea {
+  color: #f2f6fc;
+  border-color: rgba(205, 222, 245, .17);
+  background: rgba(10, 16, 26, .76);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .22);
+  -webkit-text-fill-color: #f2f6fc;
+}
+
+html[data-theme="dark"] .auth-section .auth-card input::placeholder,
+html[data-theme="dark"] .auth-section .publish-form input::placeholder,
+html[data-theme="dark"] .auth-section .publish-form textarea::placeholder {
+  color: #8795a9;
+  -webkit-text-fill-color: #8795a9;
+  opacity: 1;
+}
+
+html[data-theme="dark"] .auth-section .file-upload-zone {
+  color: #dce8f8;
+  border-color: rgba(112, 174, 245, .42);
+  background:
+    linear-gradient(135deg, rgba(48, 91, 143, .22), rgba(24, 42, 66, .42));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+
+html[data-theme="dark"] .auth-section .file-upload-zone:hover,
+html[data-theme="dark"] .auth-section .file-upload-zone:focus-within {
+  border-color: rgba(125, 190, 255, .7);
+  background: linear-gradient(135deg, rgba(54, 111, 174, .3), rgba(28, 55, 87, .5));
+}
+
+html[data-theme="dark"] .auth-section .file-zone-hint {
+  color: #c2d2e7;
+}
+
+html[data-theme="dark"] .auth-section .account-identity,
+html[data-theme="dark"] .auth-section .diagnostic-row {
+  color: #dce6f4;
+  border-color: rgba(210, 225, 245, .14);
+  background: rgba(9, 15, 25, .42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .045);
+}
+
+html[data-theme="dark"] .auth-section .diagnostic-label {
+  color: #9eacc0;
+}
+
+html[data-theme="dark"] .auth-section .diagnostic-state.ok { color: #55d6a0; }
+html[data-theme="dark"] .auth-section .diagnostic-state.warn { color: #f2c16b; }
+html[data-theme="dark"] .auth-section .diagnostic-state.error { color: #ff858d; }
+
+html[data-theme="dark"] .auth-section .role-chip {
+  color: #72dfb0;
+  border-color: rgba(76, 207, 151, .26);
+  background: rgba(43, 157, 111, .15);
+}
+
+html[data-theme="dark"] .auth-section .feature-icon {
+  color: #8fc1ff;
+  border-color: rgba(210, 225, 245, .15);
+  background: rgba(30, 43, 62, .72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+
+html[data-theme="dark"] .auth-section .account-panel-heading .secondary-button,
+html[data-theme="dark"] .auth-section .account-actions .secondary-button {
+  color: #e1ebf8;
+  border-color: rgba(210, 225, 245, .17);
+  background: rgba(255, 255, 255, .07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+
+html[data-theme="dark"] .auth-section .account-panel-heading .secondary-button:hover,
+html[data-theme="dark"] .auth-section .account-actions .secondary-button:hover {
+  color: #fff;
+  border-color: rgba(125, 185, 255, .38);
+  background: rgba(69, 132, 208, .2);
+}
+
+html[data-theme="dark"] .book-card-actions .qr-card-button,
+html[data-theme="dark"] .book-card-actions .secondary-button,
+html[data-theme="dark"] .delete-book-button {
+  color: #e4edf9;
+  border-color: rgba(210, 225, 245, .18);
+  background: rgba(27, 37, 53, .78);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+
+html[data-theme="dark"] .book-card-actions .qr-card-button:hover:not(:disabled),
+html[data-theme="dark"] .book-card-actions .secondary-button:hover:not(:disabled) {
+  color: #fff;
+  border-color: rgba(125, 185, 255, .36);
+  background: rgba(52, 91, 143, .58);
+}
+
+html[data-theme="dark"] .book-card-actions .qr-card-button::before {
+  background: rgba(220, 235, 255, .16);
+}
+
+html[data-theme="dark"] .auth-section .primary-button,
+html[data-theme="dark"] .auth-section .secondary-button {
+  -webkit-text-fill-color: currentColor;
+}
+
+@media (max-width: 760px) {
+  html[data-theme="dark"] .auth-section .auth-card,
+  html[data-theme="dark"] .auth-section .account-panel,
+  html[data-theme="dark"] .auth-section .publish-panel {
+    background: linear-gradient(145deg, rgba(27, 36, 51, .97), rgba(17, 24, 36, .96));
+  }
+}
+
