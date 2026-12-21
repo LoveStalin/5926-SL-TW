@@ -1,3 +1,5 @@
+html[data-theme="light"] { color-scheme: light; }
+
 /* A5 Digital Library — persistent light/dark appearance.
  * Presentation-only layer. It does not change application or backend behavior.
  */
