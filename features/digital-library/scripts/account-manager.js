@@ -16,7 +16,9 @@ export function createAccountManager({
         modeButtons.forEach(button => {
             button.classList.toggle("active", button.dataset.mode === mode);
         });
-        authSubmit.textContent = mode === "login" ? "Đăng nhập" : i18n.t("interface.tao-tai-khoan");
+        authSubmit.textContent = mode === "login"
+            ? i18n.t("interface.dang-nhap")
+            : i18n.t("interface.tao-tai-khoan");
         authPassword.autocomplete = mode === "login" ? "current-password" : "new-password";
         authStatus.textContent = "";
     }
