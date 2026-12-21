@@ -860,6 +860,12 @@ window.addEventListener("digital-library:language-change", () => {
     if (activeItemId && itemModal && !itemModal.hidden) {
         void openItemModal(activeItemId);
     }
+
+    // Account diagnostics are generated dynamically; refresh them only when
+    // the account panel is visible so their status labels use the new locale.
+    if (accountPanel && !accountPanel.hidden && libraryAuth.currentUser) {
+        void refreshAccountDiagnostics();
+    }
 });
 
 i18n.translatePage();
