@@ -838,9 +838,12 @@ if (languageSwitcher) {
     });
 }
 
-document.addEventListener("digital-library:language-change", () => {
+window.addEventListener("digital-library:language-change", () => {
     if (languageSwitcher) languageSwitcher.value = getLanguageMode();
     updateThemeToggleText();
+    if (publishFileInput && publishFileName && !publishFileInput.files?.length) {
+        publishFileName.textContent = i18n.t("interface.nhap-vao-day-de-chon-file");
+    }
 
     // Rebuild JavaScript-rendered content so labels, buttons and empty states
     // follow the newly selected locale without reloading the whole page.
