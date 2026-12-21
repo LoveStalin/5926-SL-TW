@@ -338,12 +338,6 @@ function createAmbientParticles() {
     }
 }
 
-
-
-
-
-
-
 itemModalClose.addEventListener("click", closeItemModal);
 itemRatingStars.forEach(button => {
     button.addEventListener("click", () => {
@@ -391,14 +385,10 @@ modeButtons.forEach(button => {
     button.addEventListener("click", () => setAuthMode(button.dataset.mode));
 });
 
-
-
-
 audienceButtons.forEach(button => {
     button.addEventListener("click", () => chooseAudience(button.dataset.audience));
 });
 
-// Choose a content type based on the selected file.
 if (publishFileInput && publishTypeSelect) {
     publishFileInput.addEventListener("change", () => {
         const file = publishFileInput.files?.[0];
@@ -487,10 +477,6 @@ publishForm.addEventListener("submit", async event => {
                 .slice(0, 20) || "bin";
 
             publishStatus.textContent = "Đang tải " + file.name + " (" + Math.ceil(file.size / 1024 / 1024) + " MB) lên thư viện...";
-
-            // Upload through the Worker instead of directly to B2.
-            // This keeps the B2 bucket private and avoids browser CORS/preflight
-            // failures on signed S3 URLs. The Worker streams request.body to B2.
             publishStatus.textContent = "Đang tải lên thư viện...";
 
             const uploadResponse = await fetch(
@@ -528,7 +514,6 @@ publishForm.addEventListener("submit", async event => {
         publishSubmit.disabled = false;
     }
 });
-
 
 authForm.addEventListener("submit", async event => {
     event.preventDefault();
@@ -606,9 +591,6 @@ onAuthStateChanged(libraryAuth, user => {
 // Load the published library items.
 async function loadPublishedItems() {
     try {
-        // Prefer the batched Worker response. If it is empty, fall back to the
-        // known-good Firebase client query so a Worker read/config issue never
-        // makes an existing library appear empty.
         let documents = [];
         let workerLoadError = null;
 
@@ -792,15 +774,12 @@ if (shelfTrack) {
         const touch = e.changedTouches[0];
         const diffX = touchStartX - touch.screenX;
         const diffY = touchStartY - touch.screenY;
-
-        // Only treat a clearly horizontal gesture as shelf navigation.
-        // Vertical gestures must remain native page scrolling on iOS.
+        
         if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY) * 1.35) {
             navigateShelf(diffX > 0 ? 1 : -1);
         }
     }, { passive: true });
 }
-
 
 // This thing need to add the refresh
 const languageSwitcher = document.getElementById("languageSwitcher");
