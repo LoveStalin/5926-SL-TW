@@ -52,7 +52,9 @@ export function createRatingManager({
 
         const count = snapshot.size;
         const average = count ? total / count : 0;
-        itemRatingSummary.textContent = formatRatingSummary(count, average);
+        itemRatingSummary.textContent = count
+            ? i18n.t("interface.rating-summary", { average: average.toFixed(1), count })
+            : i18n.t("interface.empty-rating-summary");
         paintRatingStars(myRating);
 
         if (!currentUser) {
