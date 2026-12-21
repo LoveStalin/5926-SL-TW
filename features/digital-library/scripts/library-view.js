@@ -91,7 +91,7 @@ function renderBookshelf() {
         bookEl.dataset.id = item.id;
         bookEl.setAttribute("role", "button");
         bookEl.setAttribute("tabindex", "0");
-        bookEl.setAttribute("aria-label", item.title || "Tài liệu");
+        bookEl.setAttribute("aria-label", item.title || i18n.t("interface.tai-lieu-chua-co-tieu-de"));
 
         const box = document.createElement("div");
         box.className = "book-3d-box";
@@ -112,7 +112,7 @@ function renderBookshelf() {
                 <span>${catLabel}</span>
             </div>
             <div class="cover-title-wrap">
-                <h3 class="cover-title">${escapeHtml(item.title || "Tài liệu")}</h3>
+                <h3 class="cover-title">${escapeHtml(item.title || i18n.t("interface.tai-lieu-chua-co-tieu-de"))}</h3>
                 <p class="cover-author">${escapeHtml(Array.isArray(item.authors) && item.authors.length ? item.authors.join(", ") : "A5-K68")}</p>
             </div>
             <div class="cover-footer">
@@ -146,7 +146,7 @@ function renderBookshelf() {
         const spineLabel = category === "video" ? "V" : category === "podcast" ? "P" : "S";
         faceSpine.innerHTML = `
             <div class="spine-badge">${spineLabel}</div>
-            <div class="spine-title-vertical">${escapeHtml(item.title || "TÀI LIỆU")}</div>
+            <div class="spine-title-vertical">${escapeHtml(item.title || i18n.t("interface.tai-lieu-so"))}</div>
             <div class="spine-footer-year">${item.year || "2026"}</div>
         `;
 
@@ -240,7 +240,7 @@ function updateSpotlight(item) {
 
     const formatLabel = String(item.format || (category === "video" ? "MP4" : category === "podcast" ? "MP3" : "PDF")).toUpperCase();
 
-    if (spotlightTitle) spotlightTitle.textContent = item.title || "Tài liệu";
+    if (spotlightTitle) spotlightTitle.textContent = item.title || i18n.t("interface.tai-lieu-chua-co-tieu-de");
     if (spotlightCategoryBadge) spotlightCategoryBadge.textContent = catLabels[category] || i18n.t("interface.sach-so");
     if (spotlightFormatBadge) spotlightFormatBadge.textContent = formatLabel;
     if (spotlightYearBadge) spotlightYearBadge.textContent = item.year || "2026";
@@ -315,7 +315,7 @@ function renderCollectionGrid() {
             book: i18n.t("interface.sach-pdf"),
             other: i18n.t("interface.sach-so")
         };
-        const typeLabel = catNames[category] || String(item.contentType || item.type || "Tài liệu").replace(/_/g, " ");
+        const typeLabel = catNames[category] || String(item.contentType || item.type || i18n.t("interface.tai-lieu-chua-co-tieu-de")).replace(/_/g, " ");
 
         const visual = document.createElement("div");
         visual.className = "book-card-visual";
@@ -328,7 +328,7 @@ function renderCollectionGrid() {
         coverSmall.textContent = typeLabel.toUpperCase();
 
         const coverTitle = document.createElement("strong");
-        coverTitle.textContent = item.title || "TÀI LIỆU";
+        coverTitle.textContent = item.title || i18n.t("interface.tai-lieu-so");
 
         const coverMeta = document.createElement("span");
         coverMeta.textContent = `A5-${item.year || "2026"}`;
@@ -413,7 +413,7 @@ function renderCollectionGrid() {
 
                 try {
                     const user = libraryAuth.currentUser;
-                    if (!user) throw new Error("Phiên đăng nhập đã hết.Đăng nhập lại đê.");
+                    if (!user) throw new Error(i18n.t("interface.session-expired-login-again"));
 
                     const idToken = await user.getIdToken();
                     const response = await fetch(
@@ -427,13 +427,13 @@ function renderCollectionGrid() {
 
                     const resBody = await response.json().catch(() => ({}));
                     if (!response.ok) {
-                        throw new Error(resBody.error || resBody.message || "Ko thể xóa tài liệu.");
+                        throw new Error(resBody.error || resBody.message || i18n.t("interface.could-not-delete-item"));
                     }
 
                     await loadPublishedItems();
                 } catch (error) {
                     console.error("Digital Library delete:", error);
-                    alert("Không thể xóa tài liệu.\n\n" + (error.message || "Lỗi ko xác định."));
+                    alert("Không thể xóa tài liệu.\n\n" + (error.message || i18n.t("interface.unknown-error")));
                     deleteButton.disabled = false;
                     deleteButton.textContent = "×";
                 }
