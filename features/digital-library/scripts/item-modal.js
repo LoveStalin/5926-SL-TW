@@ -116,7 +116,7 @@ async function renderItemPreview(itemId, item, assets) {
         }
         return;
     }
-
+// Metadata should be add i18n
     if (["image", "png", "jpg", "jpeg", "webp", "gif", "svg"].includes(format) ||
         ["postcard", "artwork", "design"].includes(type)) {
         const image = document.createElement("img");
