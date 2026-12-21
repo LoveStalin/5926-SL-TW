@@ -334,3 +334,37 @@ html[data-theme="dark"] .auth-section .eyebrow { color: #aab6c8; }
   .theme-toggle-track,
   .theme-toggle-thumb { transition: none !important; }
 }
+
+
+/* Small-phone navigation balance and additional low-contrast labels. */
+html[data-theme="dark"] .shelf-eyebrow,
+html[data-theme="dark"] .eyebrow-line,
+html[data-theme="dark"] .library-section .section-heading,
+html[data-theme="dark"] .auth-feature-item,
+html[data-theme="dark"] .account-identity-copy,
+html[data-theme="dark"] .diagnostic-label,
+html[data-theme="dark"] .diagnostic-value,
+html[data-theme="dark"] .publish-panel label {
+  color: #aeb9ca;
+}
+
+@media (max-width: 390px) {
+  .topbar { padding-inline: 8px; gap: 5px; }
+  .topbar-nav { gap: 4px; }
+  .language-switcher select { max-width: 80px; }
+  .theme-toggle {
+    width: 40px;
+    min-width: 40px;
+    justify-content: center;
+    padding: 4px;
+    gap: 0;
+  }
+  .theme-toggle-track {
+    width: 34px;
+    flex-basis: 34px;
+    height: 22px;
+    padding: 2px;
+  }
+  .theme-toggle-thumb { width: 18px; height: 18px; }
+  html[data-theme="dark"] .theme-toggle-thumb { transform: translateX(12px); }
+}
