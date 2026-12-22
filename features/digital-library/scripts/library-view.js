@@ -43,20 +43,25 @@ export function createLibraryView({
 }) {
     let activeShelfIndex = 0;
 
-function renderBookshelf() {
+function renderBookshelf(skipObserverReset = false) {
     if (!shelfTrack) return;
-    disconnectThumbnailObserver();
+    if (!skipObserverReset) disconnectThumbnailObserver();
     shelfTrack.replaceChildren();
 
     if (getFilteredLibraryItems().length === 0) {
         shelfTrack.style.justifyContent = "center";
         const empty = document.createElement("div");
         empty.className = "shelf-empty-state";
-        empty.innerHTML = `
-            <div class="empty-book-icon">A5</div>
-            <h3>Chưa có tài liệu nào</h3>
-            <p>${getCurrentFilter() === "all" ? "Hiện chưa có tác phẩm nào được xuất bản trong B2 Storage Bucket." : "Không có tác phẩm nào thuộc mục này. Hãy chọn mục khác hoặc đăng tải tài liệu mới."}</p>
-        `;
+        const emptyIcon = document.createElement("div");
+        emptyIcon.className = "empty-book-icon";
+        emptyIcon.textContent = "A5";
+        const emptyTitle = document.createElement("h3");
+        emptyTitle.textContent = i18n.t("interface.no-library-items");
+        const emptyDescription = document.createElement("p");
+        emptyDescription.textContent = getCurrentFilter() === "all"
+            ? i18n.t("interface.no-published-items")
+            : i18n.t("interface.no-items-in-category");
+        empty.append(emptyIcon, emptyTitle, emptyDescription);
         shelfTrack.append(empty);
         updateSpotlight(null);
 
@@ -86,7 +91,7 @@ function renderBookshelf() {
         bookEl.dataset.id = item.id;
         bookEl.setAttribute("role", "button");
         bookEl.setAttribute("tabindex", "0");
-        bookEl.setAttribute("aria-label", item.title || "Tài liệu");
+        bookEl.setAttribute("aria-label", item.title || i18n.t("interface.tai-lieu-chua-co-tieu-de"));
 
         const box = document.createElement("div");
         box.className = "book-3d-box";
@@ -96,14 +101,18 @@ function renderBookshelf() {
 
         const procCover = document.createElement("div");
         procCover.className = "cover-procedural";
-        const catLabel = category === "video" ? "VIDEO (MP4)" : category === "podcast" ? "PODCAST (MP3)" : "SÁCH SỐ";
+        const catLabel = category === "video"
+            ? i18n.t("interface.video-mp4")
+            : category === "podcast"
+                ? i18n.t("interface.podcast-mp3")
+                : i18n.t("interface.sach-so");
         procCover.innerHTML = `
             <div class="cover-header-ornament">
                 <span>A5 STUDENT</span>
                 <span>${catLabel}</span>
             </div>
             <div class="cover-title-wrap">
-                <h3 class="cover-title">${escapeHtml(item.title || "Tài liệu")}</h3>
+                <h3 class="cover-title">${escapeHtml(item.title || i18n.t("interface.tai-lieu-chua-co-tieu-de"))}</h3>
                 <p class="cover-author">${escapeHtml(Array.isArray(item.authors) && item.authors.length ? item.authors.join(", ") : "A5-K68")}</p>
             </div>
             <div class="cover-footer">
@@ -137,7 +146,7 @@ function renderBookshelf() {
         const spineLabel = category === "video" ? "V" : category === "podcast" ? "P" : "S";
         faceSpine.innerHTML = `
             <div class="spine-badge">${spineLabel}</div>
-            <div class="spine-title-vertical">${escapeHtml(item.title || "TÀI LIỆU")}</div>
+            <div class="spine-title-vertical">${escapeHtml(item.title || i18n.t("interface.tai-lieu-so"))}</div>
             <div class="spine-footer-year">${item.year || "2026"}</div>
         `;
 
@@ -206,48 +215,51 @@ function navigateShelf(dir) {
 function updateSpotlight(item) {
     if (!item) {
         if (spotlightTitle) spotlightTitle.textContent = i18n.t("interface.thu-vien-chua-co-tac-pham-nao");
-        if (spotlightCategoryBadge) spotlightCategoryBadge.textContent = "TRỐNG";
+        if (spotlightCategoryBadge) spotlightCategoryBadge.textContent = i18n.t("interface.trong");
         if (spotlightFormatBadge) spotlightFormatBadge.textContent = "—";
         if (spotlightYearBadge) spotlightYearBadge.textContent = "—";
         if (spotlightAuthor) spotlightAuthor.textContent = "—";
         if (spotlightCategory) spotlightCategory.textContent = "—";
         if (spotlightDescription) spotlightDescription.textContent = i18n.t("interface.hien-chua-co-tac-pham-nao-trong-muc-nay");
         if (spotlightRatingStars) spotlightRatingStars.textContent = "☆☆☆☆☆";
-        if (spotlightRatingSummary) spotlightRatingSummary.textContent = "Chưa có đánh giá";
+        if (spotlightRatingSummary) spotlightRatingSummary.textContent = i18n.t("interface.empty-rating-summary");
         if (spotlightOpenBtn) spotlightOpenBtn.disabled = true;
         if (spotlightDetailsBtn) spotlightDetailsBtn.disabled = true;
         if (spotlightRateBtn) spotlightRateBtn.disabled = true;
-        if (shelfCounter) shelfCounter.textContent = "Tác phẩm 00 / 00";
+        if (shelfCounter) shelfCounter.textContent = i18n.t("interface.shelf-item-counter", { current: "00", total: "00" });
         return;
     }
 
     const category = getItemCategory(item);
     const catLabels = {
-        book: "SÁCH & PDF",
-        podcast: "PODCAST (MP3)",
-        video: "VIDEO (MP4)",
-        other: "TÀI LIỆU SỐ"
+        book: i18n.t("interface.sach-pdf"),
+        podcast: i18n.t("interface.podcast-mp3"),
+        video: i18n.t("interface.video-mp4"),
+        other: i18n.t("interface.sach-so")
     };
 
     const formatLabel = String(item.format || (category === "video" ? "MP4" : category === "podcast" ? "MP3" : "PDF")).toUpperCase();
 
-    if (spotlightTitle) spotlightTitle.textContent = item.title || "Tài liệu";
-    if (spotlightCategoryBadge) spotlightCategoryBadge.textContent = catLabels[category] || "TÀI LIỆU";
+    if (spotlightTitle) spotlightTitle.textContent = item.title || i18n.t("interface.tai-lieu-chua-co-tieu-de");
+    if (spotlightCategoryBadge) spotlightCategoryBadge.textContent = catLabels[category] || i18n.t("interface.sach-so");
     if (spotlightFormatBadge) spotlightFormatBadge.textContent = formatLabel;
     if (spotlightYearBadge) spotlightYearBadge.textContent = item.year || "2026";
     if (spotlightAuthor) spotlightAuthor.textContent = Array.isArray(item.authors) && item.authors.length ? item.authors.join(", ") : i18n.t("interface.tap-the-a5-k68");
     if (spotlightCategory) spotlightCategory.textContent = item.categoryId || i18n.t("interface.chung");
     if (spotlightDescription) spotlightDescription.textContent = item.description || i18n.t("interface.khong-co-mo-ta-cho-tac-pham-nay");
-    if (shelfCounter) shelfCounter.textContent = `Tác phẩm ${String(activeShelfIndex + 1).padStart(2, "0")} / ${String(getFilteredLibraryItems().length).padStart(2, "0")}`;
+    if (shelfCounter) shelfCounter.textContent = i18n.t("interface.shelf-item-counter", {
+        current: String(activeShelfIndex + 1).padStart(2, "0"),
+        total: String(getFilteredLibraryItems().length).padStart(2, "0")
+    });
 
     if (spotlightOpenBtn) {
         spotlightOpenBtn.disabled = false;
         if (category === "video") {
             spotlightOpenBtn.textContent = i18n.t("interface.xem-video-mo-file");
         } else if (category === "podcast") {
-            spotlightOpenBtn.innerHTML = "<span>Nghe podcast / Mở trình phát</span>";
+            spotlightOpenBtn.textContent = i18n.t("interface.play-podcast");
         } else {
-            spotlightOpenBtn.innerHTML = "<span>Mở tài liệu / Đọc ngay</span>";
+            spotlightOpenBtn.textContent = i18n.t("interface.open-item-read-now");
         }
         spotlightOpenBtn.onclick = () => {
             const openUrl = category === "podcast"
@@ -277,9 +289,9 @@ function updateSpotlight(item) {
     void fetchSpotlightRating(item.id);
 }
 
-function renderCollectionGrid() {
+function renderCollectionGrid(skipObserverReset = false) {
     if (!libraryGrid) return;
-    disconnectThumbnailObserver();
+    if (!skipObserverReset) disconnectThumbnailObserver();
     libraryGrid.replaceChildren();
 
     if (getFilteredLibraryItems().length === 0) {
@@ -288,7 +300,7 @@ function renderCollectionGrid() {
     }
 
     if (libraryStatus) {
-        libraryStatus.textContent = `Đang hiển thị ${getFilteredLibraryItems().length} tài liệu từ B2 Storage Bucket.`;
+        libraryStatus.textContent = i18n.t("interface.showing-library-items", { count: getFilteredLibraryItems().length });
     }
 
     getFilteredLibraryItems().forEach(item => {
@@ -297,8 +309,13 @@ function renderCollectionGrid() {
         const card = document.createElement("article");
         card.className = "book-card";
 
-        const catNames = { video: "Video (MP4)", podcast: "Podcast (MP3)", book: "Sách & PDF", other: "Tài liệu" };
-        const typeLabel = catNames[category] || String(item.contentType || item.type || "Tài liệu").replace(/_/g, " ");
+        const catNames = {
+            video: i18n.t("interface.video-mp4"),
+            podcast: i18n.t("interface.podcast-mp3"),
+            book: i18n.t("interface.sach-pdf"),
+            other: i18n.t("interface.sach-so")
+        };
+        const typeLabel = catNames[category] || String(item.contentType || item.type || i18n.t("interface.tai-lieu-chua-co-tieu-de")).replace(/_/g, " ");
 
         const visual = document.createElement("div");
         visual.className = "book-card-visual";
@@ -311,7 +328,7 @@ function renderCollectionGrid() {
         coverSmall.textContent = typeLabel.toUpperCase();
 
         const coverTitle = document.createElement("strong");
-        coverTitle.textContent = item.title || "TÀI LIỆU";
+        coverTitle.textContent = item.title || i18n.t("interface.tai-lieu-so");
 
         const coverMeta = document.createElement("span");
         coverMeta.textContent = `A5-${item.year || "2026"}`;
@@ -346,7 +363,11 @@ function renderCollectionGrid() {
         const openBtn = document.createElement("button");
         openBtn.type = "button";
         openBtn.className = "primary-button qr-card-button";
-        openBtn.textContent = category === "video" ? "Xem video" : category === "podcast" ? "Nghe" : i18n.t("interface.mo-doc");
+        openBtn.textContent = category === "video"
+            ? i18n.t("interface.watch-video")
+            : category === "podcast"
+                ? i18n.t("interface.play-podcast")
+                : i18n.t("interface.mo-doc");
         openBtn.addEventListener("click", event => {
             event.preventDefault();
             event.stopPropagation();
@@ -356,8 +377,8 @@ function renderCollectionGrid() {
         const qrButton = document.createElement("button");
         qrButton.type = "button";
         qrButton.className = "secondary-button qr-card-button";
-        qrButton.innerHTML = "▣ QR Code";
-        qrButton.setAttribute("aria-label", "Xem mã QR: " + (item.title || "Tài liệu"));
+        qrButton.textContent = i18n.t("interface.qr-code");
+        qrButton.setAttribute("aria-label", i18n.t("interface.ma-qr-cua-tai-lieu") + ": " + (item.title || i18n.t("interface.tai-lieu-chua-co-tieu-de")));
         qrButton.addEventListener("click", event => {
             event.preventDefault();
             event.stopPropagation();
@@ -381,9 +402,9 @@ function renderCollectionGrid() {
                 event.stopPropagation();
 
                 const confirmed = window.confirm(
-                    "Xóa tài liệu này khỏi database?\n\n" +
-                    (item.title || "Tài liệu") +
-                    "\n\nFile và metadata sẽ bị xóa vĩnh viễn khỏi Backblaze B2 và Firestore Database(đối với dev mode)."
+                    i18n.t("interface.delete-item-confirm") + "\n\n" +
+                    (item.title || i18n.t("interface.tai-lieu-chua-co-tieu-de")) +
+                    "\n\n" + i18n.t("interface.delete-item-warning")
                 );
                 if (!confirmed) return;
 
@@ -392,7 +413,7 @@ function renderCollectionGrid() {
 
                 try {
                     const user = libraryAuth.currentUser;
-                    if (!user) throw new Error("Phiên đăng nhập đã hết.Đăng nhập lại đê.");
+                    if (!user) throw new Error(i18n.t("interface.session-expired-login-again"));
 
                     const idToken = await user.getIdToken();
                     const response = await fetch(
@@ -406,13 +427,13 @@ function renderCollectionGrid() {
 
                     const resBody = await response.json().catch(() => ({}));
                     if (!response.ok) {
-                        throw new Error(resBody.error || resBody.message || "Ko thể xóa tài liệu.");
+                        throw new Error(resBody.error || resBody.message || i18n.t("interface.could-not-delete-item"));
                     }
 
                     await loadPublishedItems();
                 } catch (error) {
                     console.error("Digital Library delete:", error);
-                    alert("Không thể xóa tài liệu.\n\n" + (error.message || "Lỗi ko xác định."));
+                    alert("Không thể xóa tài liệu.\n\n" + (error.message || i18n.t("interface.unknown-error")));
                     deleteButton.disabled = false;
                     deleteButton.textContent = "×";
                 }
@@ -434,12 +455,21 @@ function renderCollectionGrid() {
     });
 }
 
+    function renderLocalizedContent() {
+        // Rebuild both views after one observer reset so lazy thumbnails in
+        // the bookshelf and catalog remain observed together.
+        disconnectThumbnailObserver();
+        renderBookshelf(true);
+        renderCollectionGrid(true);
+    }
+
     function resetActiveShelfIndex() {
         activeShelfIndex = 0;
     }
 
     return {
         renderBookshelf,
+        renderLocalizedContent,
         setActiveShelfBook,
         scrollActiveBookIntoView,
         navigateShelf,

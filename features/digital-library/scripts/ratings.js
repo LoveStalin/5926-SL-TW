@@ -20,14 +20,14 @@ export function createRatingManager({
             const count = snapshot.size;
             const avg = count ? total / count : 0;
             if (spotlightRatingSummary) {
-                spotlightRatingSummary.textContent = count ? `${avg.toFixed(1)}/5-${count} đánh giá` : "Chưa có đánh giá";
+                spotlightRatingSummary.textContent = count ? i18n.t("interface.rating-summary", { average: avg.toFixed(1), count }) : i18n.t("interface.empty-rating-summary");
             }
             if (spotlightRatingStars) {
                 const rounded = Math.round(avg);
                 spotlightRatingStars.textContent = "★".repeat(rounded) + "☆".repeat(5 - rounded);
             }
         } catch {
-            if (spotlightRatingSummary) spotlightRatingSummary.textContent = "Chưa có đánh giá";
+            if (spotlightRatingSummary) spotlightRatingSummary.textContent = i18n.t("interface.empty-rating-summary");
         }
     }
 
@@ -52,7 +52,9 @@ export function createRatingManager({
 
         const count = snapshot.size;
         const average = count ? total / count : 0;
-        itemRatingSummary.textContent = formatRatingSummary(count, average);
+        itemRatingSummary.textContent = count
+            ? i18n.t("interface.rating-summary", { average: average.toFixed(1), count })
+            : i18n.t("interface.empty-rating-summary");
         paintRatingStars(myRating);
 
         if (!currentUser) {
@@ -73,7 +75,7 @@ export function createRatingManager({
         if (!canRate) {
             itemRatingStatus.textContent = i18n.t("interface.chi-tai-khoan-hoc-sinh-hoac-khach-tham-quan-moi-co-the-danh-gia");
         } else if (myRating) {
-            itemRatingStatus.textContent = "Bạn đã đánh giá " + myRating + "/5 sao. Có thể chọn lại đánh giá-ấn lại thôi.";
+            itemRatingStatus.textContent = i18n.t("interface.you-rated-stars", { rating: myRating });
         } else {
             itemRatingStatus.textContent = i18n.t("interface.chon-so-sao-de-danh-gia");
         }
@@ -97,7 +99,7 @@ export function createRatingManager({
                 : { rating, createdAt: serverTimestamp(), updatedAt: serverTimestamp() };
 
             await setDoc(ratingRef, payload, { merge: true });
-            itemRatingStatus.textContent = "Đã lưu đánh giá " + rating + "/5 sao.";
+            itemRatingStatus.textContent = i18n.t("interface.rating-saved", { rating });
             await loadItemRating(itemId);
             await fetchSpotlightRating(itemId);
         } catch (error) {

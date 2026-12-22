@@ -92,6 +92,9 @@ const librarySearchInput = document.getElementById("librarySearchInput");
 const clearSearchBtn = document.getElementById("clearSearchBtn");
 const siteMenuToggle = document.getElementById("siteMenuToggle");
 const siteMenu = document.getElementById("siteMenu");
+const themeToggle = document.getElementById("themeToggle");
+const themeToggleLabel = document.getElementById("themeToggleLabel");
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 const particlesContainer = document.getElementById("particlesContainer");
 
 const countAllEl = document.getElementById("countAll");
@@ -143,6 +146,51 @@ function videoPlayerUrl(itemId) {
     return "./pages/video-player.html" + query + (USE_LOCAL_WORKER ? "&api=local" : "");
 }
 
+
+const THEME_STORAGE_KEY = "a5DigitalLibraryTheme";
+
+function getSavedTheme() {
+    try {
+        return window.localStorage.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light";
+    } catch {
+        return "light";
+    }
+}
+
+function updateThemeToggleText() {
+    if (!themeToggle) return;
+    const isDark = document.documentElement.dataset.theme === "dark";
+    const actionLabel = i18n.t(isDark ? "interface.switch-to-light-mode" : "interface.switch-to-dark-mode");
+    if (themeToggleLabel) {
+        themeToggleLabel.textContent = i18n.t(isDark ? "interface.dark-mode" : "interface.light-mode");
+    }
+    themeToggle.setAttribute("aria-label", actionLabel);
+    themeToggle.setAttribute("title", actionLabel);
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+}
+
+function applyTheme(theme, persist = true) {
+    const normalizedTheme = theme === "dark" ? "dark" : "light";
+    document.documentElement.dataset.theme = normalizedTheme;
+    if (themeColorMeta) {
+        themeColorMeta.setAttribute("content", normalizedTheme === "dark" ? "#0b0d12" : "#F5F5F7");
+    }
+    if (persist) {
+        try {
+            window.localStorage.setItem(THEME_STORAGE_KEY, normalizedTheme);
+        } catch {
+            // Theme remains active for the current page when storage is unavailable.
+        }
+    }
+    updateThemeToggleText();
+}
+
+if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+        applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    });
+}
+applyTheme(getSavedTheme(), false);
 
 function formatViewCount(value) {
     const count = Number.isSafeInteger(Number(value)) && Number(value) >= 0
@@ -263,6 +311,7 @@ const {
     navigateShelf,
     updateSpotlight,
     renderCollectionGrid,
+    renderLocalizedContent,
     resetActiveShelfIndex
 } = createLibraryView({
     shelfTrack, shelfPrevBtn, shelfNextBtn, spotlightTitle,
@@ -790,16 +839,32 @@ if (languageSwitcher) {
     });
 }
 
-document.addEventListener("digital-library:language-change", () => {
+window.addEventListener("digital-library:language-change", () => {
+    if (languageSwitcher) languageSwitcher.value = getLanguageMode();
+    updateThemeToggleText();
+    if (publishFileInput && publishFileName && !publishFileInput.files?.length) {
+        publishFileName.textContent = i18n.t("interface.nhap-vao-day-de-chon-file");
+    }
+
+    // Rebuild JavaScript-rendered content so labels, buttons and empty states
+    // follow the newly selected locale without reloading the whole page.
+    updateCategoryCounters();
+    renderLocalizedContent();
+
     document.querySelectorAll("[data-view-count-for]").forEach(element => {
         const item = allLibraryItems.find(candidate => candidate.id === element.dataset.viewCountFor);
         if (item) element.textContent = formatViewCount(item.viewCount);
     });
 
-    if (activeItemId) {
-        const item = allLibraryItems.find(candidate => candidate.id === activeItemId);
-        const modalCount = document.getElementById("itemViewCount");
-        if (item && modalCount) modalCount.textContent = formatViewCount(item.viewCount);
+    // If a detail dialog is open, reload its localized labels and metadata.
+    if (activeItemId && itemModal && !itemModal.hidden) {
+        void openItemModal(activeItemId);
+    }
+
+    // Account diagnostics are generated dynamically; refresh them only when
+    // the account panel is visible so their status labels use the new locale.
+    if (accountPanel && !accountPanel.hidden && libraryAuth.currentUser) {
+        void refreshAccountDiagnostics();
     }
 });
 
