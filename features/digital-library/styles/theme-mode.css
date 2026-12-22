@@ -558,3 +558,218 @@ html[data-theme="dark"] .auth-section .secondary-button {
   }
 }
 
+/* ==========================================================================
+   TRUE BLACK DARK THEME — remove bright glass surfaces
+   Dark mode uses near-black neutral surfaces throughout the homepage.
+   Artwork, document covers and media previews remain unchanged.
+   ========================================================================== */
+
+html[data-theme="dark"] {
+  --bg: #050505;
+  --surface: #101012;
+  --surface-glass: rgba(12, 12, 14, .92);
+  --ink: #f5f5f7;
+  --ink-secondary: #b0b0b8;
+  --ink-muted: #85858f;
+  --line: rgba(255, 255, 255, .11);
+  --accent: #5b9cff;
+  --accent-glow: rgba(55, 130, 255, .2);
+  --accent-subtle: rgba(55, 130, 255, .12);
+
+  --dl-glass-canvas: #050505;
+  --dl-glass-surface: #101012;
+  --dl-glass-surface-raised: #171719;
+  --dl-glass-ink: #f5f5f7;
+  --dl-glass-ink-secondary: #b0b0b8;
+  --dl-glass-ink-muted: #85858f;
+  --dl-glass-accent: #5b9cff;
+  --dl-glass-border: rgba(255, 255, 255, .11);
+  --dl-glass-nav: rgba(12, 12, 14, .9);
+  --dl-glass-control: rgba(19, 19, 22, .96);
+  --dl-glass-panel: rgba(16, 16, 18, .96);
+}
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  color: #f5f5f7 !important;
+  background: #050505 !important;
+  background-color: #050505 !important;
+  background-image: none !important;
+}
+
+html[data-theme="dark"] .page-shell,
+html[data-theme="dark"] .bookshelf-section,
+html[data-theme="dark"] .library-section,
+html[data-theme="dark"] .auth-section,
+html[data-theme="dark"] .site-footer {
+  color: #f5f5f7;
+  background: #050505 !important;
+  border-color: rgba(255, 255, 255, .08);
+}
+
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .mobile-bottom-nav,
+html[data-theme="dark"] .site-menu {
+  color: #f5f5f7 !important;
+  background: rgba(12, 12, 14, .92) !important;
+  border-color: rgba(255, 255, 255, .12) !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .48), inset 0 1px 0 rgba(255, 255, 255, .045) !important;
+}
+
+html[data-theme="dark"] .shelf-category-bar,
+html[data-theme="dark"] .shelf-spotlight,
+html[data-theme="dark"] .book-card,
+html[data-theme="dark"] .book-card .book-card-body,
+html[data-theme="dark"] .auth-card,
+html[data-theme="dark"] .account-panel,
+html[data-theme="dark"] .publish-panel,
+html[data-theme="dark"] .publish-form,
+html[data-theme="dark"] .audience-dialog,
+html[data-theme="dark"] .item-dialog,
+html[data-theme="dark"] .item-info-panel,
+html[data-theme="dark"] .item-preview-panel {
+  color: #f2f2f5 !important;
+  background: #101012 !important;
+  border-color: rgba(255, 255, 255, .11) !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .035) !important;
+}
+
+html[data-theme="dark"] .book-card .book-card-body {
+  border-top-color: rgba(255, 255, 255, .09) !important;
+}
+
+html[data-theme="dark"] .shelf-stage-container {
+  color: #f2f2f5;
+  background: radial-gradient(ellipse at 50% 38%, #17191e 0%, #0b0b0d 58%, #050505 100%) !important;
+  border-color: rgba(255, 255, 255, .1) !important;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .5) !important;
+}
+
+html[data-theme="dark"] .shelf-category-bar,
+html[data-theme="dark"] .shelf-nav-button,
+html[data-theme="dark"] .spotlight-keyboard-tip,
+html[data-theme="dark"] .auth-section .mode-switch,
+html[data-theme="dark"] .auth-section .account-identity,
+html[data-theme="dark"] .auth-section .diagnostic-row,
+html[data-theme="dark"] .auth-section .feature-icon {
+  background: #171719 !important;
+  border-color: rgba(255, 255, 255, .11) !important;
+  color: #e9e9ee !important;
+}
+
+html[data-theme="dark"] .book-card-visual {
+  background: radial-gradient(ellipse at 50% 40%, #202126, #101012 70%) !important;
+  border-bottom-color: rgba(255, 255, 255, .08) !important;
+}
+
+html[data-theme="dark"] .hero-secondary-cta,
+html[data-theme="dark"] .floating-badge,
+html[data-theme="dark"] .book-card-actions .secondary-button,
+html[data-theme="dark"] .book-card-actions .qr-card-button,
+html[data-theme="dark"] .secondary-button,
+html[data-theme="dark"] .auth-section .mode-button {
+  color: #e7e7ec !important;
+  background: #171719 !important;
+  border-color: rgba(255, 255, 255, .13) !important;
+}
+
+html[data-theme="dark"] .search-input-box,
+html[data-theme="dark"] .search-input-box input,
+html[data-theme="dark"] .form-group input,
+html[data-theme="dark"] .form-group select,
+html[data-theme="dark"] .form-group textarea,
+html[data-theme="dark"] .publish-form input,
+html[data-theme="dark"] .publish-form select,
+html[data-theme="dark"] .publish-form textarea,
+html[data-theme="dark"] .auth-card input {
+  color: #f5f5f7 !important;
+  background: #080809 !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+  -webkit-text-fill-color: #f5f5f7;
+}
+
+html[data-theme="dark"] .search-input-box input::placeholder,
+html[data-theme="dark"] .form-group input::placeholder,
+html[data-theme="dark"] .form-group textarea::placeholder,
+html[data-theme="dark"] .publish-form input::placeholder,
+html[data-theme="dark"] .publish-form textarea::placeholder {
+  color: #85858f !important;
+  -webkit-text-fill-color: #85858f;
+  opacity: 1;
+}
+
+html[data-theme="dark"] .file-upload-zone {
+  color: #e5e5eb !important;
+  background: #0b0b0d !important;
+  border-color: rgba(91, 156, 255, .42) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035) !important;
+}
+
+html[data-theme="dark"] .file-upload-zone:hover,
+html[data-theme="dark"] .file-upload-zone:focus-within {
+  background: #11151d !important;
+  border-color: rgba(91, 156, 255, .72) !important;
+}
+
+html[data-theme="dark"] .book-card h3,
+html[data-theme="dark"] .book-card .book-title,
+html[data-theme="dark"] .spotlight-title,
+html[data-theme="dark"] .auth-section h2,
+html[data-theme="dark"] .account-panel h2,
+html[data-theme="dark"] .publish-panel h2,
+html[data-theme="dark"] .auth-section label,
+html[data-theme="dark"] .item-dialog h2,
+html[data-theme="dark"] .item-dialog h3 {
+  color: #f5f5f7 !important;
+}
+
+html[data-theme="dark"] .book-card p,
+html[data-theme="dark"] .book-card-views,
+html[data-theme="dark"] .spotlight-description,
+html[data-theme="dark"] .spotlight-category,
+html[data-theme="dark"] .auth-section .muted,
+html[data-theme="dark"] .auth-feature-item p,
+html[data-theme="dark"] .account-identity-copy span,
+html[data-theme="dark"] .diagnostic-label,
+html[data-theme="dark"] .diagnostic-value,
+html[data-theme="dark"] .form-status,
+html[data-theme="dark"] .notice {
+  color: #a5a5ae !important;
+}
+
+html[data-theme="dark"] .primary-button,
+html[data-theme="dark"] .hero-cta,
+html[data-theme="dark"] .book-card-actions .primary-button {
+  color: #fff !important;
+  background: #176fd0 !important;
+  border-color: rgba(91, 156, 255, .35) !important;
+}
+
+html[data-theme="dark"] .primary-button:disabled {
+  color: #8c9aab !important;
+  background: #20242b !important;
+  border-color: rgba(255, 255, 255, .08) !important;
+  opacity: .72;
+}
+
+html[data-theme="dark"] .auth-section .mode-button.active,
+html[data-theme="dark"] .category-pill.active {
+  color: #dceaff !important;
+  background: rgba(40, 105, 190, .2) !important;
+  border-color: rgba(91, 156, 255, .32) !important;
+}
+
+html[data-theme="dark"] .role-chip,
+html[data-theme="dark"] .diagnostic-state.ok {
+  color: #58d6a0 !important;
+}
+
+html[data-theme="dark"] .audience-modal {
+  background: rgba(0, 0, 0, .78) !important;
+}
+
+html[data-theme="dark"] .theme-toggle {
+  color: #f0f0f4 !important;
+  background: #171719 !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+}
