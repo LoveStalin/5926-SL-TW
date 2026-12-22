@@ -773,3 +773,104 @@ html[data-theme="dark"] .theme-toggle {
   background: #171719 !important;
   border-color: rgba(255, 255, 255, .14) !important;
 }
+
+
+/* ==========================================================================
+   ITEM DETAILS MODAL — true-black theme parity
+   Keep the QR canvas white for reliable scanning; darken every surrounding
+   information, rating and QR surface so no light cards leak into dark mode.
+   ========================================================================== */
+
+html[data-theme="dark"] .item-modal {
+  background: rgba(0, 0, 0, .94) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(.82);
+  backdrop-filter: blur(22px) saturate(.82);
+}
+
+html[data-theme="dark"] .item-dialog,
+html[data-theme="dark"] .item-info-panel,
+html[data-theme="dark"] .item-preview-panel {
+  color: #f5f5f7 !important;
+  background: #101012 !important;
+  border-color: rgba(255, 255, 255, .11) !important;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, .68), inset 0 1px 0 rgba(255, 255, 255, .035) !important;
+}
+
+html[data-theme="dark"] .item-preview-panel {
+  background: #080809 !important;
+}
+
+html[data-theme="dark"] .item-info-panel,
+html[data-theme="dark"] .item-dialog {
+  color: #f5f5f7 !important;
+}
+
+html[data-theme="dark"] .item-header-meta h2,
+html[data-theme="dark"] .item-rating-heading h3,
+html[data-theme="dark"] .item-dialog h2,
+html[data-theme="dark"] .item-dialog h3 {
+  color: #f5f5f7 !important;
+}
+
+html[data-theme="dark"] .item-description,
+html[data-theme="dark"] .item-qr-hint,
+html[data-theme="dark"] .qr-target-url,
+html[data-theme="dark"] .item-meta-row dt {
+  color: #a5a5ae !important;
+}
+
+html[data-theme="dark"] .metadata-heading,
+html[data-theme="dark"] .item-modal .eyebrow {
+  color: #8bbaff !important;
+}
+
+html[data-theme="dark"] .item-meta-row {
+  color: #e7e7ec !important;
+  background: #171719 !important;
+  border: 1px solid rgba(255, 255, 255, .07) !important;
+}
+
+html[data-theme="dark"] .item-meta-row dd {
+  color: #f5f5f7 !important;
+}
+
+html[data-theme="dark"] .item-rating-section,
+html[data-theme="dark"] .item-qr-section {
+  color: #f5f5f7 !important;
+  background: #171719 !important;
+  border: 1px solid rgba(255, 255, 255, .1) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035) !important;
+}
+
+html[data-theme="dark"] .item-rating-summary {
+  color: #e7bd62 !important;
+}
+
+html[data-theme="dark"] .rating-star {
+  color: #777780;
+}
+
+html[data-theme="dark"] .rating-star.selected,
+html[data-theme="dark"] .rating-star:hover:not(:disabled) {
+  color: #f2c45f;
+}
+
+html[data-theme="dark"] .item-close {
+  color: #f5f5f7 !important;
+  background: #202024 !important;
+  border-color: rgba(255, 255, 255, .16) !important;
+}
+
+html[data-theme="dark"] .item-close:hover {
+  background: #b8323e !important;
+}
+
+html[data-theme="dark"] .item-modal .form-status {
+  color: #b0b0b8 !important;
+}
+
+/* QR itself intentionally remains white with a black code for scan contrast. */
+html[data-theme="dark"] .item-qr-section .qr-canvas-holder {
+  background: #fff !important;
+  border: 1px solid rgba(255, 255, 255, .12) !important;
+}
