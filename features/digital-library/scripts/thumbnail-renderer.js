@@ -174,6 +174,7 @@ export function createThumbnailRenderer({ getAssetUrl, maxConcurrentRenders = IS
                 img.src = canvas.toDataURL("image/jpeg", 0.76);
                 img.width = canvas.width;
                 img.height = canvas.height;
+                await img.decode();
                 cacheThumbnail(cacheKey, img, canvas.width, canvas.height);
             } finally {
                 if (page) page.cleanup();
@@ -257,6 +258,7 @@ export function createThumbnailRenderer({ getAssetUrl, maxConcurrentRenders = IS
                 img.src = posterCanvas.toDataURL("image/jpeg", 0.68);
                 img.width = width;
                 img.height = height;
+                await img.decode();
                 cacheThumbnail(cacheKey, img, width, height);
                 posterCanvas.width = 0;
                 posterCanvas.height = 0;
