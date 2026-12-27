@@ -35,8 +35,21 @@
         if (scrolled) {
             video.muted = true;
             video.volume = 0;
+            // The hero is decorative. Pause its decoder while it is off-screen
+            // on iOS to reduce sustained memory and media-decoding pressure.
+            if (isIOS) video.pause();
+        } else if (isIOS && !document.hidden) {
+            startVideo();
         }
     };
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            video.pause();
+        } else if (!scrolled) {
+            startVideo();
+        }
+    });
 
     window.addEventListener("scroll", updateScrollState, { passive: true });
     updateScrollState();

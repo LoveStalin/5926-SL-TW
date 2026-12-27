@@ -96,7 +96,7 @@ export default {
         "00-model-them-cho-ep-test-kha-nang-lam-model-3d-thoi": "3D MODEL TEST",
         "pdf-mp3-mp4-png": "PDF-MP3-MP4-PNG",
         "hoc-sinh-a5": "A5 Students",
-        "san-pham": "DIGITAL ITÉM",
+        "san-pham": "DIGITAL ITEMS",
         "so-cua": "BY",
         "tran-phu": "TRAN PHU",
         "thu-vien-so-lop-a5-k68-2026": "A5-K68 Digital Library-2026",
