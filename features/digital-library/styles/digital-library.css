@@ -2751,3 +2751,18 @@ button {
     .language-switcher-label { display: none; }
     .language-switcher select { max-width: 112px; }
 }
+
+
+/* ==========================================================================
+   iOS SAFARI — reduce off-screen catalog rendering work
+   ========================================================================== */
+@media (max-width: 768px) {
+    .library-grid > .book-card {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 410px;
+    }
+
+    .library-grid > .book-card canvas {
+        max-width: 100%;
+    }
+}
