@@ -33,7 +33,7 @@ import { createSmartAnnotation } from "./smart-annotation.js";
     const HISTORY_KEY = "a5ReaderHistoryV1";
     const BOOKMARK_KEY = "a5ReaderBookmarksV1";
     let pdfjs = null, pdfDoc = null, currentPage = 1, scale = 0, fitScale = 1;
-    let currentItem = null, renderTask = null, searchSequence = 0, thumbObserver = null;
+    let currentItem = null, renderTask = null, searchSequence = 0, thumbObserver = null, annotationManager = null;
     let bookmarks = readStore(BOOKMARK_KEY, {});
     let history = readStore(HISTORY_KEY, []);
 
