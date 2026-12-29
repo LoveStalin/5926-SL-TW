@@ -145,6 +145,7 @@ export function createAccountManager({
                 publishPanel.hidden = true;
                 accountRole.textContent = "CHỌN VAI TRÒ";
                 accountRole.dataset.role = "unselected";
+                accountRole.dataset.audience = "";
                 diagnosticsMessage.textContent = "Tài khoản đã xác minh. Hãy chọn Guest hoặc Student để hoàn tất hồ sơ.";
                 return;
             }
@@ -162,6 +163,7 @@ export function createAccountManager({
             accountDisplayName.textContent = profile.displayName || user.displayName || user.email;
             accountRole.textContent = roleLabel;
             accountRole.dataset.role = profile.role || "viewer";
+            accountRole.dataset.audience = profile.audienceType || "";
             publishPanel.hidden = !["viewer", "student", "project_member", "teacher", "admin"].includes(profile.role);
             await loadPublishedItems();
 
