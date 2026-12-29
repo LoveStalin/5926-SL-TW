@@ -376,6 +376,50 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    match /users/{userId}/annotations/{annotationId} {
+      allow get, list: if owns(userId) && activeUser();
+
+      allow create: if owns(userId) && activeUser()
+        && request.resource.data.keys().hasOnly([
+          "itemId", "page", "type", "text", "rects", "note", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "itemId", "page", "type", "text", "rects", "note", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.itemId is string
+        && request.resource.data.itemId.size() <= 128
+        && request.resource.data.page is int
+        && request.resource.data.page >= 1
+        && request.resource.data.type in ["highlight", "note"]
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 10000
+        && request.resource.data.rects is list
+        && request.resource.data.rects.size() > 0
+        && request.resource.data.rects.size() <= 100
+        && request.resource.data.note is string
+        && request.resource.data.note.size() <= 5000
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp;
+
+      allow update: if owns(userId) && activeUser()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "page", "type", "text", "rects", "note", "updatedAt"
+        ])
+        && request.resource.data.page is int
+        && request.resource.data.page >= 1
+        && request.resource.data.type in ["highlight", "note"]
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 10000
+        && request.resource.data.rects is list
+        && request.resource.data.rects.size() > 0
+        && request.resource.data.rects.size() <= 100
+        && request.resource.data.note is string
+        && request.resource.data.note.size() <= 5000
+        && request.resource.data.updatedAt is timestamp;
+
+      allow delete: if owns(userId) && activeUser();
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
