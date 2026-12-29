@@ -31,7 +31,7 @@ import { recordLibraryView } from "./view-counter.js";
     const PROGRESS_KEY = "a5ReaderProgressV1";
     const HISTORY_KEY = "a5ReaderHistoryV1";
     const BOOKMARK_KEY = "a5ReaderBookmarksV1";
-    let pdfjs = null, pdfDoc = null, currentPage = 1, scale = 1, fitScale = 1;
+    let pdfjs = null, pdfDoc = null, currentPage = 1, scale = 0, fitScale = 1;
     let currentItem = null, renderTask = null, searchSequence = 0, thumbObserver = null;
     let bookmarks = readStore(BOOKMARK_KEY, {});
     let history = readStore(HISTORY_KEY, []);
@@ -255,6 +255,7 @@ import { recordLibraryView } from "./view-counter.js";
         $("searchInput").placeholder=t("searchPlaceholder");$("searchSubmit").textContent=language==="vi"?"Tìm":language==="zh-CN"?"搜索":"Search";
         $("errorBack").textContent=t("back");els.back.textContent=t("back");
         setupControls();renderBookmarks();renderHistory();
+        if(window.innerWidth<=760)els.workspace.classList.add("sidebar-hidden");
         if(!itemId||!/^[a-zA-Z0-9_-]+$/.test(itemId)){showError(t("invalid"));return;}
         const libraryUrl="../digital-library.html?item="+encodeURIComponent(itemId)+(params.get("api")==="local"?"&api=local":"");
         els.back.href=libraryUrl;$("errorBack").href=libraryUrl;
