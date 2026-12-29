@@ -2,6 +2,25 @@ export default {
     app: {
         name: "Thư viện số A5"
     },
+    readingProgress: {
+        eyebrow: "GÓC ĐỌC CỦA BẠN",
+        title: "Reading Progress",
+        description: "Theo dõi hoạt động đọc và đồng bộ giữa các thiết bị.",
+        synced: "Đã đồng bộ tài khoản",
+        documents: "Tài liệu đã đọc",
+        totalTime: "Tổng thời gian đọc",
+        pagesReached: "Trang đã đọc đến",
+        continue: "Tiếp tục đọc",
+        loading: "Đang tải hoạt động đọc...",
+        loginPrompt: "Hãy đăng nhập bằng tài khoản thư viện đang hoạt động để đồng bộ tiến độ đọc.",
+        empty: "Bạn chưa có tiến độ đọc nào. Hãy mở một tài liệu PDF để bắt đầu.",
+        loadError: "Không thể tải tiến độ đọc. Hãy thử tải lại trang.",
+        updated: "Cập nhật {date}",
+        pageProgress: "Trang {page} / {total} · {percent}%",
+        readTime: "{duration} đọc",
+        continueButton: "Tiếp tục",
+        continueAria: "Tiếp tục đọc {title}"
+    },
     mobileNav: {
         label: "Điều hướng Digital Library",
         digitalLibrary: "Digital Library",
