@@ -213,6 +213,9 @@ function navigateShelf(dir) {
 }
 
 function updateSpotlight(item) {
+    window.dispatchEvent(new CustomEvent("digital-library:spotlight-change", {
+        detail: { itemId: item?.id || null }
+    }));
     if (!item) {
         if (spotlightTitle) spotlightTitle.textContent = i18n.t("interface.thu-vien-chua-co-tac-pham-nao");
         if (spotlightCategoryBadge) spotlightCategoryBadge.textContent = i18n.t("interface.trong");

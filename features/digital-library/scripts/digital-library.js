@@ -102,6 +102,37 @@ const countBookEl = document.getElementById("countBook");
 const countPodcastEl = document.getElementById("countPodcast");
 const countVideoEl = document.getElementById("countVideo");
 const countOtherEl = document.getElementById("countOther");
+const countSavedEl = document.getElementById("countSaved");
+const spotlightSaveBtn = document.getElementById("spotlightSaveBtn");
+const SAVED_ITEMS_STORAGE_KEY = "a5DigitalLibrarySavedItems";
+let activeSpotlightItemId = null;
+let savedItemIds = new Set();
+
+try {
+    const stored = JSON.parse(window.localStorage.getItem(SAVED_ITEMS_STORAGE_KEY) || "[]");
+    if (Array.isArray(stored)) savedItemIds = new Set(stored.filter(id => typeof id === "string"));
+} catch {
+    savedItemIds = new Set();
+}
+
+function persistSavedItems() {
+    try {
+        window.localStorage.setItem(SAVED_ITEMS_STORAGE_KEY, JSON.stringify([...savedItemIds]));
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+function updateSpotlightSaveButton(itemId = activeSpotlightItemId) {
+    if (!spotlightSaveBtn) return;
+    activeSpotlightItemId = itemId;
+    const isSaved = Boolean(itemId && savedItemIds.has(itemId));
+    spotlightSaveBtn.disabled = !itemId;
+    spotlightSaveBtn.classList.toggle("is-saved", isSaved);
+    spotlightSaveBtn.setAttribute("aria-pressed", String(isSaved));
+    spotlightSaveBtn.textContent = isSaved ? "✓ Đã lưu" : "♡ Lưu vào tủ sách";
+}
 
 const PUBLIC_LIBRARY_PATH = "/features/digital-library/digital-library.html";
 const LOCAL_LAN_LIBRARY_URL = "https://a5-k68-website.pages.dev" + PUBLIC_LIBRARY_PATH; // Public URL used in QR codes.
@@ -347,12 +378,14 @@ function updateCategoryCounters() {
     if (countPodcastEl) countPodcastEl.textContent = podcastCount;
     if (countVideoEl) countVideoEl.textContent = videoCount;
     if (countOtherEl) countOtherEl.textContent = otherCount;
+    if (countSavedEl) countSavedEl.textContent = allLibraryItems.filter(item => savedItemIds.has(item.id)).length;
 }
 
 function filterLibraryItems() {
     filteredLibraryItems = allLibraryItems.filter(item => {
         const cat = getItemCategory(item);
-        if (currentFilter !== "all" && cat !== currentFilter) {
+        if (currentFilter === "saved" && !savedItemIds.has(item.id)) return false;
+        if (currentFilter !== "all" && currentFilter !== "saved" && cat !== currentFilter) {
             return false;
         }
         if (currentSearchQuery) {
@@ -740,6 +773,28 @@ async function loadPublishedItems() {
         }
     }
 }
+
+if (spotlightSaveBtn) {
+    spotlightSaveBtn.addEventListener("click", () => {
+        if (!activeSpotlightItemId) return;
+        if (savedItemIds.has(activeSpotlightItemId)) {
+            savedItemIds.delete(activeSpotlightItemId);
+        } else {
+            savedItemIds.add(activeSpotlightItemId);
+        }
+        if (!persistSavedItems()) {
+            if (libraryStatus) libraryStatus.textContent = "Không thể lưu trên thiết bị này. Hãy kiểm tra dung lượng hoặc quyền lưu trữ trình duyệt.";
+            return;
+        }
+        updateSpotlightSaveButton();
+        updateCategoryCounters();
+        if (currentFilter === "saved") filterLibraryItems();
+    });
+}
+
+window.addEventListener("digital-library:spotlight-change", event => {
+    updateSpotlightSaveButton(event.detail?.itemId || null);
+});
 
 categoryPills.forEach(pill => {
     pill.addEventListener("click", () => {

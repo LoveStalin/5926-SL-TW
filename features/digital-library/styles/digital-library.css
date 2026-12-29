@@ -2766,3 +2766,29 @@ button {
         max-width: 100%;
     }
 }
+
+
+/* Personal bookshelf: saved-item action */
+.spotlight-save-btn {
+    border-color: rgba(16, 120, 82, 0.28);
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+.spotlight-save-btn:hover:not(:disabled) {
+    border-color: rgba(16, 120, 82, 0.6);
+    transform: translateY(-1px);
+}
+.spotlight-save-btn.is-saved {
+    color: #08784f;
+    background: rgba(16, 185, 129, 0.11);
+    border-color: rgba(16, 120, 82, 0.38);
+}
+html[data-theme="dark"] .spotlight-save-btn.is-saved {
+    color: #6ee7b7;
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(110, 231, 183, 0.34);
+}
+@media (max-width: 640px) {
+    .spotlight-save-btn {
+        width: 100%;
+    }
+}
