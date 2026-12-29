@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F5F5F7">
+    <title>Tài khoản — Thư viện số A5-K68</title>
+    <link rel="stylesheet" href="../styles/digital-library.css">
+    <link rel="stylesheet" href="../styles/video-theme.css">
+    <link rel="stylesheet" href="../styles/liquid-glass-tokens.css">
+    <link rel="stylesheet" href="../styles/liquid-glass-home.css">
+    <link rel="stylesheet" href="../styles/theme-mode.css">
+    <link rel="stylesheet" href="./account-pages.css">
+</head>
+<body class="account-page">
+    <header class="topbar">
+        <div class="topbar-left">
+            <a class="brand" href="../../../index.html">
+                <span class="brand-mark">A5</span>
+                <span class="brand-text">
+                    <strong><span data-i18n="interface.thu-vien-so">THƯ VIỆN SỐ</span></strong>
+                </span>
+            </a>
+        </div>
+        <nav class="topbar-nav" aria-label="Điều hướng chính" data-i18n-aria="interface.ieu-huong-chinh">
+            <label class="language-switcher" for="languageSwitcher">
+                <span class="language-switcher-label"><span data-i18n="interface.ngon-ngu">Ngôn ngữ</span></span>
+                <select id="languageSwitcher" aria-label="Chọn ngôn ngữ" data-i18n-aria="interface.chon-ngon-ngu">
+                    <option value="auto" data-i18n="interface.tu-dong">Tự động</option>
+                    <option value="vi" data-i18n="interface.tieng-viet">Tiếng Việt</option>
+                    <option value="en" data-i18n="interface.english">English</option>
+                    <option value="zh-CN" data-i18n="interface.chinese">简体中文</option>
+                </select>
+            </label>
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Chuyển sang giao diện tối" aria-pressed="false" title="Giao diện sáng">
+                <span class="theme-toggle-track" aria-hidden="true">
+                    <span class="theme-toggle-thumb">
+                        <svg class="theme-toggle-sun" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+                        <svg class="theme-toggle-moon" viewBox="0 0 24 24" focusable="false"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z"></path></svg>
+                    </span>
+                </span>
+                <span id="themeToggleLabel" class="theme-toggle-label" data-i18n="interface.light-mode">Sáng</span>
+            </button>
+            <a class="nav-pill active" href="../digital-library.html#bookshelfSection"><span data-i18n="interface.ke-sach">Kệ sách</span></a>
+            <a class="nav-pill" href="../digital-library.html#librarySection"><span data-i18n="interface.tim-kiem-sach-va-cac-san-pham">⊞ Tím kiếm sách và các sản phẩm</span></a>
+            <button id="siteMenuToggle" class="site-menu-toggle" type="button" aria-label="Mở menu điều hướng" data-i18n-aria="interface.mo-menu-ieu-huong" aria-expanded="false" aria-controls="siteMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div id="siteMenu" class="site-menu" role="group" aria-label="Menu điều hướng" data-i18n-aria="interface.menu-ieu-huong" inert>
+                <a class="site-menu-link" href="../../../index.html"><span data-i18n="interface.trang-chu-a5">Trang chủ A5</span></a>
+                <a class="site-menu-link" href="../../../features/seatmap/seatingchart.html"><span data-i18n="interface.so-do-lop">Sơ đồ lớp</span></a>
+                <a class="site-menu-link" href="../../../features/auth/class-login.html"><span data-i18n="interface.he-thong-quan-ly-lop">Hệ thống quản lý lớp</span></a>
+            </div>
+        </nav>
+    </header>
+    <!-- Mobile navigation for the three Digital Library pages. -->
+    <nav class="mobile-bottom-nav digital-library-mobile-nav" aria-label="Digital Library navigation" data-i18n-aria="mobileNav.label">
+        <a class="mobile-bottom-nav-item" href="../digital-library.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h8"/></svg>
+            <span data-i18n="mobileNav.digitalLibrary">Digital Library</span>
+        </a>
+        <a class="mobile-bottom-nav-item is-active" href="./account.html" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+            <span data-i18n="mobileNav.account">Account</span>
+        </a>
+        <a class="mobile-bottom-nav-item" href="./upload.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+            <span data-i18n="mobileNav.upload">Upload</span>
+        </a>
+    </nav>
+
+    <main class="page-shell account-page-shell">
+        <section class="auth-section account-page-layout" aria-labelledby="authHeading">
+            <div class="auth-intro">
+                <p class="eyebrow"><span data-i18n="interface.03-he-thong-tai-khoan-va-dang-tai-dung-xoa-phan-nay-xoa-la-loi-da">03 / HỆ THỐNG TÀI KHOẢN</span></p>
+                <h2 id="authHeading"><span data-i18n="interface.trang-thai-tai-khoan">Trạng thái tài khoản</span></h2>
+                <p class="muted"><span data-i18n="interface.tao-tai-khoan-rieng-cho-digital-library-de-luu-danh-gia-viet-bai-">Quản lý tài khoản Digital Library, kiểm tra xác thực và trạng thái quyền truy cập.</span></p>
+                <div class="auth-features-list">
+                    <div class="auth-feature-item"><span class="feature-icon">🔐</span><div><strong>Firebase Authentication</strong><p>Email verification và thông tin định danh.</p></div></div>
+                    <div class="auth-feature-item"><span class="feature-icon">☁️</span><div><strong>System diagnostics</strong><p>Kiểm tra Firestore profile, Cloudflare Worker và role authorization.</p></div></div>
+                </div>
+            </div>
+
+            <form id="authForm" class="auth-card">
+                <div class="mode-switch">
+                    <button type="button" class="mode-button active" data-mode="login"><span data-i18n="interface.dang-nhap">Đăng nhập</span></button>
+                    <button type="button" class="mode-button" data-mode="register"><span data-i18n="interface.dang-ky">Đăng ký</span></button>
+                </div>
+                <div class="form-group"><label for="authEmail"><span data-i18n="interface.email">Email</span></label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com" required></div>
+                <div class="form-group"><label for="authPassword"><span data-i18n="interface.mat-khau">Mật khẩu</span></label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="Tối thiểu 6 ký tự" required></div>
+                <button id="authSubmit" class="primary-button" type="submit"><span data-i18n="interface.dang-nhap">Đăng nhập</span></button>
+                <p id="authStatus" class="form-status" role="status"></p>
+            </form>
+
+            <section id="accountPanel" class="account-panel account-page-panel" aria-labelledby="accountPanelHeading" hidden>
+                <div class="account-panel-heading">
+                    <div><p class="eyebrow"><span data-i18n="interface.nhan-dien-nguoi-dung">Nhận diện người dùng</span></p><h2 id="accountPanelHeading"><span data-i18n="interface.trang-thai-tai-khoan">Trạng thái tài khoản</span></h2></div>
+                    <button id="refreshDiagnostics" class="secondary-button" type="button"><span data-i18n="interface.reload-lai">Reload lại</span></button>
+                </div>
+                <div class="account-identity">
+                    <div class="account-avatar" aria-hidden="true">A5</div>
+                    <div class="account-identity-copy"><strong id="accountDisplayName"><span data-i18n="interface.dang-tai">Đang tải...</span></strong><span id="accountEmail">—</span></div>
+                    <span id="accountRole" class="role-chip"><span data-i18n="interface.dang-kiem-tra">ĐANG KIỂM TRA</span></span>
+                </div>
+                <div id="diagnosticsList" class="diagnostics-list" aria-live="polite"></div>
+                <p id="diagnosticsMessage" class="diagnostics-message" role="status"></p>
+                <section id="readingProgressPanel" class="reading-progress-panel" aria-labelledby="readingProgressHeading">
+                    <div class="reading-progress-heading">
+                        <div>
+                            <p class="eyebrow" data-i18n="readingProgress.eyebrow">YOUR READING SPACE</p>
+                            <h2 id="readingProgressHeading" data-i18n="readingProgress.title">Reading Progress</h2>
+                            <p class="muted" data-i18n="readingProgress.description">Your reading activity, synced across devices.</p>
+                        </div>
+                        <span class="reading-sync-status"><span aria-hidden="true">●</span> <span data-i18n="readingProgress.synced">Synced to account</span></span>
+                    </div>
+                    <div class="reading-stat-grid">
+                        <article class="reading-stat-card"><span class="reading-stat-icon" aria-hidden="true">▤</span><strong id="readingDocumentsCount">0</strong><span data-i18n="readingProgress.documents">Documents read</span></article>
+                        <article class="reading-stat-card"><span class="reading-stat-icon" aria-hidden="true">◷</span><strong id="readingTimeTotal">0m</strong><span data-i18n="readingProgress.totalTime">Total reading time</span></article>
+                        <article class="reading-stat-card"><span class="reading-stat-icon" aria-hidden="true">▥</span><strong id="readingPagesTotal">0</strong><span data-i18n="readingProgress.pagesReached">Pages reached</span></article>
+                    </div>
+                    <div class="reading-list-heading">
+                        <h3 data-i18n="readingProgress.continue">Continue reading</h3>
+                        <span id="readingLastUpdated" class="muted"></span>
+                    </div>
+                    <div id="readingProgressList" class="reading-progress-list" aria-live="polite">
+                        <p class="reading-empty-state" data-i18n="readingProgress.loading">Loading your reading activity...</p>
+                    </div>
+                </section>
+                <div class="account-actions"><button id="signOutButton" class="secondary-button" type="button"><span data-i18n="interface.dang-xuat">Đăng xuất</span></button></div>
+            </section>
+        </section>
+    </main>
+
+    <section id="audienceSelection" class="audience-modal" hidden aria-labelledby="audienceHeading">
+        <div class="audience-dialog" role="dialog" aria-modal="true" aria-labelledby="audienceHeading">
+            <div class="audience-brand" aria-label="A5-K68 Digital Library"><span class="audience-brand-mark" aria-hidden="true">A5</span><span class="audience-brand-name">A5–K68 <span>DIGITAL LIBRARY</span></span></div>
+            <p class="eyebrow"><span data-i18n="interface.chao-mung-den-voi-thu-vien-so-cua-tap-the-a5-k68">CHÀO MỪNG ĐẾN VỚI THƯ VIỆN SỐ CỦA TẬP THỂ A5-K68</span></p>
+            <h2 id="audienceHeading"><span data-i18n="interface.ban-la">Bạn là:</span></h2>
+            <p class="audience-intro"><span data-i18n="interface.hay-chon-mot-nhom-de-trai-nghiem-thu-vien-cua-tap-the-chung-minh">Hãy chọn một nhóm để trải nghiệm thư viện của tập thể chúng mình!</span></p>
+            <div class="audience-divider" aria-hidden="true"><span></span><i></i><span></span></div>
+            <div class="audience-options">
+                <button class="audience-option" type="button" data-audience="student"><span class="audience-icon" aria-hidden="true">HS</span><strong><span data-i18n="interface.hoc-sinh">Học sinh</span></strong><span class="audience-subtitle"><span data-i18n="interface.student">Student</span></span><span>Sử dụng thư viện để học tập và khám phá các tài liệu</span></button>
+                <button class="audience-option" type="button" data-audience="guest"><span class="audience-icon" aria-hidden="true">KH</span><strong><span data-i18n="interface.khach-tham-quan">Khách tham quan</span></strong><span class="audience-subtitle"><span data-i18n="interface.guest">Guest</span></span><span>Tham quan và thưởng thức những sản phẩm do học sinh A5-K68 sáng tạo</span></button>
+            </div>
+            <p id="audienceStatus" class="form-status" role="status"></p>
+        </div>
+    </section>
+
+    <footer class="site-footer"><div class="footer-content"><div class="footer-brand"><span class="footer-mark">A5</span><span><span data-i18n="interface.digital-library">DIGITAL LIBRARY</span></span></div><p class="footer-copy"><span data-i18n="interface.bo-cuc-web-duoc-lay-cam-hung-tu-apple">Bố cục web được lấy cảm hứng từ Apple.</span></p></div></footer>
+    <script type="module" src="./account-page.js"></script>
+</body>
+</html>

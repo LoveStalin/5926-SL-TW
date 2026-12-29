@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090e"><title>Staff Dashboard · A5 Digital Library</title>
+<link rel="stylesheet" href="../styles/digital-library.css"><link rel="stylesheet" href="../styles/liquid-glass-tokens.css"><link rel="stylesheet" href="../styles/theme-mode.css">
+<link rel="stylesheet" href="../styles/staff-dashboard.css">
+</head>
+<body class="staff-dashboard-page">
+<header class="staff-topbar"><a class="staff-brand" href="../digital-library.html"><span class="brand-mark">A5</span><span><b>DIGITAL LIBRARY</b><small>STAFF WORKSPACE</small></span></a><div class="staff-top-actions"><span id="staffIdentity">Đang xác thực…</span><button id="staffSignOut" type="button">Đăng xuất</button></div></header>
+<main class="staff-shell">
+<section class="staff-welcome"><div><p class="staff-eyebrow">A5-K68 · INTERNAL MANAGEMENT</p><h1>Staff Dashboard</h1><p>Không gian quản lý và vận hành Thư viện số.</p></div><span id="staffRole" class="staff-role">VERIFYING</span></section>
+<section id="staffDenied" class="staff-denied" hidden><h2>Không có quyền truy cập</h2><p>Trang này chỉ dành cho Teacher và Developer.</p><a href="../digital-library.html">Quay lại thư viện</a></section>
+<div id="staffWorkspace" hidden>
+<section class="staff-stats">
+<article><span>Tác phẩm</span><strong id="staffWorksCount">—</strong><small>Trong thư viện</small></article>
+<article><span>Báo cáo chờ xử lý</span><strong id="staffReportsCount">—</strong><small>Content reports</small></article>
+<article><span>Thông báo</span><strong id="staffNotificationsCount">—</strong><small>Trung tâm thông báo</small></article>
+<article><span>Hoạt động gần đây</span><strong id="staffActivityCount">—</strong><small>Moderation logs</small></article>
+</section>
+<nav class="staff-tabs" aria-label="Staff sections"><button class="active" data-staff-tab="overview">Tổng quan</button><button data-staff-tab="works">Quản lý tác phẩm</button><button data-staff-tab="reports">Báo cáo nội dung</button><button data-staff-tab="notifications">Thông báo</button><button id="staffAccountsTab" data-staff-tab="accounts" hidden>Quản lý tài khoản</button></nav>
+<section class="staff-panel" data-staff-panel="overview"><h2>Tổng quan hệ thống</h2><p class="staff-muted">Theo dõi tình trạng thư viện và các hoạt động cần xử lý.</p><div id="staffOverviewMessage" class="staff-empty">Đang tải dữ liệu quản trị…</div></section>
+<section class="staff-panel" data-staff-panel="works" hidden><div class="staff-panel-heading"><div><h2>Quản lý tác phẩm</h2><p class="staff-muted">Danh sách tác phẩm đã xuất bản.</p></div><input id="staffWorksSearch" type="search" placeholder="Tìm tác phẩm…"></div><div id="staffWorksList" class="staff-list"></div></section>
+<section class="staff-panel" data-staff-panel="reports" hidden><h2>Báo cáo nội dung</h2><p class="staff-muted">Tiếp nhận và theo dõi phản hồi từ người đọc.</p><div id="staffReportsList" class="staff-list"></div></section>
+<section class="staff-panel" data-staff-panel="notifications" hidden><h2>Trung tâm thông báo</h2><p class="staff-muted">Thông báo nội bộ dành cho Teacher và Developer.</p><div id="staffNotificationsList" class="staff-list"><div class="staff-empty">Chưa có thông báo nội bộ.</div></div></section>
+<section class="staff-panel" data-staff-panel="accounts" hidden><h2>Quản lý tài khoản</h2><p class="staff-muted">Khu vực dành riêng cho Developer. Công cụ thay đổi vai trò sẽ được bổ sung sau khi hoàn thiện xác thực phân quyền phía máy chủ.</p></section>
+</div>
+</main>
+<script type="module" src="../scripts/staff-dashboard.js"></script>
+</body></html>

@@ -7,6 +7,9 @@ export function createLibraryView({
     shelfPrevBtn,
     shelfNextBtn,
     spotlightTitle,
+    spotlightCoverFrame,
+    spotlightCoverCanvas,
+    isSmallScreen = false,
     spotlightCategoryBadge,
     spotlightFormatBadge,
     spotlightYearBadge,
@@ -31,6 +34,7 @@ export function createLibraryView({
     fetchSpotlightRating,
     audioPlayerUrl,
     videoPlayerUrl,
+    pdfReaderUrl,
     assetUrl,
     recordItemView,
     openItemModal,
@@ -38,6 +42,7 @@ export function createLibraryView({
     libraryAuth,
     workerApiBaseUrl,
     loadPublishedItems,
+    openContentReport,
     getFilteredLibraryItems,
     getCurrentFilter
 }) {
@@ -213,6 +218,20 @@ function navigateShelf(dir) {
 }
 
 function updateSpotlight(item) {
+    if (spotlightCoverFrame) spotlightCoverFrame.hidden = true;
+    spotlightCoverFrame?.closest(".shelf-spotlight")?.classList.remove("has-cover");
+    if (spotlightCoverCanvas?.isConnected) {
+        const replacementCanvas = spotlightCoverCanvas.cloneNode(false);
+        delete replacementCanvas.dataset.thumbnailScheduled;
+        delete replacementCanvas.dataset.thumbnailItemId;
+        delete replacementCanvas.dataset.thumbnailCategory;
+        delete replacementCanvas.dataset.thumbnailWidth;
+        replacementCanvas.classList.remove("loaded");
+        spotlightCoverCanvas.replaceWith(replacementCanvas);
+        spotlightCoverCanvas = replacementCanvas;
+    }
+    if (spotlightCoverCanvas) spotlightCoverCanvas.classList.remove("loaded");
+
     if (!item) {
         if (spotlightTitle) spotlightTitle.textContent = i18n.t("interface.thu-vien-chua-co-tac-pham-nao");
         if (spotlightCategoryBadge) spotlightCategoryBadge.textContent = i18n.t("interface.trong");
@@ -231,6 +250,12 @@ function updateSpotlight(item) {
     }
 
     const category = getItemCategory(item);
+    if (category === "book" && spotlightCoverFrame && spotlightCoverCanvas && !isSmallScreen) {
+        spotlightCoverFrame.hidden = false;
+        spotlightCoverFrame.closest(".shelf-spotlight")?.classList.add("has-cover");
+        spotlightCoverFrame.dataset.itemId = item.id;
+        scheduleThumbnailRender(spotlightCoverCanvas, item.id, "book", 640);
+    }
     const catLabels = {
         book: i18n.t("interface.sach-pdf"),
         podcast: i18n.t("interface.podcast-mp3"),
@@ -266,8 +291,10 @@ function updateSpotlight(item) {
                 ? audioPlayerUrl(item.id)
                 : category === "video"
                     ? videoPlayerUrl(item.id)
-                    : assetUrl(item.id);
-            if (category !== "podcast" && category !== "video") void recordItemView(item.id);
+                    : category === "book"
+                        ? pdfReaderUrl(item.id)
+                        : assetUrl(item.id);
+            if (category !== "podcast" && category !== "video" && category !== "book") void recordItemView(item.id);
             window.open(openUrl, "_blank", "noopener,noreferrer");
         };
     }
@@ -440,6 +467,19 @@ function renderCollectionGrid(skipObserverReset = false) {
             });
 
             card.append(deleteButton);
+        } else if (["guest", "student"].includes(accountRole.dataset.audience)) {
+            const reportButton = document.createElement("button");
+            reportButton.type = "button";
+            reportButton.className = "delete-book-button report-content-button";
+            reportButton.setAttribute("aria-label", i18n.t("contentReport.open"));
+            reportButton.title = i18n.t("contentReport.open");
+            reportButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 22 20.5H2L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9v5.2M12 17.5v.1" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>';
+            reportButton.addEventListener("click", event => {
+                event.preventDefault();
+                event.stopPropagation();
+                openContentReport(item);
+            });
+            card.append(reportButton);
         }
 
         libraryGrid.append(card);

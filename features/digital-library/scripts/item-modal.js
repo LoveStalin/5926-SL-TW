@@ -29,6 +29,7 @@ export function createItemModal({
     buildLibraryItemUrl,
     audioPlayerUrl,
     videoPlayerUrl,
+    pdfReaderUrl,
     recordItemView,
     QRCode,
     workerApiBaseUrl,
@@ -188,6 +189,7 @@ async function openItemModal(itemId) {
             audioFormats.includes(primaryFormat) || primaryMime.startsWith("audio/");
         const isVideoItem = primaryType === "video" ||
             videoFormats.includes(primaryFormat) || primaryMime.startsWith("video/");
+        const isPdfItem = primaryFormat === "pdf" || primaryMime === "application/pdf";
 
         // The modal is reused; always reset its action label for the current item.
         itemOpenButton.textContent = isAudioItem
@@ -208,6 +210,11 @@ async function openItemModal(itemId) {
 
             if (isVideoItem) {
                 window.open(videoPlayerUrl(itemId), "_blank");
+                return;
+            }
+
+            if (isPdfItem) {
+                window.open(pdfReaderUrl(itemId), "_blank");
                 return;
             }
 

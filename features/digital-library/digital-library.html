@@ -12,6 +12,55 @@
     <link rel="stylesheet" href="./styles/theme-mode.css">
 </head>
 <body>
+    <dialog id="deviceGuideDialog" class="device-guide-dialog" aria-labelledby="deviceGuideTitle" aria-describedby="deviceGuideIntro">
+        <button class="device-guide-close" type="button" data-device-guide-close aria-label="Đóng hướng dẫn" data-i18n-aria="interface.device-guide-close">×</button>
+        <div class="device-guide-content">
+            <p class="device-guide-eyebrow"><span class="device-guide-eyebrow-icon" aria-hidden="true">✦</span><span data-i18n="interface.device-guide-eyebrow">GỢI Ý TRẢI NGHIỆM</span></p>
+            <h2 id="deviceGuideTitle" data-i18n="interface.device-guide-title">Trải nghiệm thư viện trọn vẹn hơn</h2>
+            <p id="deviceGuideIntro" class="device-guide-intro" data-i18n="interface.device-guide-intro">Khuyến khích mở trang bằng laptop hoặc PC để xem kệ sách 3D và thao tác thuận tiện nhất.</p>
+
+            <section class="device-guide-desktop" aria-label="Laptop and desktop recommendation" data-i18n-aria="interface.device-guide-desktop-label">
+                <span class="device-guide-device-icon" aria-hidden="true">⌘</span>
+                <div>
+                    <h3 data-i18n="interface.device-guide-desktop-title">Đề xuất: Laptop / PC</h3>
+                    <p data-i18n="interface.device-guide-desktop-copy">Màn hình lớn giúp bạn tận hưởng giao diện, kệ sách 3D và các công cụ tra cứu tốt nhất.</p>
+                </div>
+                <span class="device-guide-recommended" data-i18n="interface.device-guide-recommended">TỐT NHẤT</span>
+            </section>
+
+            <div class="device-guide-mobile-heading">
+                <span class="device-guide-device-icon" aria-hidden="true">▯</span>
+                <div>
+                    <h3 data-i18n="interface.device-guide-mobile-title">Đang dùng điện thoại?</h3>
+                    <p data-i18n="interface.device-guide-mobile-copy">Thêm thư viện vào màn hình chính để mở nhanh như một ứng dụng web.</p>
+                </div>
+            </div>
+
+            <div class="device-guide-install-grid">
+                <section class="device-guide-install-card" aria-labelledby="deviceGuideIosTitle">
+                    <h4 id="deviceGuideIosTitle"><span aria-hidden="true"></span><span data-i18n="interface.device-guide-ios-title">iPhone / iPad</span></h4>
+                    <ol>
+                        <li data-i18n="interface.device-guide-ios-step-1">Mở trang này bằng trình duyệt Safari.</li>
+                        <li data-i18n="interface.device-guide-ios-step-2">Chạm nút Chia sẻ (hình vuông có mũi tên hướng lên).</li>
+                        <li data-i18n="interface.device-guide-ios-step-3">Cuộn xuống, chọn “Thêm vào Màn hình chính”.</li>
+                        <li data-i18n="interface.device-guide-ios-step-4">Bật “Mở dưới dạng ứng dụng web” nếu tùy chọn xuất hiện, rồi chạm “Thêm”.</li>
+                    </ol>
+                </section>
+                <section class="device-guide-install-card" aria-labelledby="deviceGuideAndroidTitle">
+                    <h4 id="deviceGuideAndroidTitle"><span aria-hidden="true">◈</span><span data-i18n="interface.device-guide-android-title">Android</span></h4>
+                    <ol>
+                        <li data-i18n="interface.device-guide-android-step-1">Mở trang này bằng trình duyệt Google Chrome.</li>
+                        <li data-i18n="interface.device-guide-android-step-2">Chạm menu ba chấm (⋮) ở góc trên.</li>
+                        <li data-i18n="interface.device-guide-android-step-3">Chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”.</li>
+                        <li data-i18n="interface.device-guide-android-step-4">Xác nhận “Cài đặt” hoặc “Thêm” để hoàn tất.</li>
+                    </ol>
+                </section>
+            </div>
+            <p class="device-guide-tip"><span aria-hidden="true">ⓘ</span><span data-i18n="interface.device-guide-tip">Tên tùy chọn có thể khác đôi chút tùy phiên bản trình duyệt. Nếu không thấy mục cài đặt, hãy chọn “Thêm vào màn hình chính” để tạo lối tắt.</span></p>
+            <button class="device-guide-done" type="button" data-device-guide-close data-i18n="interface.device-guide-done">Đã hiểu, khám phá thư viện</button>
+        </div>
+    </dialog>
+
     <section class="library-video-hero" aria-label="Video giới thiệu thư viện số" data-i18n-aria="interface.video-gioi-thieu-thu-vien-so">
         <video id="libraryThemeVideo" class="library-theme-video" autoplay loop muted playsinline preload="metadata"></video>
         <div class="library-video-overlay"></div>
@@ -53,7 +102,8 @@
             </button>
             <a class="nav-pill active" href="#bookshelfSection"><span data-i18n="interface.ke-sach">Kệ sách</span></a>
             <a class="nav-pill" href="#librarySection"><span data-i18n="interface.tim-kiem-sach-va-cac-san-pham">⊞ Tím kiếm sách và các sản phẩm</span></a>
-            <a class="nav-pill" href="#authSection"><span data-i18n="interface.tai-khoan">Tài khoản</span></a>
+            <a class="nav-pill" href="./pages/account.html"><span data-i18n="interface.tai-khoan">Tài khoản</span></a>
+            <a id="staffDashboardLink" class="nav-pill" href="./pages/staff-dashboard.html" hidden>Staff Dashboard</a>
             <button id="siteMenuToggle" class="site-menu-toggle" type="button" aria-label="Mở menu điều hướng" data-i18n-aria="interface.mo-menu-ieu-huong" aria-expanded="false" aria-controls="siteMenu">
                 <span></span>
                 <span></span>
@@ -67,19 +117,19 @@
         </nav>
     </header>
 
-    <!-- Mobile global navigation for the A5 website. -->
-    <nav class="mobile-bottom-nav" aria-label="Điều hướng website A5" data-i18n-aria="interface.menu-ieu-huong">
-        <a class="mobile-bottom-nav-item" href="../../index.html">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
-            <span data-i18n="interface.trang-chu-a5">Home</span>
+    <!-- Mobile navigation for the three Digital Library pages. -->
+    <nav class="mobile-bottom-nav digital-library-mobile-nav" aria-label="Digital Library navigation" data-i18n-aria="mobileNav.label">
+        <a class="mobile-bottom-nav-item is-active" href="../digital-library.html" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h8"/></svg>
+            <span data-i18n="mobileNav.digitalLibrary">Digital Library</span>
         </a>
-        <a class="mobile-bottom-nav-item" href="../../features/seatmap/seatingchart.html">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v4m8-4v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg>
-            <span data-i18n="interface.so-do-lop">Class Map</span>
+        <a class="mobile-bottom-nav-item" href="./pages/account.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+            <span data-i18n="mobileNav.account">Account</span>
         </a>
-        <a class="mobile-bottom-nav-item" href="../../features/auth/class-login.html">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V8l8-4 8 4v12M2 20h20M9 20v-6h6v6M8 10h.01M16 10h.01"/></svg>
-            <span data-i18n="interface.he-thong-quan-ly-lop">Class Management</span>
+        <a class="mobile-bottom-nav-item" href="./pages/upload.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+            <span data-i18n="mobileNav.upload">Upload</span>
         </a>
     </nav>
 
@@ -94,7 +144,7 @@
                     <a class="hero-cta" href="#bookshelfSection">
                         <span><span data-i18n="interface.kham-pha-ke-sach">Khám phá kệ sách</span></span>
                     </a>
-                    <a class="hero-secondary-cta" href="#publishPanel">
+                    <a class="hero-secondary-cta" href="./pages/upload.html">
                         <span><span data-i18n="interface.dong-gop-tai-lieu-moi">Đóng góp tài liệu mới</span></span>
                     </a>
                 </div>
@@ -198,6 +248,9 @@
                 </div>
 
                 <div id="shelfSpotlight" class="shelf-spotlight">
+                    <div id="spotlightCoverFrame" class="spotlight-cover-frame" aria-hidden="true">
+                        <canvas id="spotlightCoverCanvas" class="spotlight-cover-canvas"></canvas>
+                    </div>
                     <div class="spotlight-header">
                         <div class="spotlight-title-group">
                             <div class="spotlight-tags">
@@ -274,7 +327,8 @@
             <div id="libraryGrid" class="library-grid"></div>
         </section>
 
-        <section id="authSection" class="auth-section" aria-labelledby="authHeading">
+        <!-- Legacy account/upload DOM is retained for the existing page module; the visible flows live on the standalone pages. -->
+        <section id="authSection" class="auth-section" hidden aria-labelledby="authHeading">
             <div class="auth-intro">
                 <p class="eyebrow"><span data-i18n="interface.03-he-thong-tai-khoan-va-dang-tai-dung-xoa-phan-nay-xoa-la-loi-da">03/HỆ THỐNG TÀI KHOẢN VÀ ĐĂNG TẢI //Đừng xóa phần này,xóa là lỗi database</span></p>
                 <h2 id="authHeading"><span data-i18n="interface.tham-gia-dong-gop-san-pham-so">Tham gia đóng góp sản phẩm số</span></h2>
@@ -481,6 +535,36 @@
         </div>
     </section>
 
+    <section id="contentReportModal" class="content-report-modal" hidden aria-labelledby="contentReportTitle">
+        <div class="content-report-dialog" role="dialog" aria-modal="true" aria-labelledby="contentReportTitle">
+            <button id="contentReportClose" class="content-report-close" type="button" aria-label="Đóng" data-i18n-aria="common.close">×</button>
+            <div class="content-report-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3.5 22 20.5H2L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9v5.2M12 17.5v.1" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+            </div>
+            <p class="eyebrow" data-i18n="contentReport.eyebrow">CONTENT REPORT</p>
+            <h2 id="contentReportTitle" data-i18n="contentReport.title">Báo cáo nội dung</h2>
+            <p id="contentReportItemTitle" class="content-report-item-title"></p>
+            <form id="contentReportForm">
+                <label for="contentReportReason" data-i18n="contentReport.reasonLabel">Lý do báo cáo</label>
+                <select id="contentReportReason" name="reason" required>
+                    <option value="" data-i18n="contentReport.chooseReason">Chọn lý do</option>
+                    <option value="incorrect" data-i18n="contentReport.incorrect">Thông tin sai lệch</option>
+                    <option value="broken" data-i18n="contentReport.broken">Tệp hoặc liên kết bị lỗi</option>
+                    <option value="copyright" data-i18n="contentReport.copyright">Nghi vấn vi phạm bản quyền</option>
+                    <option value="inappropriate" data-i18n="contentReport.inappropriate">Nội dung không phù hợp</option>
+                    <option value="other" data-i18n="contentReport.other">Lý do khác</option>
+                </select>
+                <label for="contentReportDetails" data-i18n="contentReport.detailsLabel">Mô tả thêm (không bắt buộc)</label>
+                <textarea id="contentReportDetails" name="details" rows="4" maxlength="1000" data-i18n-placeholder="contentReport.detailsPlaceholder" placeholder="Mô tả ngắn gọn vấn đề bạn gặp phải..."></textarea>
+                <p id="contentReportStatus" class="form-status" role="status" aria-live="polite"></p>
+                <div class="content-report-actions">
+                    <button id="contentReportCancel" class="secondary-button" type="button" data-i18n="common.cancel">Hủy</button>
+                    <button id="contentReportSubmit" class="primary-button" type="submit" data-i18n="contentReport.submit">Gửi báo cáo</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
     <footer class="site-footer">
         <div class="footer-content">
             <div class="footer-brand">
@@ -491,7 +575,22 @@
         </div>
     </footer>
 
+    <script type="module">
+        import { libraryAuth } from "./scripts/firebase.js";
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+        const link = document.getElementById("staffDashboardLink");
+        onAuthStateChanged(libraryAuth, async user => {
+            if (!user || !user.emailVerified) { link.hidden = true; return; }
+            try {
+                const token = await user.getIdToken();
+                const response = await fetch("https://a5-digital-library-api.thanhnguyenxuan917.workers.dev/api/v1/me", { headers: { authorization: "Bearer " + token, accept: "application/json" } });
+                const data = await response.json();
+                link.hidden = !response.ok || !["teacher", "developer", "admin"].includes(String(data.user?.role || "").toLowerCase());
+            } catch { link.hidden = true; }
+        });
+    </script>
     <script type="module" src="./scripts/digital-library.js"></script>
+    <script type="module" src="./scripts/device-guide.js"></script>
     <script src="./scripts/video-theme.js"></script>
 </body>
 </html>

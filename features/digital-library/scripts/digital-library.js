@@ -70,11 +70,23 @@ const itemOpenButton = document.getElementById("itemOpenButton");
 const itemRatingSummary = document.getElementById("itemRatingSummary");
 const itemRatingStars = [...document.querySelectorAll(".rating-star")];
 const itemRatingStatus = document.getElementById("itemRatingStatus");
+const contentReportModal = document.getElementById("contentReportModal");
+const contentReportClose = document.getElementById("contentReportClose");
+const contentReportCancel = document.getElementById("contentReportCancel");
+const contentReportForm = document.getElementById("contentReportForm");
+const contentReportItemTitle = document.getElementById("contentReportItemTitle");
+const contentReportReason = document.getElementById("contentReportReason");
+const contentReportDetails = document.getElementById("contentReportDetails");
+const contentReportStatus = document.getElementById("contentReportStatus");
+const contentReportSubmit = document.getElementById("contentReportSubmit");
+let currentReportItem = null;
 
 const shelfTrack = document.getElementById("shelfTrack");
 const shelfPrevBtn = document.getElementById("shelfPrevBtn");
 const shelfNextBtn = document.getElementById("shelfNextBtn");
 const spotlightTitle = document.getElementById("spotlightTitle");
+const spotlightCoverFrame = document.getElementById("spotlightCoverFrame");
+const spotlightCoverCanvas = document.getElementById("spotlightCoverCanvas");
 const spotlightCategoryBadge = document.getElementById("spotlightCategoryBadge");
 const spotlightFormatBadge = document.getElementById("spotlightFormatBadge");
 const spotlightYearBadge = document.getElementById("spotlightYearBadge");
@@ -144,6 +156,11 @@ function audioPlayerUrl(itemId) {
 function videoPlayerUrl(itemId) {
     const query = "?item=" + encodeURIComponent(itemId);
     return "./pages/video-player.html" + query + (USE_LOCAL_WORKER ? "&api=local" : "");
+}
+
+function pdfReaderUrl(itemId) {
+    const query = "?item=" + encodeURIComponent(itemId);
+    return "./pages/reader.html" + query + (USE_LOCAL_WORKER ? "&api=local" : "");
 }
 
 
@@ -299,9 +316,80 @@ const {
     itemRatingStars, qrTargetUrl, itemOpenButton, qrCanvas, i18n,
     getPrimaryAsset, assetUrl, formatDuration, formatRatio, formatBytes,
     getPdfJs, formatViewCount, paintRatingStars, loadItemRating,
-    buildLibraryItemUrl, audioPlayerUrl, videoPlayerUrl, recordItemView,
+    buildLibraryItemUrl, audioPlayerUrl, videoPlayerUrl, pdfReaderUrl, recordItemView,
     QRCode, workerApiBaseUrl: WORKER_API_BASE_URL,
     setActiveItemId: value => { activeItemId = value; }
+});
+
+function closeContentReport() {
+    if (!contentReportModal) return;
+    contentReportModal.hidden = true;
+    contentReportForm?.reset();
+    contentReportStatus.textContent = "";
+    currentReportItem = null;
+}
+
+function openContentReport(item) {
+    const user = libraryAuth.currentUser;
+    if (!user || !user.emailVerified || !["guest", "student"].includes(accountRole.dataset.audience) || accountRole.dataset.role !== "viewer") {
+        contentReportStatus.textContent = i18n.t("contentReport.loginRequired");
+        contentReportModal.hidden = false;
+        return;
+    }
+    currentReportItem = item;
+    contentReportItemTitle.textContent = item?.title || i18n.t("interface.tai-lieu-chua-co-tieu-de");
+    contentReportReason.value = "";
+    contentReportDetails.value = "";
+    contentReportStatus.textContent = "";
+    contentReportSubmit.disabled = false;
+    contentReportSubmit.textContent = i18n.t("contentReport.submit");
+    contentReportModal.hidden = false;
+    contentReportReason.focus();
+}
+
+contentReportClose?.addEventListener("click", closeContentReport);
+contentReportCancel?.addEventListener("click", closeContentReport);
+contentReportModal?.addEventListener("click", event => {
+    if (event.target === contentReportModal) closeContentReport();
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && contentReportModal && !contentReportModal.hidden) closeContentReport();
+});
+contentReportForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+    const user = libraryAuth.currentUser;
+    if (!currentReportItem || !user || !user.emailVerified || !["guest", "student"].includes(accountRole.dataset.audience) || accountRole.dataset.role !== "viewer") {
+        contentReportStatus.textContent = i18n.t("contentReport.loginRequired");
+        return;
+    }
+    const reason = contentReportReason.value;
+    if (!["incorrect", "broken", "copyright", "inappropriate", "other"].includes(reason)) {
+        contentReportReason.reportValidity();
+        return;
+    }
+    contentReportSubmit.disabled = true;
+    contentReportStatus.textContent = "";
+    try {
+        const reportId = String(currentReportItem.id) + "_" + user.uid;
+        await setDoc(doc(libraryDb, "contentReports", reportId), {
+            itemId: String(currentReportItem.id),
+            itemTitle: String(currentReportItem.title || "Untitled").slice(0, 160),
+            itemCategory: String(getItemCategory(currentReportItem) || "other").slice(0, 40),
+            reason,
+            details: String(contentReportDetails.value || "").trim().slice(0, 1000),
+            status: "pending",
+            reporterUid: user.uid,
+            reporterName: String(accountDisplayName.textContent || user.displayName || "Guest").slice(0, 100),
+            createdAt: serverTimestamp()
+        });
+        contentReportStatus.textContent = i18n.t("contentReport.success");
+        contentReportForm.reset();
+        window.setTimeout(closeContentReport, 1500);
+    } catch (error) {
+        console.error("Digital Library content report:", error);
+        contentReportStatus.textContent = i18n.t("contentReport.error");
+        contentReportSubmit.disabled = false;
+    }
 });
 
 const {
@@ -315,15 +403,16 @@ const {
     resetActiveShelfIndex
 } = createLibraryView({
     shelfTrack, shelfPrevBtn, shelfNextBtn, spotlightTitle,
+    spotlightCoverFrame, spotlightCoverCanvas, isSmallScreen: IS_SMALL_SCREEN,
     spotlightCategoryBadge, spotlightFormatBadge, spotlightYearBadge,
     spotlightAuthor, spotlightCategory, spotlightRatingStars,
     spotlightRatingSummary, spotlightDescription, spotlightOpenBtn,
     spotlightDetailsBtn, spotlightRateBtn, shelfCounter, libraryGrid,
     libraryStatus, accountRole, i18n, getDeterministicTheme, getItemCategory,
     escapeHtml, scheduleThumbnailRender, disconnectThumbnailObserver,
-    fetchSpotlightRating, audioPlayerUrl, videoPlayerUrl, assetUrl,
+    fetchSpotlightRating, audioPlayerUrl, videoPlayerUrl, pdfReaderUrl, assetUrl,
     recordItemView, openItemModal, formatViewCount, libraryAuth,
-    workerApiBaseUrl: WORKER_API_BASE_URL, loadPublishedItems,
+    workerApiBaseUrl: WORKER_API_BASE_URL, loadPublishedItems, openContentReport,
     getFilteredLibraryItems: () => filteredLibraryItems,
     getCurrentFilter: () => currentFilter
 });
@@ -612,6 +701,7 @@ signOutButton.addEventListener("click", async () => {
     try {
         await signOut(libraryAuth);
         accountRole.dataset.role = "unknown";
+        accountRole.dataset.audience = "";
         await loadPublishedItems();
         authStatus.textContent = "Đã đăng xuất.";
     } catch (error) {
@@ -632,6 +722,8 @@ onAuthStateChanged(libraryAuth, user => {
         diagnosticsList.replaceChildren();
         diagnosticsMessage.textContent = "";
         accountRole.textContent = "SIGNED OUT";
+        accountRole.dataset.role = "unknown";
+        accountRole.dataset.audience = "";
         audienceSelection.hidden = true;
         publishPanel.hidden = true;
     }

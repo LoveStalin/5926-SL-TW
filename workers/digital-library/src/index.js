@@ -1087,6 +1087,7 @@ function corsHeaders(request, env) {
     const headers = {
         "access-control-allow-methods": "GET, HEAD, POST, PUT, DELETE, OPTIONS",
         "access-control-allow-headers": "Authorization, Content-Type, X-File-Name",
+        "access-control-expose-headers": "Accept-Ranges, Content-Range, Content-Length, ETag, Last-Modified",
         "access-control-max-age": "86400",
         "vary": "Origin"
     };

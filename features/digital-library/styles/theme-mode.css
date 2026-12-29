@@ -874,3 +874,12 @@ html[data-theme="dark"] .item-qr-section .qr-canvas-holder {
   background: #fff !important;
   border: 1px solid rgba(255, 255, 255, .12) !important;
 }
+
+
+@media (max-width: 700px) {
+  html[data-theme="dark"] .digital-library-mobile-nav .mobile-bottom-nav-item.is-active {
+    color: #8fc1ff;
+    background: rgba(75,145,235,.16);
+    box-shadow: inset 0 0 0 1px rgba(105,170,255,.12);
+  }
+}
