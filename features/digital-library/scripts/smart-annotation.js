@@ -33,7 +33,7 @@ export function createSmartAnnotation({ pdfjs, itemId, pageWrap, getCurrentPage,
         const rects = [...range.getClientRects()].filter(rect => rect.width > 1 && rect.height > 1);
         const pageRect = pageWrap.getBoundingClientRect();
         if (!rects.length || !pageRect.width || !pageRect.height) { toolbar.hidden = true; return; }
-        const text = selection.toString().replace(/\\s+/g, " ").trim();
+        const text = selection.toString().replace(/\s+/g, " ").trim();
         if (!text) { toolbar.hidden = true; return; }
         selected = {
             page: activePage,
