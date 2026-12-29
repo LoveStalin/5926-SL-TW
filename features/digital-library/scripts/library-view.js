@@ -220,6 +220,11 @@ function updateSpotlight(item) {
     spotlightCoverFrame?.closest(".shelf-spotlight")?.classList.remove("has-cover");
     if (spotlightCoverCanvas?.isConnected) {
         const replacementCanvas = spotlightCoverCanvas.cloneNode(false);
+        delete replacementCanvas.dataset.thumbnailScheduled;
+        delete replacementCanvas.dataset.thumbnailItemId;
+        delete replacementCanvas.dataset.thumbnailCategory;
+        delete replacementCanvas.dataset.thumbnailWidth;
+        replacementCanvas.classList.remove("loaded");
         spotlightCoverCanvas.replaceWith(replacementCanvas);
         spotlightCoverCanvas = replacementCanvas;
     }
