@@ -1,4 +1,5 @@
 import { recordLibraryView } from "./view-counter.js";
+import { i18n } from "../i18n/index.js";
 
 (() => {
     "use strict";
@@ -25,8 +26,7 @@ import { recordLibraryView } from "./view-counter.js";
         en: { pages:"Pages", bookmarks:"Bookmarks", history:"History", thumbnails:"Page thumbnails", savedPages:"Saved pages", readingHistory:"Reading history", clearHistoryLabel:"Clear this document’s history", search:"Search", close:"Close", previous:"Previous page", next:"Next page", zoomOut:"Zoom out", zoomIn:"Zoom in", fullscreen:"Full screen", loading:"Preparing your document…", invalid:"This document link is invalid.", missing:"Published document not found.", noFile:"This document has no public PDF file.", notPdf:"This item is not a supported PDF.", loadError:"Unable to open this PDF. Return to the library and try again.", page:"Page", of:"of", ready:"Ready", fit:"Fit", bookmark:"Bookmark page", removeBookmark:"Remove bookmark", noBookmarks:"No bookmarked pages yet.", noHistory:"No reading history yet.", clearHistory:"Reading history for this document was cleared.", searching:"Searching…", noResults:"No results found.", result:"results", searchPlaceholder:"Search in this PDF…", saved:"Reading progress saved", back:"Back to library" },
         "zh-CN": { pages:"页面", bookmarks:"书签", history:"历史", thumbnails:"页面缩略图", savedPages:"已保存页面", readingHistory:"阅读历史", clearHistoryLabel:"清除此文档的历史记录", search:"搜索", close:"关闭", previous:"上一页", next:"下一页", zoomOut:"缩小", zoomIn:"放大", fullscreen:"全屏", loading:"正在准备文档…", invalid:"文档链接无效。", missing:"找不到已发布的文档。", noFile:"此文档没有公开的 PDF 文件。", notPdf:"此项目不是受支持的 PDF。", loadError:"无法打开 PDF，请返回数字图书馆重试。", page:"页", of:"共", ready:"就绪", fit:"适合页面", bookmark:"收藏此页", removeBookmark:"取消收藏", noBookmarks:"暂无收藏页面。", noHistory:"暂无阅读记录。", clearHistory:"已清除此文档的阅读记录。", searching:"正在搜索…", noResults:"未找到结果。", result:"条结果", searchPlaceholder:"在 PDF 中搜索…", saved:"阅读进度已保存", back:"返回数字图书馆" }
     };
-    let language = "vi";
-    try { language = localStorage.getItem("a5DigitalLibraryLanguage") || "vi"; } catch {}
+    const language = i18n.language || "vi";
     const t = key => (STRINGS[language] || STRINGS.vi)[key] || STRINGS.vi[key] || key;
     const PROGRESS_KEY = "a5ReaderProgressV1";
     const HISTORY_KEY = "a5ReaderHistoryV1";
