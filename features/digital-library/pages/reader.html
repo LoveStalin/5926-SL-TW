@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#090a0d">
+    <meta name="description" content="A5 Smart Reader — Trình đọc PDF của Thư viện số A5-K68">
+    <title>Smart Reader — A5 Digital Library</title>
+    <link rel="stylesheet" href="../styles/reader.css">
+    <script type="module" src="../scripts/reader.js"></script>
+</head>
+<body>
+    <main class="reader-app">
+        <header class="reader-toolbar glass">
+            <a class="brand" id="backToLibrary" href="../digital-library.html" aria-label="Back to Digital Library">
+                <span class="brand-mark">A5</span>
+                <span class="brand-copy"><strong>A5 DIGITAL LIBRARY</strong><small>SMART READER</small></span>
+            </a>
+            <div class="document-heading">
+                <strong id="documentTitle">Loading document…</strong>
+                <span id="documentMeta">PDF · A5-K68</span>
+            </div>
+            <div class="toolbar-actions">
+                <button class="icon-button" id="searchToggle" type="button" title="Search" aria-label="Search"><span class="symbol">⌕</span></button>
+                <button class="icon-button" id="bookmarkButton" type="button" title="Bookmark page" aria-label="Bookmark page"><span class="symbol">☆</span></button>
+                <button class="icon-button" id="themeButton" type="button" title="Toggle appearance" aria-label="Toggle appearance"><span class="symbol">☼</span></button>
+                <button class="icon-button" id="sidebarToggle" type="button" title="Toggle sidebar" aria-label="Toggle sidebar"><span class="symbol">☷</span></button>
+            </div>
+        </header>
+
+        <section class="search-panel glass" id="searchPanel" hidden>
+            <form id="searchForm" class="search-form">
+                <span class="symbol">⌕</span>
+                <input id="searchInput" type="search" autocomplete="off" placeholder="Search in this PDF…" aria-label="Search in this PDF">
+                <button class="secondary-button" type="submit" id="searchSubmit">Search</button>
+                <button class="icon-button compact" id="searchClose" type="button" aria-label="Close search">×</button>
+            </form>
+            <div id="searchResults" class="search-results" role="status" aria-live="polite"></div>
+        </section>
+
+        <div class="reader-workspace" id="readerWorkspace">
+            <aside class="reader-sidebar glass" id="readerSidebar">
+                <div class="sidebar-tabs" role="tablist" aria-label="Reader panels">
+                    <button class="sidebar-tab active" type="button" data-panel="pages">Pages</button>
+                    <button class="sidebar-tab" type="button" data-panel="bookmarks">Bookmarks</button>
+                    <button class="sidebar-tab" type="button" data-panel="history">History</button>
+                </div>
+                <section class="sidebar-panel" id="pagesPanel">
+                    <div class="sidebar-heading"><strong>Page thumbnails</strong><span id="thumbnailCount">—</span></div>
+                    <div id="thumbnailList" class="thumbnail-list"></div>
+                </section>
+                <section class="sidebar-panel" id="bookmarksPanel" hidden>
+                    <div class="sidebar-heading"><strong>Saved pages</strong></div>
+                    <div id="bookmarkList" class="saved-list"></div>
+                </section>
+                <section class="sidebar-panel" id="historyPanel" hidden>
+                    <div class="sidebar-heading"><strong>Reading history</strong></div>
+                    <div id="historyList" class="saved-list"></div>
+                    <button class="text-button" id="clearHistory" type="button">Clear this document's history</button>
+                </section>
+            </aside>
+
+            <section class="document-stage" aria-label="PDF document">
+                <div class="stage-status" id="readerStatus" role="status" aria-live="polite">Preparing your document…</div>
+                <div class="page-wrap" id="pageWrap" hidden>
+                    <canvas id="pdfCanvas"></canvas>
+                </div>
+                <div class="reader-error glass" id="readerError" hidden>
+                    <div class="error-icon">A5</div>
+                    <h1 id="errorTitle">Unable to open this PDF</h1>
+                    <p id="errorMessage">Please return to the library and try again.</p>
+                    <a class="primary-button" href="../digital-library.html" id="errorBack">Back to Digital Library</a>
+                </div>
+            </section>
+        </div>
+
+        <footer class="reader-controls glass" id="readerControls">
+            <div class="control-group page-controls">
+                <button class="icon-button" id="previousPage" type="button" aria-label="Previous page" disabled>‹</button>
+                <label class="page-input-wrap"><input id="pageNumber" type="number" min="1" value="1" aria-label="Current page"><span>/ <b id="pageCount">—</b></span></label>
+                <button class="icon-button" id="nextPage" type="button" aria-label="Next page" disabled>›</button>
+            </div>
+            <div class="control-group zoom-controls">
+                <button class="icon-button" id="zoomOut" type="button" aria-label="Zoom out">−</button>
+                <button class="zoom-value" id="zoomValue" type="button" title="Fit page">Fit</button>
+                <button class="icon-button" id="zoomIn" type="button" aria-label="Zoom in">+</button>
+            </div>
+            <div class="control-group">
+                <span class="reading-indicator" id="readingIndicator">Ready</span>
+                <button class="icon-button" id="fullscreenButton" type="button" aria-label="Toggle full screen">⛶</button>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>
