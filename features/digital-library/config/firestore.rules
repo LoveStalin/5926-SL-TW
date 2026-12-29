@@ -378,7 +378,7 @@ service cloud.firestore {
 
     match /contentReports/{reportId} {
       allow create: if activeUser()
-        && myProfile().audienceType == "guest"
+        && myProfile().audienceType in ["guest", "student"]
         && request.resource.data.keys().hasOnly([
           "itemId", "itemTitle", "itemCategory", "reason", "details",
           "status", "reporterUid", "reporterName", "createdAt"
