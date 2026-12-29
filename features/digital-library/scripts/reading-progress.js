@@ -1,4 +1,5 @@
 import { libraryAuth, libraryDb } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import {
     collection,
     deleteDoc,
@@ -14,7 +15,13 @@ import {
 
 // Reading data is stored only under an authenticated, active library profile.
 export async function getActiveReadingUser() {
-    const user = libraryAuth.currentUser;
+    const user = await new Promise(resolve => {
+        let unsubscribe = () => {};
+        unsubscribe = onAuthStateChanged(libraryAuth, currentUser => {
+            unsubscribe();
+            resolve(currentUser);
+        });
+    });
     if (!user || !user.emailVerified) return null;
     try {
         const profile = await getDoc(doc(libraryDb, "users", user.uid));
