@@ -75,6 +75,8 @@ const shelfTrack = document.getElementById("shelfTrack");
 const shelfPrevBtn = document.getElementById("shelfPrevBtn");
 const shelfNextBtn = document.getElementById("shelfNextBtn");
 const spotlightTitle = document.getElementById("spotlightTitle");
+const spotlightCoverFrame = document.getElementById("spotlightCoverFrame");
+const spotlightCoverCanvas = document.getElementById("spotlightCoverCanvas");
 const spotlightCategoryBadge = document.getElementById("spotlightCategoryBadge");
 const spotlightFormatBadge = document.getElementById("spotlightFormatBadge");
 const spotlightYearBadge = document.getElementById("spotlightYearBadge");
@@ -315,6 +317,7 @@ const {
     resetActiveShelfIndex
 } = createLibraryView({
     shelfTrack, shelfPrevBtn, shelfNextBtn, spotlightTitle,
+    spotlightCoverFrame, spotlightCoverCanvas, isSmallScreen: IS_SMALL_SCREEN,
     spotlightCategoryBadge, spotlightFormatBadge, spotlightYearBadge,
     spotlightAuthor, spotlightCategory, spotlightRatingStars,
     spotlightRatingSummary, spotlightDescription, spotlightOpenBtn,
