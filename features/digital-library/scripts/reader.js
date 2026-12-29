@@ -271,7 +271,6 @@ import { createSmartAnnotation } from "./smart-annotation.js";
             if(index>=0)pages.splice(index,1);else pages.push(currentPage);
             bookmarks[itemId]=pages;saveBookmarks();
         });
-        $("sidebarToggle").addEventListener("click",()=>els.workspace.classList.toggle("sidebar-hidden"));
         window.addEventListener("a5-reader-navigate",event=>{if(event.detail?.page)void renderPage(event.detail.page,true);});
         $("searchToggle").addEventListener("click",()=>{els.searchPanel.hidden=!els.searchPanel.hidden;if(!els.searchPanel.hidden)els.searchInput.focus();});
         $("searchClose").addEventListener("click",()=>{els.searchPanel.hidden=true;searchSequence++;});
@@ -311,7 +310,12 @@ import { createSmartAnnotation } from "./smart-annotation.js";
             }
         });
         $("sidebarToggle").addEventListener("click", () => {
-            const open = els.workspace.classList.toggle("mobile-panel-open");
+            if (window.innerWidth > 760) {
+                els.workspace.classList.toggle("sidebar-hidden");
+                return;
+            }
+            const open = !els.workspace.classList.contains("mobile-panel-open");
+            els.workspace.classList.toggle("mobile-panel-open", open);
             els.workspace.classList.toggle("sidebar-hidden", !open);
             if (open) {
                 const active = document.querySelector(".sidebar-tab.active")?.dataset.panel || "pages";
