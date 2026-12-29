@@ -1,0 +1,95 @@
+/* Standalone account and upload pages.
+   Layout and visual components intentionally reuse the homepage stylesheet. */
+.account-page-shell {
+    min-height: calc(100vh - 190px);
+    padding-bottom: 56px;
+}
+.account-page-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
+    align-items: start;
+    gap: clamp(28px, 5vw, 68px);
+}
+.account-page-layout > .account-page-panel {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 100%;
+}
+.account-page .account-panel-heading {
+    gap: 20px;
+}
+.account-page .account-actions {
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.account-page .account-actions .primary-button,
+.account-page .account-actions .secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: 12px;
+}
+.account-page .publish-panel > h2 {
+    margin: 4px 0 12px;
+}
+.account-page .publish-panel > .muted {
+    margin-bottom: 24px;
+}
+.account-page .publish-form {
+    display: grid;
+    gap: 18px;
+    width: 100%;
+    margin: 0;
+}
+.account-page .publish-form .form-group {
+    margin: 0;
+}
+.account-page .publish-form .form-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+.account-page .publish-form .file-upload-zone {
+    position: relative;
+    min-height: 74px;
+}
+.account-page .publish-form .file-upload-zone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+.account-page .publish-form .file-zone-hint {
+    display: flex;
+    align-items: center;
+    min-height: 74px;
+    padding: 16px;
+}
+.account-page .publish-form button[type="submit"] {
+    justify-self: start;
+}
+@media (max-width: 760px) {
+    .account-page-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 26px;
+    }
+    .account-page-layout > .account-page-panel {
+        grid-column: 1;
+    }
+    .account-page .account-panel,
+    .account-page .auth-card {
+        padding: 22px;
+    }
+    .account-page .account-panel-heading {
+        align-items: flex-start;
+    }
+    .account-page .publish-form .form-row-2 {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}
