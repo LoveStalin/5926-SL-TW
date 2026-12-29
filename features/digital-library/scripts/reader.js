@@ -1,6 +1,7 @@
 import { recordLibraryView } from "./view-counter.js";
 import { i18n } from "../i18n/index.js";
 import { createSmartAnnotation } from "./smart-annotation.js";
+import { getActiveReadingUser, getReadingProgress, getReadingProgressItem, saveReadingProgress, deleteReadingProgress } from "./reading-progress.js";
 
 (() => {
     "use strict";
@@ -29,13 +30,12 @@ import { createSmartAnnotation } from "./smart-annotation.js";
     };
     const language = i18n.language || "vi";
     const t = key => (STRINGS[language] || STRINGS.vi)[key] || STRINGS.vi[key] || key;
-    const PROGRESS_KEY = "a5ReaderProgressV1";
-    const HISTORY_KEY = "a5ReaderHistoryV1";
     const BOOKMARK_KEY = "a5ReaderBookmarksV1";
     let pdfjs = null, pdfDoc = null, currentPage = 1, scale = 0, fitScale = 1;
     let currentItem = null, renderTask = null, searchSequence = 0, thumbObserver = null, annotationManager = null;
+    let activeReadingUser = null, readingTimer = null, lastReadingTick = Date.now(), progressWrite = Promise.resolve();
     let bookmarks = readStore(BOOKMARK_KEY, {});
-    let history = readStore(HISTORY_KEY, []);
+    let history = [];
 
     function readStore(key, fallback) {
         try { const value = JSON.parse(localStorage.getItem(key) || "null"); return value ?? fallback; }
@@ -44,21 +44,60 @@ import { createSmartAnnotation } from "./smart-annotation.js";
     function writeStore(key, value) {
         try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
     }
-    function getSavedProgress() {
-        const all = readStore(PROGRESS_KEY, {});
-        return Number(all[itemId]?.page) || 1;
+    async function getSavedProgress() {
+        if (!activeReadingUser) return 1;
+        try {
+            const saved = await getReadingProgressItem(activeReadingUser, itemId);
+            history = await getReadingProgress(activeReadingUser);
+            renderHistory();
+            return Number(saved?.page) || 1;
+        } catch (error) {
+            console.warn("[Smart Reader] Could not load synced progress:", error);
+            return 1;
+        }
     }
     function saveProgress() {
-        const all = readStore(PROGRESS_KEY, {});
-        all[itemId] = { page: currentPage, updatedAt: Date.now() };
-        writeStore(PROGRESS_KEY, all);
-        const entry = history.find(item => item.id === itemId);
-        if (entry) { entry.title=currentItem?.title || entry.title || "PDF"; entry.page = currentPage; entry.updatedAt = Date.now(); }
-        else history.unshift({ id:itemId, title:currentItem?.title || "PDF", page:currentPage, updatedAt:Date.now() });
-        history = history.slice(0, 40);
-        writeStore(HISTORY_KEY, history);
-        renderHistory();
-        els.indicator.textContent = t("saved");
+        if (!activeReadingUser || !pdfDoc) return;
+        progressWrite = progressWrite
+            .catch(() => {})
+            .then(() => saveReadingProgress(activeReadingUser, {
+                itemId,
+                title: currentItem?.title || "PDF",
+                page: currentPage,
+                totalPages: pdfDoc.numPages,
+                seconds: 0
+            }))
+            .then(async () => {
+                history = await getReadingProgress(activeReadingUser);
+                renderHistory();
+                els.indicator.textContent = t("saved");
+            })
+            .catch(error => console.warn("[Smart Reader] Could not sync reading progress:", error));
+    }
+    function recordActiveReadingTime() {
+        const now = Date.now();
+        const elapsed = Math.min(30, Math.floor((now - lastReadingTick) / 1000));
+        lastReadingTick = now;
+        if (!activeReadingUser || !pdfDoc || document.visibilityState !== "visible" || !document.hasFocus() || elapsed < 1) return;
+        progressWrite = progressWrite
+            .catch(() => {})
+            .then(() => saveReadingProgress(activeReadingUser, {
+                itemId,
+                title: currentItem?.title || "PDF",
+                page: currentPage,
+                totalPages: pdfDoc.numPages,
+                seconds: elapsed
+            }))
+            .catch(error => console.warn("[Smart Reader] Could not sync reading time:", error));
+    }
+    function startReadingTimer() {
+        if (!activeReadingUser || readingTimer) return;
+        lastReadingTick = Date.now();
+        readingTimer = window.setInterval(recordActiveReadingTime, 15000);
+        document.addEventListener("visibilitychange", recordActiveReadingTime);
+        window.addEventListener("focus", () => { lastReadingTick = Date.now(); });
+        window.addEventListener("blur", recordActiveReadingTime);
+        window.addEventListener("pagehide", recordActiveReadingTime);
     }
     function getBookmarks() { return Array.isArray(bookmarks[itemId]) ? bookmarks[itemId] : []; }
     function saveBookmarks() { writeStore(BOOKMARK_KEY, bookmarks); renderBookmarks(); updateBookmarkButton(); }
@@ -277,10 +316,16 @@ import { createSmartAnnotation } from "./smart-annotation.js";
         $("searchForm").addEventListener("submit",event=>{event.preventDefault();void searchDocument(els.searchInput.value);});
         $("themeButton").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
         $("fullscreenButton").addEventListener("click",()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();});
-        $("clearHistory").addEventListener("click",()=>{
-            history=history.filter(entry=>entry.id!==itemId);writeStore(HISTORY_KEY,history);
-            const progress=readStore(PROGRESS_KEY,{});delete progress[itemId];writeStore(PROGRESS_KEY,progress);
-            renderHistory();els.indicator.textContent=t("clearHistory");
+        $("clearHistory").addEventListener("click", async () => {
+            if (!activeReadingUser) return;
+            try {
+                await deleteReadingProgress(activeReadingUser, itemId);
+                history = history.filter(entry => entry.id !== itemId);
+                renderHistory();
+                els.indicator.textContent = t("clearHistory");
+            } catch (error) {
+                console.warn("[Smart Reader] Could not clear synced progress:", error);
+            }
         });
         document.querySelectorAll(".sidebar-tab").forEach(tab=>tab.addEventListener("click",()=>activatePanel(tab.dataset.panel)));
         const mobileNav = $("mobileReaderNav");
@@ -369,6 +414,8 @@ import { createSmartAnnotation } from "./smart-annotation.js";
         $("errorBack").textContent=t("back");els.back.textContent=t("back");
         translateReaderInterface();setupControls();renderBookmarks();renderHistory();
         if(window.innerWidth<=760)els.workspace.classList.add("sidebar-hidden");
+        activeReadingUser = await getActiveReadingUser();
+        if (activeReadingUser) startReadingTimer();
         if(!itemId||!/^[a-zA-Z0-9_-]+$/.test(itemId)){showError(t("invalid"));return;}
         const libraryUrl="../digital-library.html?item="+encodeURIComponent(itemId)+(params.get("api")==="local"?"&api=local":"");
         els.back.href=libraryUrl;$("errorBack").href=libraryUrl;
@@ -393,7 +440,7 @@ import { createSmartAnnotation } from "./smart-annotation.js";
             annotationManager=createSmartAnnotation({pdfjs,itemId,pageWrap:els.pageWrap,getCurrentPage:()=>currentPage,language,t,onStatus:message=>{els.indicator.textContent=message;}});
             await annotationManager.loadAnnotations();
             buildThumbnails();renderBookmarks();renderHistory();
-            const savedPage=getSavedProgress();
+            const savedPage = await getSavedProgress();
             await renderPage(Math.min(savedPage,pdfDoc.numPages),true);
             els.indicator.textContent=t("ready");
         }catch(error){
