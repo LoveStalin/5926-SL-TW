@@ -2,6 +2,25 @@ export default {
     app: {
         name: "A5 Digital Library"
     },
+    readingProgress: {
+        eyebrow: "YOUR READING SPACE",
+        title: "Reading Progress",
+        description: "Your reading activity, synced across devices.",
+        synced: "Synced to account",
+        documents: "Documents read",
+        totalTime: "Total reading time",
+        pagesReached: "Pages reached",
+        continue: "Continue reading",
+        loading: "Loading your reading activity...",
+        loginPrompt: "Log in with an active library account to sync your reading progress.",
+        empty: "No reading progress yet. Open a PDF to get started.",
+        loadError: "Could not load reading progress. Please refresh the page.",
+        updated: "Updated {date}",
+        pageProgress: "Page {page} / {total} · {percent}%",
+        readTime: "{duration} read",
+        continueButton: "Continue",
+        continueAria: "Continue reading {title}"
+    },
     mobileNav: {
         label: "Digital Library navigation",
         digitalLibrary: "Digital Library",
