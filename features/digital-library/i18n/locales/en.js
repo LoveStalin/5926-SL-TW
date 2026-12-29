@@ -38,7 +38,7 @@ export default {
         submit: "Submit report",
         success: "Your report was sent. Thank you for your feedback!",
         error: "Could not send the report. Please try again.",
-        loginRequired: "Sign in with an active Guest account to submit a report."
+        loginRequired: "Sign in with an active Guest or Student account to submit a report."
     },
     mobileNav: {
         label: "Digital Library navigation",
