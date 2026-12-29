@@ -221,13 +221,16 @@ import { getActiveReadingUser, getReadingProgress, getReadingProgressItem, saveR
             button.append(label,icon);button.addEventListener("click",()=>void renderPage(page,true));els.bookmarkList.append(button);
         });
     }
+    function historyDate(value) {
+        return value?.toDate ? value.toDate() : new Date(value || 0);
+    }
     function renderHistory() {
         els.historyList.replaceChildren();
         if(!history.length){const empty=document.createElement("p");empty.className="stage-status";empty.textContent=t("noHistory");els.historyList.append(empty);return;}
-        history.slice().sort((a,b)=>Number(b.updatedAt)-Number(a.updatedAt)).forEach(entry=>{
+        history.slice().sort((a,b)=>historyDate(b.updatedAt).getTime()-historyDate(a.updatedAt).getTime()).forEach(entry=>{
             const button=document.createElement("button");button.className="saved-entry";button.type="button";
             const label=document.createElement("span");label.textContent=entry.title || "PDF";
-            const detail=document.createElement("small");detail.textContent=t("page")+" "+entry.page+" · "+new Intl.DateTimeFormat(language,{dateStyle:"medium",timeStyle:"short"}).format(new Date(entry.updatedAt));
+            const detail=document.createElement("small");detail.textContent=t("page")+" "+entry.page+" · "+new Intl.DateTimeFormat(language,{dateStyle:"medium",timeStyle:"short"}).format(historyDate(entry.updatedAt));
             button.append(label,detail);
             button.addEventListener("click",()=>{
                 if(entry.id===itemId)void renderPage(entry.page,true);
