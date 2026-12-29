@@ -7,6 +7,9 @@ export function createLibraryView({
     shelfPrevBtn,
     shelfNextBtn,
     spotlightTitle,
+    spotlightCoverFrame,
+    spotlightCoverCanvas,
+    isSmallScreen = false,
     spotlightCategoryBadge,
     spotlightFormatBadge,
     spotlightYearBadge,
@@ -213,6 +216,14 @@ function navigateShelf(dir) {
 }
 
 function updateSpotlight(item) {
+    if (spotlightCoverFrame) spotlightCoverFrame.hidden = true;
+    if (spotlightCoverCanvas?.isConnected) {
+        const replacementCanvas = spotlightCoverCanvas.cloneNode(false);
+        spotlightCoverCanvas.replaceWith(replacementCanvas);
+        spotlightCoverCanvas = replacementCanvas;
+    }
+    if (spotlightCoverCanvas) spotlightCoverCanvas.classList.remove("loaded");
+
     if (!item) {
         if (spotlightTitle) spotlightTitle.textContent = i18n.t("interface.thu-vien-chua-co-tac-pham-nao");
         if (spotlightCategoryBadge) spotlightCategoryBadge.textContent = i18n.t("interface.trong");
@@ -231,6 +242,11 @@ function updateSpotlight(item) {
     }
 
     const category = getItemCategory(item);
+    if (category === "book" && spotlightCoverFrame && spotlightCoverCanvas && !isSmallScreen) {
+        spotlightCoverFrame.hidden = false;
+        spotlightCoverFrame.dataset.itemId = item.id;
+        scheduleThumbnailRender(spotlightCoverCanvas, item.id, "book", 640);
+    }
     const catLabels = {
         book: i18n.t("interface.sach-pdf"),
         podcast: i18n.t("interface.podcast-mp3"),
