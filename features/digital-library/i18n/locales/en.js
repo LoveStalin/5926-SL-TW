@@ -21,6 +21,25 @@ export default {
         continueButton: "Continue",
         continueAria: "Continue reading {title}"
     },
+    contentReport: {
+        eyebrow: "CONTENT FEEDBACK",
+        open: "Report content",
+        title: "Report content",
+        description: "Tell us about an issue you found in this item.",
+        reasonLabel: "Reason",
+        chooseReason: "Choose a reason",
+        incorrect: "Incorrect information",
+        broken: "Broken file or link",
+        copyright: "Possible copyright issue",
+        inappropriate: "Inappropriate content",
+        other: "Other",
+        detailsLabel: "More details (optional)",
+        detailsPlaceholder: "Briefly describe the issue...",
+        submit: "Submit report",
+        success: "Your report was sent. Thank you for your feedback!",
+        error: "Could not send the report. Please try again.",
+        loginRequired: "Sign in with an active Guest account to submit a report."
+    },
     mobileNav: {
         label: "Digital Library navigation",
         digitalLibrary: "Digital Library",
