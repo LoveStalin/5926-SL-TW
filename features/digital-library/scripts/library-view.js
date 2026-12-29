@@ -34,6 +34,7 @@ export function createLibraryView({
     fetchSpotlightRating,
     audioPlayerUrl,
     videoPlayerUrl,
+    pdfReaderUrl,
     assetUrl,
     recordItemView,
     openItemModal,
@@ -289,8 +290,10 @@ function updateSpotlight(item) {
                 ? audioPlayerUrl(item.id)
                 : category === "video"
                     ? videoPlayerUrl(item.id)
-                    : assetUrl(item.id);
-            if (category !== "podcast" && category !== "video") void recordItemView(item.id);
+                    : category === "book"
+                        ? pdfReaderUrl(item.id)
+                        : assetUrl(item.id);
+            if (category !== "podcast" && category !== "video" && category !== "book") void recordItemView(item.id);
             window.open(openUrl, "_blank", "noopener,noreferrer");
         };
     }
