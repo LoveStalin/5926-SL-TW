@@ -21,6 +21,25 @@ export default {
         continueButton: "Tiếp tục",
         continueAria: "Tiếp tục đọc {title}"
     },
+    contentReport: {
+        eyebrow: "PHẢN HỒI NỘI DUNG",
+        open: "Báo cáo nội dung",
+        title: "Báo cáo nội dung",
+        description: "Cho chúng tôi biết vấn đề bạn phát hiện trong tài liệu này.",
+        reasonLabel: "Lý do báo cáo",
+        chooseReason: "Chọn lý do",
+        incorrect: "Thông tin sai lệch",
+        broken: "Tệp hoặc liên kết bị lỗi",
+        copyright: "Nghi vấn vi phạm bản quyền",
+        inappropriate: "Nội dung không phù hợp",
+        other: "Lý do khác",
+        detailsLabel: "Mô tả thêm (không bắt buộc)",
+        detailsPlaceholder: "Mô tả ngắn gọn vấn đề bạn gặp phải...",
+        submit: "Gửi báo cáo",
+        success: "Đã gửi báo cáo. Cảm ơn bạn đã phản hồi!",
+        error: "Không thể gửi báo cáo. Vui lòng thử lại.",
+        loginRequired: "Hãy đăng nhập bằng tài khoản Guest đang hoạt động để gửi báo cáo."
+    },
     mobileNav: {
         label: "Điều hướng Digital Library",
         digitalLibrary: "Digital Library",
