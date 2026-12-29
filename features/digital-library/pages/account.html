@@ -15,9 +15,11 @@
 <body class="account-page">
     <header class="topbar">
         <div class="topbar-left">
-            <a class="brand" href="../../index.html">
+            <a class="brand" href="../../../index.html">
                 <span class="brand-mark">A5</span>
-                <span class="brand-text"><strong><span data-i18n="interface.thu-vien-so">THƯ VIỆN SỐ</span></strong></span>
+                <span class="brand-text">
+                    <strong><span data-i18n="interface.thu-vien-so">THƯ VIỆN SỐ</span></strong>
+                </span>
             </a>
         </div>
         <nav class="topbar-nav" aria-label="Điều hướng chính" data-i18n-aria="interface.ieu-huong-chinh">
@@ -39,21 +41,35 @@
                 </span>
                 <span id="themeToggleLabel" class="theme-toggle-label" data-i18n="interface.light-mode">Sáng</span>
             </button>
-            <a class="nav-pill" href="../digital-library.html#bookshelfSection"><span data-i18n="interface.ke-sach">Kệ sách</span></a>
-            <a class="nav-pill" href="../digital-library.html#librarySection"><span data-i18n="interface.tim-kiem-sach-va-cac-san-pham">⊞ Tìm kiếm sách và các sản phẩm</span></a>
-            <a class="nav-pill active" href="./account.html"><span data-i18n="interface.tai-khoan">Tài khoản</span></a>
-            <button id="siteMenuToggle" class="site-menu-toggle" type="button" aria-label="Mở menu điều hướng" data-i18n-aria="interface.mo-menu-ieu-huong" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button>
+            <a class="nav-pill active" href="#bookshelfSection"><span data-i18n="interface.ke-sach">Kệ sách</span></a>
+            <a class="nav-pill" href="#librarySection"><span data-i18n="interface.tim-kiem-sach-va-cac-san-pham">⊞ Tím kiếm sách và các sản phẩm</span></a>
+            <a class="nav-pill" href="../digital-library.html#authSection"><span data-i18n="interface.tai-khoan">Tài khoản</span></a>
+            <button id="siteMenuToggle" class="site-menu-toggle" type="button" aria-label="Mở menu điều hướng" data-i18n-aria="interface.mo-menu-ieu-huong" aria-expanded="false" aria-controls="siteMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
             <div id="siteMenu" class="site-menu" role="group" aria-label="Menu điều hướng" data-i18n-aria="interface.menu-ieu-huong" inert>
-                <a class="site-menu-link" href="../../index.html"><span data-i18n="interface.trang-chu-a5">Trang chủ A5</span></a>
-                <a class="site-menu-link" href="../../features/seatmap/seatingchart.html"><span data-i18n="interface.so-do-lop">Sơ đồ lớp</span></a>
-                <a class="site-menu-link" href="../../features/auth/class-login.html"><span data-i18n="interface.he-thong-quan-ly-lop">Hệ thống quản lý lớp</span></a>
+                <a class="site-menu-link" href="../../../index.html"><span data-i18n="interface.trang-chu-a5">Trang chủ A5</span></a>
+                <a class="site-menu-link" href="../../../features/seatmap/seatingchart.html"><span data-i18n="interface.so-do-lop">Sơ đồ lớp</span></a>
+                <a class="site-menu-link" href="../../../features/auth/class-login.html"><span data-i18n="interface.he-thong-quan-ly-lop">Hệ thống quản lý lớp</span></a>
             </div>
         </nav>
     </header>
+    <!-- Mobile global navigation for the A5 website. -->
     <nav class="mobile-bottom-nav" aria-label="Điều hướng website A5" data-i18n-aria="interface.menu-ieu-huong">
-        <a class="mobile-bottom-nav-item" href="../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="interface.trang-chu-a5">Home</span></a>
-        <a class="mobile-bottom-nav-item" href="../../features/seatmap/seatingchart.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v4m8-4v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg><span data-i18n="interface.so-do-lop">Class Map</span></a>
-        <a class="mobile-bottom-nav-item" href="../../features/auth/class-login.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V8l8-4 8 4v12M2 20h20M9 20v-6h6v6M8 10h.01M16 10h.01"/></svg><span data-i18n="interface.he-thong-quan-ly-lop">Class Management</span></a>
+        <a class="mobile-bottom-nav-item" href="../../../index.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+            <span data-i18n="interface.trang-chu-a5">Home</span>
+        </a>
+        <a class="mobile-bottom-nav-item" href="../../../features/seatmap/seatingchart.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v4m8-4v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg>
+            <span data-i18n="interface.so-do-lop">Class Map</span>
+        </a>
+        <a class="mobile-bottom-nav-item" href="../../../features/auth/class-login.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V8l8-4 8 4v12M2 20h20M9 20v-6h6v6M8 10h.01M16 10h.01"/></svg>
+            <span data-i18n="interface.he-thong-quan-ly-lop">Class Management</span>
+        </a>
     </nav>
 
     <main class="page-shell account-page-shell">
