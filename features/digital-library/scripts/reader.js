@@ -1,5 +1,6 @@
 import { recordLibraryView } from "./view-counter.js";
 import { i18n } from "../i18n/index.js";
+import { createSmartAnnotation } from "./smart-annotation.js";
 
 (() => {
     "use strict";
@@ -123,6 +124,11 @@ import { i18n } from "../i18n/index.js";
         try { await renderTask.promise; } catch(error) { if(error?.name!=="RenderingCancelledException") throw error; }
         renderTask = null;
         els.status.hidden = true; els.pageWrap.hidden = false;
+        if (annotationManager) {
+            try { await annotationManager.renderTextPage(page, viewport); }
+            catch (error) { console.warn("[Smart Reader] Text selection layer unavailable:", error); }
+            annotationManager.setPage(currentPage);
+        }
         updateControls();
         if (resetScroll) document.querySelector(".document-stage").scrollTo({top:0,behavior:"smooth"});
         saveProgress();
@@ -251,7 +257,7 @@ import { i18n } from "../i18n/index.js";
     }
     function activatePanel(name) {
         document.querySelectorAll(".sidebar-tab").forEach(tab=>tab.classList.toggle("active",tab.dataset.panel===name));
-        $("pagesPanel").hidden=name!=="pages";$("bookmarksPanel").hidden=name!=="bookmarks";$("historyPanel").hidden=name!=="history";
+        $("pagesPanel").hidden=name!=="pages";$("bookmarksPanel").hidden=name!=="bookmarks";$("historyPanel").hidden=name!=="history";$("annotationsPanel").hidden=name!=="annotations";
     }
     function setupControls() {
         els.previous.addEventListener("click",()=>void renderPage(currentPage-1));
@@ -266,6 +272,7 @@ import { i18n } from "../i18n/index.js";
             bookmarks[itemId]=pages;saveBookmarks();
         });
         $("sidebarToggle").addEventListener("click",()=>els.workspace.classList.toggle("sidebar-hidden"));
+        window.addEventListener("a5-reader-navigate",event=>{if(event.detail?.page)void renderPage(event.detail.page,true);});
         $("searchToggle").addEventListener("click",()=>{els.searchPanel.hidden=!els.searchPanel.hidden;if(!els.searchPanel.hidden)els.searchInput.focus();});
         $("searchClose").addEventListener("click",()=>{els.searchPanel.hidden=true;searchSequence++;});
         $("searchForm").addEventListener("submit",event=>{event.preventDefault();void searchDocument(els.searchInput.value);});
@@ -340,6 +347,8 @@ import { i18n } from "../i18n/index.js";
             pdfDoc=await pdfjs.getDocument({url:apiBase+"/api/v1/library/"+encodeURIComponent(itemId)+"/file",rangeChunkSize:65536,isEvalSupported:false}).promise;
             $("pageCount").textContent=String(pdfDoc.numPages);
             void recordLibraryView(itemId).catch(error=>console.warn("[Smart Reader] View count failed:",error));
+            annotationManager=createSmartAnnotation({pdfjs,itemId,pageWrap:els.pageWrap,getCurrentPage:()=>currentPage,language,t,onStatus:message=>{els.indicator.textContent=message;}});
+            await annotationManager.loadAnnotations();
             buildThumbnails();renderBookmarks();renderHistory();
             const savedPage=getSavedProgress();
             await renderPage(Math.min(savedPage,pdfDoc.numPages),true);
