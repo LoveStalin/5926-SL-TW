@@ -38,7 +38,7 @@ export default {
         submit: "提交举报",
         success: "举报已提交，感谢你的反馈！",
         error: "无法提交举报，请重试。",
-        loginRequired: "请使用已启用的访客账户登录后提交举报。"
+        loginRequired: "请使用已启用的访客或学生账户登录后提交举报。"
     },
     mobileNav: {
         label: "数字图书馆导航",
