@@ -37,7 +37,8 @@ service cloud.firestore {
     }
 
     function isStaff() {
-      return activeUser();
+      return activeUser()
+        && myProfile().role in ["teacher", "developer", "admin"];
     }
 
     function validTitle(data) {
