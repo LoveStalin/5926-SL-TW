@@ -57,9 +57,16 @@ export function createSmartAnnotation({ pdfjs, itemId, pageWrap, getCurrentPage,
         layer.style.width = viewport.width + "px"; layer.style.height = viewport.height + "px";
         highlightLayer.style.width = viewport.width + "px"; highlightLayer.style.height = viewport.height + "px";
         const textContent = await page.getTextContent();
-        const textDivs = [];
-        const task = pdfjs.renderTextLayer({ textContentSource: textContent, container: layer, viewport, textDivs });
-        await task.promise;
+        // PDF.js 4.x TextLayer class reliably creates selectable text spans.
+        if (typeof pdfjs.TextLayer === "function") {
+            const textLayer = new pdfjs.TextLayer({ textContentSource: textContent, container: layer, viewport });
+            await textLayer.render();
+        } else if (typeof pdfjs.renderTextLayer === "function") {
+            const task = pdfjs.renderTextLayer({ textContentSource: textContent, container: layer, viewport });
+            await task.promise;
+        } else {
+            throw new Error("PDF.js TextLayer API is unavailable");
+        }
         renderHighlights();
     }
 
@@ -187,7 +194,12 @@ export function createSmartAnnotation({ pdfjs, itemId, pageWrap, getCurrentPage,
         dialog.close();
     });
     ["annotationDialogClose","annotationCancel"].forEach(id => $(id).addEventListener("click", () => dialog.close()));
-    layer.addEventListener("mouseup", () => setTimeout(setSelectionToolbar, 0));
+    // Selection may finish outside the text span after a drag, so observe the
+    // document-level selection lifecycle as well as pointer/touch completion.
+    const refreshSelectionToolbar = () => requestAnimationFrame(setSelectionToolbar);
+    document.addEventListener("selectionchange", refreshSelectionToolbar);
+    layer.addEventListener("mouseup", refreshSelectionToolbar);
+    layer.addEventListener("pointerup", refreshSelectionToolbar);
     layer.addEventListener("touchend", () => setTimeout(setSelectionToolbar, 80));
     document.addEventListener("mousedown", event => { if (!toolbar.contains(event.target) && !layer.contains(event.target)) toolbar.hidden = true; });
     window.addEventListener("resize", renderHighlights);
