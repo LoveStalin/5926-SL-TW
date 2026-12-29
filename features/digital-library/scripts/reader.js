@@ -182,6 +182,39 @@ import { i18n } from "../i18n/index.js";
             els.historyList.append(button);
         });
     }
+    function extractSearchableText(textContent) {
+        const items = (textContent.items || []).filter(item => typeof item.str === "string" && item.str.length);
+        if (!items.length) return "";
+        let output = "";
+        let previous = null;
+        for (const item of items) {
+            const transform = item.transform || [];
+            const x = Number(transform[4] || 0);
+            const y = Number(transform[5] || 0);
+            const fontSize = Math.hypot(Number(transform[2] || 0), Number(transform[3] || 0)) || 10;
+            if (previous) {
+                const previousTransform = previous.transform || [];
+                const previousY = Number(previousTransform[5] || 0);
+                const previousFontSize = Math.hypot(Number(previousTransform[2] || 0), Number(previousTransform[3] || 0)) || fontSize;
+                const lineTolerance = Math.max(2, Math.min(fontSize, previousFontSize) * 0.35);
+                const sameLine = Math.abs(y - previousY) <= lineTolerance;
+                if (!sameLine || previous.hasEOL) {
+                    output += "\\n";
+                } else {
+                    const previousEnd = Number(previous.transform?.[4] || 0) + Number(previous.width || 0);
+                    const gap = x - previousEnd;
+                    const spaceThreshold = Math.max(1.5, Math.min(fontSize, previousFontSize) * 0.22);
+                    const previousEndsWithSpace = /\\s$/.test(previous.str);
+                    const currentStartsWithSpace = /^\\s/.test(item.str);
+                    if (!previousEndsWithSpace && !currentStartsWithSpace && gap > spaceThreshold) output += " ";
+                }
+            }
+            output += item.str;
+            previous = item;
+        }
+        return output.replace(/[ \\t]+/g, " ").replace(/ *\\n */g, "\\n").trim();
+    }
+
     async function searchDocument(query) {
         const term=query.trim().toLocaleLowerCase(language);const sequence=++searchSequence;
         els.searchResults.replaceChildren();
@@ -192,7 +225,7 @@ import { i18n } from "../i18n/index.js";
             if(sequence!==searchSequence)return;
             const page=await pdfDoc.getPage(pageNumber);
             const textContent=await page.getTextContent();
-            const text=textContent.items.map(item=>item.str||"").join(" ");
+            const text=extractSearchableText(textContent);
             if(text.toLocaleLowerCase(language).includes(term)){
                 const index=text.toLocaleLowerCase(language).indexOf(term);
                 matches.push({page:pageNumber,snippet:text.slice(Math.max(0,index-65),Math.min(text.length,index+term.length+95)).replace(/\s+/g," ")});
