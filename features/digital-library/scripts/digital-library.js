@@ -148,6 +148,11 @@ function videoPlayerUrl(itemId) {
     return "./pages/video-player.html" + query + (USE_LOCAL_WORKER ? "&api=local" : "");
 }
 
+function pdfReaderUrl(itemId) {
+    const query = "?item=" + encodeURIComponent(itemId);
+    return "./pages/reader.html" + query + (USE_LOCAL_WORKER ? "&api=local" : "");
+}
+
 
 const THEME_STORAGE_KEY = "a5DigitalLibraryTheme";
 
@@ -301,7 +306,7 @@ const {
     itemRatingStars, qrTargetUrl, itemOpenButton, qrCanvas, i18n,
     getPrimaryAsset, assetUrl, formatDuration, formatRatio, formatBytes,
     getPdfJs, formatViewCount, paintRatingStars, loadItemRating,
-    buildLibraryItemUrl, audioPlayerUrl, videoPlayerUrl, recordItemView,
+    buildLibraryItemUrl, audioPlayerUrl, videoPlayerUrl, pdfReaderUrl, recordItemView,
     QRCode, workerApiBaseUrl: WORKER_API_BASE_URL,
     setActiveItemId: value => { activeItemId = value; }
 });
@@ -324,7 +329,7 @@ const {
     spotlightDetailsBtn, spotlightRateBtn, shelfCounter, libraryGrid,
     libraryStatus, accountRole, i18n, getDeterministicTheme, getItemCategory,
     escapeHtml, scheduleThumbnailRender, disconnectThumbnailObserver,
-    fetchSpotlightRating, audioPlayerUrl, videoPlayerUrl, assetUrl,
+    fetchSpotlightRating, audioPlayerUrl, videoPlayerUrl, pdfReaderUrl, assetUrl,
     recordItemView, openItemModal, formatViewCount, libraryAuth,
     workerApiBaseUrl: WORKER_API_BASE_URL, loadPublishedItems,
     getFilteredLibraryItems: () => filteredLibraryItems,
