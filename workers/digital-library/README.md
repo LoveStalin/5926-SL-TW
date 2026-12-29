@@ -35,7 +35,7 @@ Authenticated (Bearer Firebase ID token; verified email required):
 - `POST /api/v1/submissions` — JSON: `{"title":"...","description":"...","type":"pdf","categoryId":"...","language":"vi"}`. Creates a pending metadata-only submission.
 - `GET /api/v1/me` — returns the authenticated user's profile, or `needsAudienceSelection: true` when Guest/Student has not yet been selected.
 - `POST /api/v1/me/audience` — creates the first viewer profile from `{"audienceType":"guest"|"student"}`; the choice cannot be changed by the user afterwards.
-- `POST /api/v1/library` — Project Member only; creates and immediately publishes a metadata-only library item.
+- `POST /api/v1/library` — any active Guest, Student, Project Member, Teacher or Admin profile; creates and immediately publishes a metadata-only library item. Upload asset endpoints use the same active-profile rule.
 - `GET /api/v1/my/submissions`
 
 Teacher/admin:
