@@ -16,7 +16,6 @@ import {
     signOut
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import {
-    addDoc,
     collection,
     doc,
     getDoc,
@@ -371,7 +370,8 @@ contentReportForm?.addEventListener("submit", async event => {
     contentReportSubmit.disabled = true;
     contentReportStatus.textContent = "";
     try {
-        await addDoc(collection(libraryDb, "contentReports"), {
+        const reportId = String(currentReportItem.id) + "_" + user.uid;
+        await setDoc(doc(libraryDb, "contentReports", reportId), {
             itemId: String(currentReportItem.id),
             itemTitle: String(currentReportItem.title || "Untitled").slice(0, 160),
             itemCategory: String(getItemCategory(currentReportItem) || "other").slice(0, 40),
@@ -722,6 +722,8 @@ onAuthStateChanged(libraryAuth, user => {
         diagnosticsList.replaceChildren();
         diagnosticsMessage.textContent = "";
         accountRole.textContent = "SIGNED OUT";
+        accountRole.dataset.role = "unknown";
+        accountRole.dataset.audience = "";
         audienceSelection.hidden = true;
         publishPanel.hidden = true;
     }
