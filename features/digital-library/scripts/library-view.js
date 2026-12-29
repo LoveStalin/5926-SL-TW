@@ -467,7 +467,7 @@ function renderCollectionGrid(skipObserverReset = false) {
             });
 
             card.append(deleteButton);
-        } else if (accountRole.dataset.audience === "guest") {
+        } else if (["guest", "student"].includes(accountRole.dataset.audience)) {
             const reportButton = document.createElement("button");
             reportButton.type = "button";
             reportButton.className = "delete-book-button report-content-button";
