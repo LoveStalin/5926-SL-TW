@@ -189,8 +189,7 @@ async function openItemModal(itemId) {
             audioFormats.includes(primaryFormat) || primaryMime.startsWith("audio/");
         const isVideoItem = primaryType === "video" ||
             videoFormats.includes(primaryFormat) || primaryMime.startsWith("video/");
-        const isPdfItem = primaryFormat === "pdf" || primaryMime === "application/pdf" ||
-            primaryType === "ebook" || primaryType === "document" || primaryType === "article";
+        const isPdfItem = primaryFormat === "pdf" || primaryMime === "application/pdf";
 
         // The modal is reused; always reset its action label for the current item.
         itemOpenButton.textContent = isAudioItem
