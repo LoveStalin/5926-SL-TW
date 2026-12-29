@@ -248,7 +248,7 @@ import { i18n } from "../i18n/index.js";
             if(event.key==="-"){scale=Math.max(.5,scale-.15);void renderPage(currentPage);}
             if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="f"){event.preventDefault();els.searchPanel.hidden=false;els.searchInput.focus();}
         });
-        let resizeTimer;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(pdfDoc){scale=fitScale;void renderPage(currentPage);}},180);});
+        let resizeTimer;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(pdfDoc){scale=0;void renderPage(currentPage);}},180);});
     }
     function translateReaderInterface() {
         const labels = [
@@ -277,7 +277,7 @@ import { i18n } from "../i18n/index.js";
         $("fullscreenButton").setAttribute("aria-label",t("fullscreen"));
     }
     async function init() {
-        setTheme((()=>{try{return localStorage.getItem("a5DigitalLibraryTheme")==="light"?"light":"dark";}catch{return "dark";}})());
+        setTheme((()=>{try{return localStorage.getItem("a5DigitalLibraryTheme")==="dark"?"dark":"light";}catch{return "light";}})());
         $("searchInput").placeholder=t("searchPlaceholder");$("searchSubmit").textContent=language==="vi"?"Tìm":language==="zh-CN"?"搜索":"Search";
         $("errorBack").textContent=t("back");els.back.textContent=t("back");
         translateReaderInterface();setupControls();renderBookmarks();renderHistory();
