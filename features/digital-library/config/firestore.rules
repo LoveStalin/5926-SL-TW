@@ -420,6 +420,47 @@ service cloud.firestore {
       allow delete: if owns(userId) && activeUser();
     }
 
+    match /users/{userId}/readingProgress/{itemId} {
+      allow get, list: if owns(userId) && activeUser();
+
+      allow create: if owns(userId) && activeUser()
+        && request.resource.data.keys().hasOnly([
+          "itemId", "title", "page", "totalPages", "totalReadingSeconds", "lastReadAt", "updatedAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "itemId", "title", "page", "totalPages", "totalReadingSeconds", "lastReadAt", "updatedAt"
+        ])
+        && request.resource.data.itemId == itemId
+        && request.resource.data.title is string
+        && request.resource.data.title.size() <= 160
+        && request.resource.data.page is int
+        && request.resource.data.page >= 1
+        && request.resource.data.totalPages is int
+        && request.resource.data.totalPages >= request.resource.data.page
+        && request.resource.data.totalReadingSeconds is int
+        && request.resource.data.totalReadingSeconds >= 0
+        && request.resource.data.lastReadAt is timestamp
+        && request.resource.data.updatedAt is timestamp;
+
+      allow update: if owns(userId) && activeUser()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "title", "page", "totalPages", "totalReadingSeconds", "lastReadAt", "updatedAt"
+        ])
+        && request.resource.data.itemId == resource.data.itemId
+        && request.resource.data.title is string
+        && request.resource.data.title.size() <= 160
+        && request.resource.data.page is int
+        && request.resource.data.page >= 1
+        && request.resource.data.totalPages is int
+        && request.resource.data.totalPages >= request.resource.data.page
+        && request.resource.data.totalReadingSeconds is int
+        && request.resource.data.totalReadingSeconds >= resource.data.totalReadingSeconds
+        && request.resource.data.lastReadAt is timestamp
+        && request.resource.data.updatedAt is timestamp;
+
+      allow delete: if owns(userId) && activeUser();
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
