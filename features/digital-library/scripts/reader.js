@@ -352,10 +352,6 @@ import { createSmartAnnotation } from "./smart-annotation.js";
             ["#clearHistory", "clearHistoryLabel"],
             ["#searchSubmit", "search"],
             ["#searchClose", "close"],
-            ["#previousPage", "previous"],
-            ["#nextPage", "next"],
-            ["#zoomOut", "zoomOut"],
-            ["#zoomIn", "zoomIn"],
             ["#fullscreenButton", "fullscreen"]
         ];
         labels.forEach(([selector,key]) => { const element=document.querySelector(selector); if(element) element.textContent=t(key); });
