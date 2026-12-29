@@ -173,6 +173,7 @@ export function createSmartAnnotation({ pdfjs, itemId, pageWrap, getCurrentPage,
         if (!existing) $("annotationNote").focus();
     }
 
+    document.querySelector('.sidebar-tab[data-panel="annotations"]').textContent = s.notes;
     $("highlightSelection").textContent = s.highlight;
     $("noteSelection").textContent = s.addNote;
     $("annotationsHeading").textContent = s.myNotes;
