@@ -331,7 +331,7 @@ function closeContentReport() {
 
 function openContentReport(item) {
     const user = libraryAuth.currentUser;
-    if (!user || !user.emailVerified || accountRole.dataset.audience !== "guest" || accountRole.dataset.role !== "viewer") {
+    if (!user || !user.emailVerified || !["guest", "student"].includes(accountRole.dataset.audience) || accountRole.dataset.role !== "viewer") {
         contentReportStatus.textContent = i18n.t("contentReport.loginRequired");
         contentReportModal.hidden = false;
         return;
@@ -358,7 +358,7 @@ document.addEventListener("keydown", event => {
 contentReportForm?.addEventListener("submit", async event => {
     event.preventDefault();
     const user = libraryAuth.currentUser;
-    if (!currentReportItem || !user || !user.emailVerified || accountRole.dataset.audience !== "guest" || accountRole.dataset.role !== "viewer") {
+    if (!currentReportItem || !user || !user.emailVerified || !["guest", "student"].includes(accountRole.dataset.audience) || accountRole.dataset.role !== "viewer") {
         contentReportStatus.textContent = i18n.t("contentReport.loginRequired");
         return;
     }
