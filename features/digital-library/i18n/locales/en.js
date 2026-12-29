@@ -2,6 +2,12 @@ export default {
     app: {
         name: "A5 Digital Library"
     },
+    mobileNav: {
+        label: "Digital Library navigation",
+        digitalLibrary: "Digital Library",
+        account: "Account",
+        upload: "Upload"
+    },
     language: {
         label: "Language",
         vi: "Vietnamese",
