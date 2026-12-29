@@ -217,6 +217,7 @@ function navigateShelf(dir) {
 
 function updateSpotlight(item) {
     if (spotlightCoverFrame) spotlightCoverFrame.hidden = true;
+    spotlightCoverFrame?.closest(".shelf-spotlight")?.classList.remove("has-cover");
     if (spotlightCoverCanvas?.isConnected) {
         const replacementCanvas = spotlightCoverCanvas.cloneNode(false);
         spotlightCoverCanvas.replaceWith(replacementCanvas);
@@ -244,6 +245,7 @@ function updateSpotlight(item) {
     const category = getItemCategory(item);
     if (category === "book" && spotlightCoverFrame && spotlightCoverCanvas && !isSmallScreen) {
         spotlightCoverFrame.hidden = false;
+        spotlightCoverFrame.closest(".shelf-spotlight")?.classList.add("has-cover");
         spotlightCoverFrame.dataset.itemId = item.id;
         scheduleThumbnailRender(spotlightCoverCanvas, item.id, "book", 640);
     }
