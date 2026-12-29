@@ -2,6 +2,12 @@ export default {
     app: {
         name: "A5数字图书馆"
     },
+    mobileNav: {
+        label: "数字图书馆导航",
+        digitalLibrary: "数字图书馆",
+        account: "账户",
+        upload: "上传"
+    },
     language: {
         label: "语言",
         vi: "越南语",
