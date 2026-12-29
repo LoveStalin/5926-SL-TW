@@ -1,4 +1,5 @@
 import { libraryAuth } from "../scripts/firebase.js";
+import { getActiveReadingUser, getReadingProgress } from "../scripts/reading-progress.js";
 import { i18n, setLanguage, getLanguageMode } from "../i18n/index.js";
 import { createAccountManager } from "../scripts/account-manager.js";
 import {
@@ -28,6 +29,92 @@ const accountEmail = document.getElementById("accountEmail");
 const accountRole = document.getElementById("accountRole");
 const modeButtons = [...document.querySelectorAll("[data-mode]")];
 const detachedPublishPanel = document.createElement("section");
+
+const readingProgressList = document.getElementById("readingProgressList");
+const readingDocumentsCount = document.getElementById("readingDocumentsCount");
+const readingTimeTotal = document.getElementById("readingTimeTotal");
+const readingPagesTotal = document.getElementById("readingPagesTotal");
+const readingLastUpdated = document.getElementById("readingLastUpdated");
+
+function formatReadingDuration(totalSeconds) {
+    const seconds = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    if (hours) return i18n.language === "en" ? hours + "h " + minutes + "m" : hours + " giờ " + minutes + " phút";
+    return i18n.language === "en" ? minutes + "m" : minutes + " phút";
+}
+
+function formatReadingDate(value) {
+    const date = value?.toDate ? value.toDate() : value ? new Date(value) : null;
+    if (!date || Number.isNaN(date.getTime())) return "";
+    return new Intl.DateTimeFormat(i18n.language, { dateStyle: "medium" }).format(date);
+}
+
+async function refreshReadingDashboard() {
+    if (!readingProgressList || !libraryAuth.currentUser) return;
+    readingProgressList.innerHTML = '<p class="reading-empty-state">Đang tải hoạt động đọc...</p>';
+    try {
+        const user = await getActiveReadingUser();
+        if (!user) {
+            readingProgressList.innerHTML = '<p class="reading-empty-state">Hãy đăng nhập bằng tài khoản thư viện đang hoạt động để đồng bộ tiến độ đọc.</p>';
+            return;
+        }
+        const entries = await getReadingProgress(user);
+        const totalSeconds = entries.reduce((sum, entry) => sum + (Number(entry.totalReadingSeconds) || 0), 0);
+        const totalPages = entries.reduce((sum, entry) => sum + (Number(entry.page) || 0), 0);
+        readingDocumentsCount.textContent = i18n.formatNumber(entries.length);
+        readingTimeTotal.textContent = formatReadingDuration(totalSeconds);
+        readingPagesTotal.textContent = i18n.formatNumber(totalPages);
+        const newest = entries[0];
+        readingLastUpdated.textContent = newest ? "Cập nhật " + formatReadingDate(newest.updatedAt || newest.lastReadAt) : "";
+        readingProgressList.replaceChildren();
+        if (!entries.length) {
+            const empty = document.createElement("p");
+            empty.className = "reading-empty-state";
+            empty.textContent = "Bạn chưa có tiến độ đọc nào. Hãy mở một tài liệu PDF để bắt đầu.";
+            readingProgressList.append(empty);
+            return;
+        }
+        entries.slice(0, 12).forEach(entry => {
+            const total = Math.max(1, Number(entry.totalPages) || 1);
+            const page = Math.min(total, Math.max(1, Number(entry.page) || 1));
+            const percent = Math.min(100, Math.round(page / total * 100));
+            const article = document.createElement("article");
+            article.className = "reading-progress-entry";
+            const main = document.createElement("div");
+            main.className = "reading-entry-main";
+            const title = document.createElement("strong");
+            title.className = "reading-entry-title";
+            title.textContent = entry.title || "PDF";
+            const meta = document.createElement("div");
+            meta.className = "reading-entry-meta";
+            const pageLabel = document.createElement("span");
+            pageLabel.textContent = "Trang " + page + " / " + total + " · " + percent + "%";
+            const timeLabel = document.createElement("span");
+            timeLabel.textContent = formatReadingDuration(entry.totalReadingSeconds || 0) + " đọc";
+            const dateLabel = document.createElement("span");
+            dateLabel.textContent = formatReadingDate(entry.lastReadAt || entry.updatedAt);
+            meta.append(pageLabel, timeLabel, dateLabel);
+            const progress = document.createElement("div");
+            progress.className = "reading-entry-progress";
+            const fill = document.createElement("span");
+            fill.style.width = percent + "%";
+            progress.append(fill);
+            main.append(title, meta, progress);
+            const open = document.createElement("a");
+            open.className = "reading-entry-open";
+            open.href = "./reader.html?item=" + encodeURIComponent(entry.id);
+            open.textContent = "Tiếp tục";
+            open.setAttribute("aria-label", "Tiếp tục đọc " + (entry.title || "tài liệu"));
+            article.append(main, open);
+            readingProgressList.append(article);
+        });
+    } catch (error) {
+        console.warn("[Reading Progress] Dashboard load failed:", error);
+        readingProgressList.innerHTML = '<p class="reading-empty-state">Không thể tải tiến độ đọc. Hãy thử tải lại trang.</p>';
+    }
+}
+
 
 let authMode = "login";
 
@@ -138,6 +225,7 @@ onAuthStateChanged(libraryAuth, user => {
         return;
     }
     void accountManager.refreshAccountDiagnostics(user);
+    void refreshReadingDashboard();
 });
 
 const languageSwitcher = document.getElementById("languageSwitcher");
@@ -149,6 +237,7 @@ window.addEventListener("digital-library:language-change", () => {
     if (languageSwitcher) languageSwitcher.value = getLanguageMode();
     if (libraryAuth.currentUser && !accountPanel.hidden) {
         void accountManager.refreshAccountDiagnostics();
+        void refreshReadingDashboard();
     }
 });
 
