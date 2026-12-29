@@ -12,9 +12,9 @@
 .pdf-highlight-layer{z-index:1;pointer-events:none}
 .annotation-highlight{position:absolute;background:rgba(255,211,67,.38);border-radius:2px;mix-blend-mode:multiply}
 :root[data-theme="dark"] .annotation-highlight{background:rgba(255,205,55,.42);mix-blend-mode:multiply}
-.textLayer{z-index:2;line-height:1;opacity:1;transform-origin:0 0;user-select:text;-webkit-user-select:text}
-.textLayer span,.textLayer br{position:absolute;color:transparent;white-space:pre;cursor:text;transform-origin:0 0}
-.textLayer ::selection{background:rgba(30,130,250,.32)}
+.textLayer{z-index:2;line-height:1;opacity:1;transform-origin:0 0;pointer-events:auto;user-select:text!important;-webkit-user-select:text!important;touch-action:auto}
+.textLayer span,.textLayer br{position:absolute;color:transparent;white-space:pre;cursor:text;transform-origin:0 0;pointer-events:auto;user-select:text!important;-webkit-user-select:text!important}
+.textLayer ::selection{background:rgba(30,130,250,.38);color:transparent}
 .selection-toolbar{position:fixed;z-index:20;display:flex;gap:7px;padding:8px;border-radius:15px;box-shadow:var(--shadow)}
 .selection-toolbar .secondary-button{font-size:12px;padding:9px 12px}
 .annotation-hint{margin:10px 3px 0;color:var(--muted);font-size:11px;line-height:1.5}
