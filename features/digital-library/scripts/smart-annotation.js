@@ -239,13 +239,20 @@ export function createSmartAnnotation({ pdfjs, itemId, pageWrap, getCurrentPage,
         const touch = event.touches[0];
         const caret = caretRangeAt(touch.clientX, touch.clientY);
         if (!caret || !layer.contains(caret.startContainer)) return;
-        const range = document.createRange();
         try {
-            range.setStart(touchStartRange.startContainer, touchStartRange.startOffset);
-            range.setEnd(caret.startContainer, caret.startOffset);
             const selection = window.getSelection();
-            selection.removeAllRanges();
-            selection.addRange(range);
+            if (typeof selection.setBaseAndExtent === "function") {
+                selection.setBaseAndExtent(
+                    touchStartRange.startContainer, touchStartRange.startOffset,
+                    caret.startContainer, caret.startOffset
+                );
+            } else {
+                const range = document.createRange();
+                range.setStart(touchStartRange.startContainer, touchStartRange.startOffset);
+                range.setEnd(caret.startContainer, caret.startOffset);
+                selection.removeAllRanges();
+                selection.addRange(range);
+            }
             setSelectionToolbar();
         } catch {}
     }, { passive: false });
