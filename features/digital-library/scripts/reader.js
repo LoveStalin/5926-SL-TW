@@ -199,20 +199,20 @@ import { i18n } from "../i18n/index.js";
                 const lineTolerance = Math.max(2, Math.min(fontSize, previousFontSize) * 0.35);
                 const sameLine = Math.abs(y - previousY) <= lineTolerance;
                 if (!sameLine || previous.hasEOL) {
-                    output += "\\n";
+                    output += "\n";
                 } else {
                     const previousEnd = Number(previous.transform?.[4] || 0) + Number(previous.width || 0);
                     const gap = x - previousEnd;
                     const spaceThreshold = Math.max(1.5, Math.min(fontSize, previousFontSize) * 0.22);
-                    const previousEndsWithSpace = /\\s$/.test(previous.str);
-                    const currentStartsWithSpace = /^\\s/.test(item.str);
+                    const previousEndsWithSpace = /\s$/.test(previous.str);
+                    const currentStartsWithSpace = /^\s/.test(item.str);
                     if (!previousEndsWithSpace && !currentStartsWithSpace && gap > spaceThreshold) output += " ";
                 }
             }
             output += item.str;
             previous = item;
         }
-        return output.replace(/[ \\t]+/g, " ").replace(/ *\\n */g, "\\n").trim();
+        return output.replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").trim();
     }
 
     async function searchDocument(query) {
