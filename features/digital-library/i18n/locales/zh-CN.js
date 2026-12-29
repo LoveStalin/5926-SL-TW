@@ -21,6 +21,25 @@ export default {
         continueButton: "继续",
         continueAria: "继续阅读 {title}"
     },
+    contentReport: {
+        eyebrow: "内容反馈",
+        open: "举报内容",
+        title: "举报内容",
+        description: "请告诉我们你在此资料中发现的问题。",
+        reasonLabel: "举报原因",
+        chooseReason: "请选择原因",
+        incorrect: "信息不准确",
+        broken: "文件或链接损坏",
+        copyright: "疑似侵犯版权",
+        inappropriate: "内容不适宜",
+        other: "其他",
+        detailsLabel: "补充说明（可选）",
+        detailsPlaceholder: "请简要描述你遇到的问题……",
+        submit: "提交举报",
+        success: "举报已提交，感谢你的反馈！",
+        error: "无法提交举报，请重试。",
+        loginRequired: "请使用已启用的访客账户登录后提交举报。"
+    },
     mobileNav: {
         label: "数字图书馆导航",
         digitalLibrary: "数字图书馆",
