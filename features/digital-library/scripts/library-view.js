@@ -42,6 +42,7 @@ export function createLibraryView({
     libraryAuth,
     workerApiBaseUrl,
     loadPublishedItems,
+    openContentReport,
     getFilteredLibraryItems,
     getCurrentFilter
 }) {
@@ -466,6 +467,19 @@ function renderCollectionGrid(skipObserverReset = false) {
             });
 
             card.append(deleteButton);
+        } else if (accountRole.dataset.audience === "guest") {
+            const reportButton = document.createElement("button");
+            reportButton.type = "button";
+            reportButton.className = "delete-book-button report-content-button";
+            reportButton.setAttribute("aria-label", i18n.t("contentReport.open"));
+            reportButton.title = i18n.t("contentReport.open");
+            reportButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 22 20.5H2L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9v5.2M12 17.5v.1" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>';
+            reportButton.addEventListener("click", event => {
+                event.preventDefault();
+                event.stopPropagation();
+                openContentReport(item);
+            });
+            card.append(reportButton);
         }
 
         libraryGrid.append(card);
