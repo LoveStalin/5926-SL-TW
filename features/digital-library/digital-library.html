@@ -12,6 +12,55 @@
     <link rel="stylesheet" href="./styles/theme-mode.css">
 </head>
 <body>
+    <dialog id="deviceGuideDialog" class="device-guide-dialog" aria-labelledby="deviceGuideTitle" aria-describedby="deviceGuideIntro">
+        <button class="device-guide-close" type="button" data-device-guide-close aria-label="Đóng hướng dẫn" data-i18n-aria="interface.device-guide-close">×</button>
+        <div class="device-guide-content">
+            <p class="device-guide-eyebrow"><span class="device-guide-eyebrow-icon" aria-hidden="true">✦</span><span data-i18n="interface.device-guide-eyebrow">GỢI Ý TRẢI NGHIỆM</span></p>
+            <h2 id="deviceGuideTitle" data-i18n="interface.device-guide-title">Trải nghiệm thư viện trọn vẹn hơn</h2>
+            <p id="deviceGuideIntro" class="device-guide-intro" data-i18n="interface.device-guide-intro">Khuyến khích mở trang bằng laptop hoặc PC để xem kệ sách 3D và thao tác thuận tiện nhất.</p>
+
+            <section class="device-guide-desktop" aria-label="Laptop and desktop recommendation" data-i18n-aria="interface.device-guide-desktop-label">
+                <span class="device-guide-device-icon" aria-hidden="true">⌘</span>
+                <div>
+                    <h3 data-i18n="interface.device-guide-desktop-title">Đề xuất: Laptop / PC</h3>
+                    <p data-i18n="interface.device-guide-desktop-copy">Màn hình lớn giúp bạn tận hưởng giao diện, kệ sách 3D và các công cụ tra cứu tốt nhất.</p>
+                </div>
+                <span class="device-guide-recommended" data-i18n="interface.device-guide-recommended">TỐT NHẤT</span>
+            </section>
+
+            <div class="device-guide-mobile-heading">
+                <span class="device-guide-device-icon" aria-hidden="true">▯</span>
+                <div>
+                    <h3 data-i18n="interface.device-guide-mobile-title">Đang dùng điện thoại?</h3>
+                    <p data-i18n="interface.device-guide-mobile-copy">Thêm thư viện vào màn hình chính để mở nhanh như một ứng dụng web.</p>
+                </div>
+            </div>
+
+            <div class="device-guide-install-grid">
+                <section class="device-guide-install-card" aria-labelledby="deviceGuideIosTitle">
+                    <h4 id="deviceGuideIosTitle"><span aria-hidden="true"></span><span data-i18n="interface.device-guide-ios-title">iPhone / iPad</span></h4>
+                    <ol>
+                        <li data-i18n="interface.device-guide-ios-step-1">Mở trang này bằng trình duyệt Safari.</li>
+                        <li data-i18n="interface.device-guide-ios-step-2">Chạm nút Chia sẻ (hình vuông có mũi tên hướng lên).</li>
+                        <li data-i18n="interface.device-guide-ios-step-3">Cuộn xuống, chọn “Thêm vào Màn hình chính”.</li>
+                        <li data-i18n="interface.device-guide-ios-step-4">Bật “Mở dưới dạng ứng dụng web” nếu tùy chọn xuất hiện, rồi chạm “Thêm”.</li>
+                    </ol>
+                </section>
+                <section class="device-guide-install-card" aria-labelledby="deviceGuideAndroidTitle">
+                    <h4 id="deviceGuideAndroidTitle"><span aria-hidden="true">◈</span><span data-i18n="interface.device-guide-android-title">Android</span></h4>
+                    <ol>
+                        <li data-i18n="interface.device-guide-android-step-1">Mở trang này bằng trình duyệt Google Chrome.</li>
+                        <li data-i18n="interface.device-guide-android-step-2">Chạm menu ba chấm (⋮) ở góc trên.</li>
+                        <li data-i18n="interface.device-guide-android-step-3">Chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”.</li>
+                        <li data-i18n="interface.device-guide-android-step-4">Xác nhận “Cài đặt” hoặc “Thêm” để hoàn tất.</li>
+                    </ol>
+                </section>
+            </div>
+            <p class="device-guide-tip"><span aria-hidden="true">ⓘ</span><span data-i18n="interface.device-guide-tip">Tên tùy chọn có thể khác đôi chút tùy phiên bản trình duyệt. Nếu không thấy mục cài đặt, hãy chọn “Thêm vào màn hình chính” để tạo lối tắt.</span></p>
+            <button class="device-guide-done" type="button" data-device-guide-close data-i18n="interface.device-guide-done">Đã hiểu, khám phá thư viện</button>
+        </div>
+    </dialog>
+
     <section class="library-video-hero" aria-label="Video giới thiệu thư viện số" data-i18n-aria="interface.video-gioi-thieu-thu-vien-so">
         <video id="libraryThemeVideo" class="library-theme-video" autoplay loop muted playsinline preload="metadata"></video>
         <div class="library-video-overlay"></div>
@@ -541,6 +590,7 @@
         });
     </script>
     <script type="module" src="./scripts/digital-library.js"></script>
+    <script type="module" src="./scripts/device-guide.js"></script>
     <script src="./scripts/video-theme.js"></script>
 </body>
 </html>
