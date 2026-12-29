@@ -57,6 +57,13 @@ function updateAuthMode(mode) {
     accountManager.setAuthMode(mode);
 }
 
+// Bind the Guest / Student audience choices on the standalone account page.
+audienceButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        void accountManager.chooseAudience(button.dataset.audience);
+    });
+});
+
 modeButtons.forEach(button => {
     button.addEventListener("click", () => updateAuthMode(button.dataset.mode));
 });
