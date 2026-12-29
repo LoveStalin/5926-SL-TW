@@ -33,7 +33,7 @@ import { getActiveReadingUser, getReadingProgress, getReadingProgressItem, saveR
     const BOOKMARK_KEY = "a5ReaderBookmarksV1";
     let pdfjs = null, pdfDoc = null, currentPage = 1, scale = 0, fitScale = 1;
     let currentItem = null, renderTask = null, searchSequence = 0, thumbObserver = null, annotationManager = null;
-    let activeReadingUser = null, readingTimer = null, lastReadingTick = Date.now(), progressWrite = Promise.resolve();
+    let activeReadingUser = null, readingTimer = null, lastReadingTick = Date.now(), readingWasActive = false, progressWrite = Promise.resolve();
     let bookmarks = readStore(BOOKMARK_KEY, {});
     let history = [];
 
@@ -67,18 +67,26 @@ import { getActiveReadingUser, getReadingProgress, getReadingProgressItem, saveR
                 totalPages: pdfDoc.numPages,
                 seconds: 0
             }))
-            .then(async () => {
-                history = await getReadingProgress(activeReadingUser);
+            .then(() => {
+                const existing = history.find(entry => entry.id === itemId);
+                const updated = { id: itemId, title: currentItem?.title || "PDF", page: currentPage, totalPages: pdfDoc.numPages, updatedAt: new Date() };
+                if (existing) Object.assign(existing, updated);
+                else history.unshift(updated);
                 renderHistory();
                 els.indicator.textContent = t("saved");
             })
             .catch(error => console.warn("[Smart Reader] Could not sync reading progress:", error));
     }
+    function isReadingActive() {
+        return document.visibilityState === "visible" && document.hasFocus();
+    }
     function recordActiveReadingTime() {
         const now = Date.now();
         const elapsed = Math.min(30, Math.floor((now - lastReadingTick) / 1000));
+        const shouldCredit = readingWasActive;
         lastReadingTick = now;
-        if (!activeReadingUser || !pdfDoc || document.visibilityState !== "visible" || !document.hasFocus() || elapsed < 1) return;
+        readingWasActive = isReadingActive();
+        if (!activeReadingUser || !pdfDoc || !shouldCredit || elapsed < 1) return;
         progressWrite = progressWrite
             .catch(() => {})
             .then(() => saveReadingProgress(activeReadingUser, {
@@ -93,9 +101,10 @@ import { getActiveReadingUser, getReadingProgress, getReadingProgressItem, saveR
     function startReadingTimer() {
         if (!activeReadingUser || readingTimer) return;
         lastReadingTick = Date.now();
+        readingWasActive = isReadingActive();
         readingTimer = window.setInterval(recordActiveReadingTime, 15000);
         document.addEventListener("visibilitychange", recordActiveReadingTime);
-        window.addEventListener("focus", () => { lastReadingTick = Date.now(); });
+        window.addEventListener("focus", recordActiveReadingTime);
         window.addEventListener("blur", recordActiveReadingTime);
         window.addEventListener("pagehide", recordActiveReadingTime);
     }
