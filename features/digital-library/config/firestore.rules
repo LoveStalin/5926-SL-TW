@@ -376,6 +376,41 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    match /contentReports/{reportId} {
+      allow create: if activeUser()
+        && myProfile().audienceType == "guest"
+        && request.resource.data.keys().hasOnly([
+          "itemId", "itemTitle", "itemCategory", "reason", "details",
+          "status", "reporterUid", "reporterName", "createdAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "itemId", "itemTitle", "itemCategory", "reason", "details",
+          "status", "reporterUid", "reporterName", "createdAt"
+        ])
+        && request.resource.data.itemId is string
+        && request.resource.data.itemId.matches("[a-zA-Z0-9_-]{1,128}")
+        && request.resource.data.itemTitle is string
+        && request.resource.data.itemTitle.size() <= 160
+        && request.resource.data.itemCategory in ["book", "podcast", "video", "other"]
+        && request.resource.data.reason in ["incorrect", "broken", "copyright", "inappropriate", "other"]
+        && request.resource.data.details is string
+        && request.resource.data.details.size() <= 1000
+        && request.resource.data.status == "pending"
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.reporterName is string
+        && request.resource.data.reporterName.size() <= 100
+        && request.resource.data.createdAt is timestamp;
+
+      allow get, list: if isStaff();
+      allow update: if isStaff()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "reviewNote", "reviewedAt", "reviewedBy"])
+        && request.resource.data.status in ["pending", "reviewed", "dismissed"]
+        && (!("reviewNote" in request.resource.data) || (request.resource.data.reviewNote is string && request.resource.data.reviewNote.size() <= 1000))
+        && (!("reviewedAt" in request.resource.data) || request.resource.data.reviewedAt is timestamp)
+        && (!("reviewedBy" in request.resource.data) || request.resource.data.reviewedBy == request.auth.uid);
+      allow delete: if false;
+    }
+
     match /users/{userId}/annotations/{annotationId} {
       allow get, list: if owns(userId) && activeUser();
 
