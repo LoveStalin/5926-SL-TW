@@ -284,6 +284,44 @@ import { createSmartAnnotation } from "./smart-annotation.js";
             renderHistory();els.indicator.textContent=t("clearHistory");
         });
         document.querySelectorAll(".sidebar-tab").forEach(tab=>tab.addEventListener("click",()=>activatePanel(tab.dataset.panel)));
+        const mobileNav = $("mobileReaderNav");
+        const openMobilePanel = name => {
+            activatePanel(name);
+            els.workspace.classList.remove("sidebar-hidden");
+            els.workspace.classList.add("mobile-panel-open");
+            mobileNav.querySelectorAll("[data-mobile-panel]").forEach(button => {
+                const active = button.dataset.mobilePanel === name;
+                button.classList.toggle("active", active);
+                button.setAttribute("aria-pressed", String(active));
+            });
+        };
+        mobileNav.querySelectorAll("[data-mobile-panel]").forEach(button => button.addEventListener("click", () => {
+            const name = button.dataset.mobilePanel;
+            const alreadyOpen = els.workspace.classList.contains("mobile-panel-open")
+                && button.classList.contains("active");
+            if (alreadyOpen) {
+                els.workspace.classList.remove("mobile-panel-open");
+                els.workspace.classList.add("sidebar-hidden");
+            } else openMobilePanel(name);
+        }));
+        els.workspace.addEventListener("click", event => {
+            if (event.target === els.workspace && els.workspace.classList.contains("mobile-panel-open")) {
+                els.workspace.classList.remove("mobile-panel-open");
+                els.workspace.classList.add("sidebar-hidden");
+            }
+        });
+        $("sidebarToggle").addEventListener("click", () => {
+            const open = els.workspace.classList.toggle("mobile-panel-open");
+            els.workspace.classList.toggle("sidebar-hidden", !open);
+            if (open) {
+                const active = document.querySelector(".sidebar-tab.active")?.dataset.panel || "pages";
+                mobileNav.querySelectorAll("[data-mobile-panel]").forEach(button => {
+                    const selected = button.dataset.mobilePanel === active;
+                    button.classList.toggle("active", selected);
+                    button.setAttribute("aria-pressed", String(selected));
+                });
+            }
+        });
         document.addEventListener("keydown",event=>{
             if(["INPUT","TEXTAREA"].includes(document.activeElement?.tagName))return;
             if(event.key==="ArrowLeft")void renderPage(currentPage-1);
@@ -302,6 +340,11 @@ import { createSmartAnnotation } from "./smart-annotation.js";
             ["#pagesPanel .sidebar-heading strong", "thumbnails"],
             ["#bookmarksPanel .sidebar-heading strong", "savedPages"],
             ["#historyPanel .sidebar-heading strong", "readingHistory"],
+            ["#annotationsPanel .sidebar-heading strong", "annotations"],
+            ["#mobileReaderNav [data-mobile-panel=pages] small", "pages"],
+            ["#mobileReaderNav [data-mobile-panel=bookmarks] small", "bookmarks"],
+            ["#mobileReaderNav [data-mobile-panel=history] small", "history"],
+            ["#mobileReaderNav [data-mobile-panel=annotations] small", "annotations"],
             ["#clearHistory", "clearHistoryLabel"],
             ["#searchSubmit", "search"],
             ["#searchClose", "close"],
