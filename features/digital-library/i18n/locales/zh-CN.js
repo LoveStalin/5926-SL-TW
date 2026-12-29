@@ -2,6 +2,25 @@ export default {
     app: {
         name: "A5数字图书馆"
     },
+    readingProgress: {
+        eyebrow: "你的阅读空间",
+        title: "阅读进度",
+        description: "追踪阅读活动，并在不同设备间同步。",
+        synced: "已与账户同步",
+        documents: "已阅读资料",
+        totalTime: "总阅读时间",
+        pagesReached: "已阅读页数",
+        continue: "继续阅读",
+        loading: "正在加载阅读记录……",
+        loginPrompt: "请使用已启用的图书馆账户登录以同步阅读进度。",
+        empty: "暂无阅读进度。打开PDF即可开始。",
+        loadError: "无法加载阅读进度，请刷新页面。",
+        updated: "更新于 {date}",
+        pageProgress: "第 {page} / {total} 页 · {percent}%",
+        readTime: "已阅读 {duration}",
+        continueButton: "继续",
+        continueAria: "继续阅读 {title}"
+    },
     mobileNav: {
         label: "数字图书馆导航",
         digitalLibrary: "数字图书馆",
