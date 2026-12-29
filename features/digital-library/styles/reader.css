@@ -107,9 +107,10 @@
   .reader-controls .icon-button{width:27px}
 }
 
-/* Mobile page navigation: keep it prominent above the document surface. */
+/* Compact mobile page navigation; reserve space so it never covers PDF text. */
 @media(max-width:760px){
   .reader-app{position:relative}
+  .reader-workspace{padding-top:42px}
   .reader-controls{
     position:absolute;
     z-index:12;
@@ -118,24 +119,24 @@
     transform:translateX(-50%);
     width:max-content;
     max-width:calc(100% - 20px);
-    min-height:48px;
-    height:48px;
-    padding:0 10px;
-    gap:12px;
+    min-height:38px;
+    height:38px;
+    padding:0 7px;
+    gap:7px;
     justify-content:center;
-    border-radius:16px;
+    border-radius:13px;
     background:var(--panel-solid);
     border-color:rgba(120,130,150,.24);
-    box-shadow:0 8px 26px rgba(0,0,0,.2);
+    box-shadow:0 6px 20px rgba(0,0,0,.16);
   }
-  .reader-controls .control-group{gap:7px}
+  .reader-controls .control-group{gap:4px}
   .reader-controls .page-controls .icon-button{
-    width:36px;height:36px;border-radius:11px;
-    font-size:25px;line-height:1;
+    width:29px;height:29px;border-radius:9px;
+    font-size:20px;line-height:1;
   }
-  .reader-controls .page-input-wrap{font-size:12px;gap:5px}
-  .reader-controls .page-input-wrap input{width:42px;height:34px;font-size:14px;font-weight:650}
-  .reader-controls .zoom-controls .icon-button{width:32px;height:32px;font-size:20px}
-  .reader-controls .zoom-value{height:32px;min-width:48px}
+  .reader-controls .page-input-wrap{font-size:11px;gap:4px}
+  .reader-controls .page-input-wrap input{width:34px;height:28px;font-size:12px;font-weight:650}
+  .reader-controls .zoom-controls .icon-button{width:27px;height:27px;font-size:17px}
+  .reader-controls .zoom-value{height:27px;min-width:40px;padding:0 6px;font-size:10px}
   .reader-controls .control-group:last-child{display:none}
 }
