@@ -1,0 +1,289 @@
+import { recordLibraryView } from "./view-counter.js";
+
+(() => {
+    "use strict";
+
+    const PRODUCTION_API = "https://a5-digital-library-api.thanhnguyenxuan917.workers.dev";
+    const params = new URLSearchParams(window.location.search);
+    const itemId = params.get("item");
+    const apiBase = (params.get("api") === "local" ? "http://127.0.0.1:8787" : PRODUCTION_API).replace(/\/$/, "");
+    const $ = id => document.getElementById(id);
+    const els = {
+        back: $("backToLibrary"), title: $("documentTitle"), meta: $("documentMeta"),
+        status: $("readerStatus"), error: $("readerError"), errorTitle: $("errorTitle"),
+        errorMessage: $("errorMessage"), pageWrap: $("pageWrap"), canvas: $("pdfCanvas"),
+        pageNumber: $("pageNumber"), pageCount: $("pageCount"), previous: $("previousPage"),
+        next: $("nextPage"), zoomOut: $("zoomOut"), zoomIn: $("zoomIn"), zoomValue: $("zoomValue"),
+        bookmark: $("bookmarkButton"), bookmarkList: $("bookmarkList"), historyList: $("historyList"),
+        thumbnailList: $("thumbnailList"), thumbnailCount: $("thumbnailCount"),
+        sidebar: $("readerSidebar"), workspace: $("readerWorkspace"), searchPanel: $("searchPanel"),
+        searchInput: $("searchInput"), searchResults: $("searchResults"), indicator: $("readingIndicator")
+    };
+
+    const STRINGS = {
+        vi: { loading:"Đang chuẩn bị tài liệu…", invalid:"Đường dẫn tài liệu không hợp lệ.", missing:"Không tìm thấy tài liệu đã xuất bản.", noFile:"Tài liệu chưa có file PDF công khai.", notPdf:"Tài liệu này không phải PDF được hỗ trợ.", loadError:"Không thể mở PDF. Hãy quay lại thư viện và thử lại.", page:"Trang", of:"trên", ready:"Sẵn sàng", fit:"Vừa trang", bookmark:"Đánh dấu trang", removeBookmark:"Bỏ đánh dấu", noBookmarks:"Chưa có trang được đánh dấu.", noHistory:"Chưa có lịch sử đọc.", clearHistory:"Đã xóa lịch sử đọc của tài liệu này.", searching:"Đang tìm kiếm…", noResults:"Không tìm thấy kết quả.", result:"kết quả", searchPlaceholder:"Tìm kiếm trong PDF…", saved:"Đã lưu tiến độ đọc", back:"Quay lại thư viện" },
+        en: { loading:"Preparing your document…", invalid:"This document link is invalid.", missing:"Published document not found.", noFile:"This document has no public PDF file.", notPdf:"This item is not a supported PDF.", loadError:"Unable to open this PDF. Return to the library and try again.", page:"Page", of:"of", ready:"Ready", fit:"Fit", bookmark:"Bookmark page", removeBookmark:"Remove bookmark", noBookmarks:"No bookmarked pages yet.", noHistory:"No reading history yet.", clearHistory:"Reading history for this document was cleared.", searching:"Searching…", noResults:"No results found.", result:"results", searchPlaceholder:"Search in this PDF…", saved:"Reading progress saved", back:"Back to library" },
+        "zh-CN": { loading:"正在准备文档…", invalid:"文档链接无效。", missing:"找不到已发布的文档。", noFile:"此文档没有公开的 PDF 文件。", notPdf:"此项目不是受支持的 PDF。", loadError:"无法打开 PDF，请返回数字图书馆重试。", page:"页", of:"共", ready:"就绪", fit:"适合页面", bookmark:"收藏此页", removeBookmark:"取消收藏", noBookmarks:"暂无收藏页面。", noHistory:"暂无阅读记录。", clearHistory:"已清除此文档的阅读记录。", searching:"正在搜索…", noResults:"未找到结果。", result:"条结果", searchPlaceholder:"在 PDF 中搜索…", saved:"阅读进度已保存", back:"返回数字图书馆" }
+    };
+    let language = "vi";
+    try { language = localStorage.getItem("a5DigitalLibraryLanguage") || "vi"; } catch {}
+    const t = key => (STRINGS[language] || STRINGS.vi)[key] || STRINGS.vi[key] || key;
+    const PROGRESS_KEY = "a5ReaderProgressV1";
+    const HISTORY_KEY = "a5ReaderHistoryV1";
+    const BOOKMARK_KEY = "a5ReaderBookmarksV1";
+    let pdfjs = null, pdfDoc = null, currentPage = 1, scale = 1, fitScale = 1;
+    let currentItem = null, renderTask = null, searchSequence = 0, thumbObserver = null;
+    let bookmarks = readStore(BOOKMARK_KEY, {});
+    let history = readStore(HISTORY_KEY, []);
+
+    function readStore(key, fallback) {
+        try { const value = JSON.parse(localStorage.getItem(key) || "null"); return value ?? fallback; }
+        catch { return fallback; }
+    }
+    function writeStore(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
+    }
+    function getSavedProgress() {
+        const all = readStore(PROGRESS_KEY, {});
+        return Number(all[itemId]?.page) || 1;
+    }
+    function saveProgress() {
+        const all = readStore(PROGRESS_KEY, {});
+        all[itemId] = { page: currentPage, updatedAt: Date.now() };
+        writeStore(PROGRESS_KEY, all);
+        const entry = history.find(item => item.id === itemId);
+        if (entry) { entry.page = currentPage; entry.updatedAt = Date.now(); }
+        else history.unshift({ id:itemId, title:currentItem?.title || "PDF", page:currentPage, updatedAt:Date.now() });
+        history = history.slice(0, 40);
+        writeStore(HISTORY_KEY, history);
+        renderHistory();
+        els.indicator.textContent = t("saved");
+    }
+    function getBookmarks() { return Array.isArray(bookmarks[itemId]) ? bookmarks[itemId] : []; }
+    function saveBookmarks() { writeStore(BOOKMARK_KEY, bookmarks); renderBookmarks(); updateBookmarkButton(); }
+    function updateBookmarkButton() {
+        const active = getBookmarks().includes(currentPage);
+        els.bookmark.querySelector(".symbol").textContent = active ? "★" : "☆";
+        els.bookmark.title = active ? t("removeBookmark") : t("bookmark");
+        els.bookmark.setAttribute("aria-pressed", String(active));
+    }
+    function setStatus(message) { els.status.textContent = message; }
+    function showError(message, heading = "Smart Reader") {
+        els.status.hidden = true; els.pageWrap.hidden = true; els.error.hidden = false;
+        els.errorTitle.textContent = heading; els.errorMessage.textContent = message;
+        els.previous.disabled = true; els.next.disabled = true;
+    }
+    function getPrimaryAsset(assets) {
+        return assets.find(asset => asset.isPrimary === true)
+            || assets.find(asset => asset.assetType === "original") || assets[0] || null;
+    }
+    function formatBytes(bytes) {
+        if (!Number.isFinite(bytes) || bytes <= 0) return "";
+        const units = ["B","KB","MB","GB"]; let n=bytes, i=0;
+        while(n>=1024&&i<units.length-1){n/=1024;i++;}
+        return (n>=10||i===0?n.toFixed(0):n.toFixed(1))+" "+units[i];
+    }
+    function updateControls() {
+        els.pageNumber.value = String(currentPage);
+        els.pageNumber.max = String(pdfDoc.numPages);
+        els.pageCount.textContent = String(pdfDoc.numPages);
+        els.previous.disabled = currentPage <= 1;
+        els.next.disabled = currentPage >= pdfDoc.numPages;
+        els.zoomValue.textContent = scale === fitScale ? t("fit") : Math.round(scale * 100) + "%";
+        els.indicator.textContent = t("page") + " " + currentPage + " " + t("of") + " " + pdfDoc.numPages;
+        updateBookmarkButton();
+        document.querySelectorAll(".thumbnail-item").forEach(button => button.classList.toggle("active", Number(button.dataset.page) === currentPage));
+    }
+    function calculateFitScale(page) {
+        const viewport = page.getViewport({ scale: 1 });
+        const stage = document.querySelector(".document-stage");
+        const availableWidth = Math.max(260, stage.clientWidth - (window.innerWidth <= 760 ? 18 : 72));
+        const availableHeight = Math.max(320, stage.clientHeight - 48);
+        return Math.min(availableWidth / viewport.width, availableHeight / viewport.height, 1.65);
+    }
+    async function renderPage(pageNumber, resetScroll = false) {
+        if (!pdfDoc) return;
+        const safePage = Math.min(pdfDoc.numPages, Math.max(1, Number(pageNumber) || 1));
+        currentPage = safePage;
+        if (renderTask) { try { renderTask.cancel(); } catch {} renderTask = null; }
+        const page = await pdfDoc.getPage(currentPage);
+        fitScale = calculateFitScale(page);
+        if (!Number.isFinite(scale) || scale <= 0) scale = fitScale;
+        const viewport = page.getViewport({ scale });
+        const outputScale = Math.min(window.devicePixelRatio || 1, window.innerWidth <= 760 ? 1.5 : 2);
+        const canvas = els.canvas, context = canvas.getContext("2d", { alpha:false });
+        canvas.width = Math.floor(viewport.width * outputScale);
+        canvas.height = Math.floor(viewport.height * outputScale);
+        canvas.style.width = Math.floor(viewport.width) + "px";
+        canvas.style.height = Math.floor(viewport.height) + "px";
+        els.pageWrap.style.width = Math.floor(viewport.width) + "px";
+        els.pageWrap.style.height = Math.floor(viewport.height) + "px";
+        const transform = outputScale !== 1 ? [outputScale,0,0,outputScale,0,0] : null;
+        renderTask = page.render({ canvasContext:context, viewport, transform, background:"#ffffff" });
+        try { await renderTask.promise; } catch(error) { if(error?.name!=="RenderingCancelledException") throw error; }
+        renderTask = null;
+        els.status.hidden = true; els.pageWrap.hidden = false;
+        updateControls();
+        if (resetScroll) document.querySelector(".document-stage").scrollTo({top:0,behavior:"smooth"});
+        saveProgress();
+    }
+    function renderThumbnail(pageNumber) {
+        const button = els.thumbnailList.querySelector('[data-page="' + pageNumber + '"]');
+        if (!button || button.dataset.rendered) return;
+        button.dataset.rendered = "true";
+        const canvas = button.querySelector("canvas");
+        pdfDoc.getPage(pageNumber).then(page => {
+            const base = page.getViewport({scale:1});
+            const viewport = page.getViewport({scale:Math.min(76/base.width,88/base.height)});
+            const ctx = canvas.getContext("2d");
+            canvas.width = Math.ceil(viewport.width); canvas.height = Math.ceil(viewport.height);
+            return page.render({canvasContext:ctx,viewport}).promise;
+        }).catch(error => { button.dataset.rendered=""; console.warn("[Smart Reader] Thumbnail render failed",error); });
+    }
+    function buildThumbnails() {
+        els.thumbnailList.replaceChildren();
+        els.thumbnailCount.textContent = String(pdfDoc.numPages);
+        if (thumbObserver) thumbObserver.disconnect();
+        thumbObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+            if(entry.isIntersecting){renderThumbnail(Number(entry.target.dataset.page));thumbObserver.unobserve(entry.target);}
+        }),{root:els.thumbnailList,rootMargin:"120px"});
+        const fragment=document.createDocumentFragment();
+        for(let page=1;page<=pdfDoc.numPages;page++){
+            const button=document.createElement("button");button.type="button";button.className="thumbnail-item";button.dataset.page=String(page);
+            const canvas=document.createElement("canvas");canvas.width=76;canvas.height=88;
+            const label=document.createElement("span");label.textContent=t("page")+" "+page;
+            button.append(canvas,label);button.addEventListener("click",()=>void renderPage(page,true));fragment.append(button);
+        }
+        els.thumbnailList.append(fragment);
+        els.thumbnailList.querySelectorAll(".thumbnail-item").forEach(button=>thumbObserver.observe(button));
+    }
+    function renderBookmarks() {
+        const pages=getBookmarks();els.bookmarkList.replaceChildren();
+        if(!pages.length){const empty=document.createElement("p");empty.className="stage-status";empty.textContent=t("noBookmarks");els.bookmarkList.append(empty);return;}
+        pages.sort((a,b)=>a-b).forEach(page=>{
+            const button=document.createElement("button");button.className="saved-entry";button.type="button";
+            const label=document.createElement("span");label.textContent=t("page")+" "+page;
+            const icon=document.createElement("small");icon.textContent="★";
+            button.append(label,icon);button.addEventListener("click",()=>void renderPage(page,true));els.bookmarkList.append(button);
+        });
+    }
+    function renderHistory() {
+        els.historyList.replaceChildren();
+        const own=history.filter(entry=>entry.id===itemId);
+        if(!own.length){const empty=document.createElement("p");empty.className="stage-status";empty.textContent=t("noHistory");els.historyList.append(empty);return;}
+        own.forEach(entry=>{
+            const button=document.createElement("button");button.className="saved-entry";button.type="button";
+            const label=document.createElement("span");label.textContent=t("page")+" "+entry.page;
+            const date=document.createElement("small");date.textContent=new Intl.DateTimeFormat(language,{dateStyle:"medium",timeStyle:"short"}).format(new Date(entry.updatedAt));
+            button.append(label,date);button.addEventListener("click",()=>void renderPage(entry.page,true));els.historyList.append(button);
+        });
+    }
+    async function searchDocument(query) {
+        const term=query.trim().toLocaleLowerCase(language);const sequence=++searchSequence;
+        els.searchResults.replaceChildren();
+        if(!term)return;
+        const status=document.createElement("p");status.className="stage-status";status.textContent=t("searching");els.searchResults.append(status);
+        const matches=[];
+        for(let pageNumber=1;pageNumber<=pdfDoc.numPages;pageNumber++){
+            if(sequence!==searchSequence)return;
+            const page=await pdfDoc.getPage(pageNumber);
+            const textContent=await page.getTextContent();
+            const text=textContent.items.map(item=>item.str||"").join(" ");
+            if(text.toLocaleLowerCase(language).includes(term)){
+                const index=text.toLocaleLowerCase(language).indexOf(term);
+                matches.push({page:pageNumber,snippet:text.slice(Math.max(0,index-65),Math.min(text.length,index+term.length+95)).replace(/\s+/g," ")});
+            }
+            if(pageNumber%12===0){status.textContent=t("searching")+" "+pageNumber+"/"+pdfDoc.numPages;await new Promise(resolve=>setTimeout(resolve,0));}
+        }
+        if(sequence!==searchSequence)return;
+        els.searchResults.replaceChildren();
+        if(!matches.length){const empty=document.createElement("p");empty.className="stage-status";empty.textContent=t("noResults");els.searchResults.append(empty);return;}
+        const summary=document.createElement("p");summary.className="stage-status";summary.textContent=matches.length+" "+t("result");els.searchResults.append(summary);
+        matches.slice(0,100).forEach(match=>{
+            const button=document.createElement("button");button.className="search-result";button.type="button";
+            const snippet=document.createElement("span");snippet.textContent=match.snippet;
+            const page=document.createElement("small");page.textContent=t("page")+" "+match.page;
+            button.append(snippet,page);button.addEventListener("click",()=>{void renderPage(match.page,true);els.searchPanel.hidden=true;});els.searchResults.append(button);
+        });
+    }
+    function setTheme(theme) {
+        document.documentElement.dataset.theme=theme;
+        try{localStorage.setItem("a5DigitalLibraryTheme",theme);}catch{}
+        $("themeButton").querySelector(".symbol").textContent=theme==="dark"?"☼":"☾";
+        document.querySelector('meta[name="theme-color"]').content=theme==="dark"?"#090a0d":"#eef0f4";
+    }
+    function activatePanel(name) {
+        document.querySelectorAll(".sidebar-tab").forEach(tab=>tab.classList.toggle("active",tab.dataset.panel===name));
+        $("pagesPanel").hidden=name!=="pages";$("bookmarksPanel").hidden=name!=="bookmarks";$("historyPanel").hidden=name!=="history";
+    }
+    function setupControls() {
+        els.previous.addEventListener("click",()=>void renderPage(currentPage-1));
+        els.next.addEventListener("click",()=>void renderPage(currentPage+1));
+        els.pageNumber.addEventListener("change",()=>void renderPage(els.pageNumber.value,true));
+        els.zoomOut.addEventListener("click",()=>{scale=Math.max(.5,scale-.15);void renderPage(currentPage);});
+        els.zoomIn.addEventListener("click",()=>{scale=Math.min(2.5,scale+.15);void renderPage(currentPage);});
+        els.zoomValue.addEventListener("click",()=>{scale=fitScale;void renderPage(currentPage);});
+        els.bookmark.addEventListener("click",()=>{
+            const pages=getBookmarks(),index=pages.indexOf(currentPage);
+            if(index>=0)pages.splice(index,1);else pages.push(currentPage);
+            bookmarks[itemId]=pages;saveBookmarks();
+        });
+        $("sidebarToggle").addEventListener("click",()=>els.workspace.classList.toggle("sidebar-hidden"));
+        $("searchToggle").addEventListener("click",()=>{els.searchPanel.hidden=!els.searchPanel.hidden;if(!els.searchPanel.hidden)els.searchInput.focus();});
+        $("searchClose").addEventListener("click",()=>{els.searchPanel.hidden=true;searchSequence++;});
+        $("searchForm").addEventListener("submit",event=>{event.preventDefault();void searchDocument(els.searchInput.value);});
+        $("themeButton").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+        $("fullscreenButton").addEventListener("click",()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();});
+        $("clearHistory").addEventListener("click",()=>{
+            history=history.filter(entry=>entry.id!==itemId);writeStore(HISTORY_KEY,history);
+            const progress=readStore(PROGRESS_KEY,{});delete progress[itemId];writeStore(PROGRESS_KEY,progress);
+            renderHistory();els.indicator.textContent=t("clearHistory");
+        });
+        document.querySelectorAll(".sidebar-tab").forEach(tab=>tab.addEventListener("click",()=>activatePanel(tab.dataset.panel)));
+        document.addEventListener("keydown",event=>{
+            if(["INPUT","TEXTAREA"].includes(document.activeElement?.tagName))return;
+            if(event.key==="ArrowLeft")void renderPage(currentPage-1);
+            if(event.key==="ArrowRight")void renderPage(currentPage+1);
+            if(event.key==="+"||event.key==="="){scale=Math.min(2.5,scale+.15);void renderPage(currentPage);}
+            if(event.key==="-"){scale=Math.max(.5,scale-.15);void renderPage(currentPage);}
+            if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="f"){event.preventDefault();els.searchPanel.hidden=false;els.searchInput.focus();}
+        });
+        let resizeTimer;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(pdfDoc){scale=fitScale;void renderPage(currentPage);}},180);});
+    }
+    async function init() {
+        setTheme((()=>{try{return localStorage.getItem("a5DigitalLibraryTheme")==="light"?"light":"dark";}catch{return "dark";}})());
+        $("searchInput").placeholder=t("searchPlaceholder");$("searchSubmit").textContent=language==="vi"?"Tìm":language==="zh-CN"?"搜索":"Search";
+        $("errorBack").textContent=t("back");els.back.textContent=t("back");
+        setupControls();renderBookmarks();renderHistory();
+        if(!itemId||!/^[a-zA-Z0-9_-]+$/.test(itemId)){showError(t("invalid"));return;}
+        const libraryUrl="../digital-library.html?item="+encodeURIComponent(itemId)+(params.get("api")==="local"?"&api=local":"");
+        els.back.href=libraryUrl;$("errorBack").href=libraryUrl;
+        setStatus(t("loading"));
+        try{
+            const response=await fetch(apiBase+"/api/v1/library/"+encodeURIComponent(itemId),{headers:{accept:"application/json"}});
+            const data=await response.json().catch(()=>({}));
+            if(!response.ok)throw new Error(data.error||t("missing"));
+            currentItem=data.item||{};
+            const asset=getPrimaryAsset(Array.isArray(data.assets)?data.assets:[]);
+            if(!asset||asset.access==="private")throw new Error(t("noFile"));
+            const format=String(asset.format||"").toLowerCase();
+            if(format!=="pdf"&&!String(asset.mimeType||"").toLowerCase().includes("application/pdf"))throw new Error(t("notPdf"));
+            els.title.textContent=currentItem.title||"A5 Digital Library";
+            els.meta.textContent=[format.toUpperCase(),formatBytes(Number(asset.sizeBytes||0)),"A5-K68"].filter(Boolean).join(" · ");
+            document.title=(currentItem.title||"Smart Reader")+" — A5 Digital Library";
+            const pdfModule=await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs");
+            pdfjs=pdfModule;pdfjs.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+            pdfDoc=await pdfjs.getDocument({url:apiBase+"/api/v1/library/"+encodeURIComponent(itemId)+"/file",rangeChunkSize:65536,isEvalSupported:false}).promise;
+            $("pageCount").textContent=String(pdfDoc.numPages);
+            void recordLibraryView(itemId).catch(error=>console.warn("[Smart Reader] View count failed:",error));
+            buildThumbnails();renderBookmarks();renderHistory();
+            const savedPage=getSavedProgress();
+            await renderPage(Math.min(savedPage,pdfDoc.numPages),true);
+            els.indicator.textContent=t("ready");
+        }catch(error){
+            console.error("[Smart Reader]",error);
+            showError(error.message||t("loadError"),"A5 Smart Reader");
+        }
+    }
+    void init();
+})();
