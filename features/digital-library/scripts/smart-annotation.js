@@ -201,6 +201,65 @@ export function createSmartAnnotation({ pdfjs, itemId, pageWrap, getCurrentPage,
     layer.addEventListener("mouseup", refreshSelectionToolbar);
     layer.addEventListener("pointerup", refreshSelectionToolbar);
     layer.addEventListener("touchend", () => setTimeout(setSelectionToolbar, 80));
+
+    // iOS Safari does not consistently expose a draggable selection toolbar
+    // for PDF.js text spans. Provide a long-press + drag selection fallback.
+    let touchStartRange = null, touchSelecting = false, longPressTimer = null;
+    const caretRangeAt = (x, y) => {
+        if (document.caretRangeFromPoint) return document.caretRangeFromPoint(x, y);
+        const position = document.caretPositionFromPoint?.(x, y);
+        if (!position) return null;
+        const range = document.createRange();
+        range.setStart(position.offsetNode, position.offset);
+        range.collapse(true);
+        return range;
+    };
+    layer.addEventListener("touchstart", event => {
+        if (event.touches.length !== 1) return;
+        const touch = event.touches[0];
+        const range = caretRangeAt(touch.clientX, touch.clientY);
+        if (!range || !layer.contains(range.startContainer)) return;
+        touchStartRange = range.cloneRange();
+        touchSelecting = false;
+        clearTimeout(longPressTimer);
+        longPressTimer = setTimeout(() => {
+            touchSelecting = true;
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            const initial = document.createRange();
+            initial.setStart(touchStartRange.startContainer, touchStartRange.startOffset);
+            initial.setEnd(touchStartRange.startContainer, touchStartRange.startOffset);
+            selection.addRange(initial);
+            if (navigator.vibrate) navigator.vibrate(10);
+        }, 420);
+    }, { passive: true });
+    layer.addEventListener("touchmove", event => {
+        if (!touchSelecting || !touchStartRange || event.touches.length !== 1) return;
+        event.preventDefault();
+        const touch = event.touches[0];
+        const caret = caretRangeAt(touch.clientX, touch.clientY);
+        if (!caret || !layer.contains(caret.startContainer)) return;
+        const range = document.createRange();
+        try {
+            range.setStart(touchStartRange.startContainer, touchStartRange.startOffset);
+            range.setEnd(caret.startContainer, caret.startOffset);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            setSelectionToolbar();
+        } catch {}
+    }, { passive: false });
+    layer.addEventListener("touchend", () => {
+        clearTimeout(longPressTimer);
+        if (touchSelecting) setTimeout(setSelectionToolbar, 40);
+        touchSelecting = false;
+        touchStartRange = null;
+    });
+    layer.addEventListener("touchcancel", () => {
+        clearTimeout(longPressTimer);
+        touchSelecting = false;
+        touchStartRange = null;
+    });
     document.addEventListener("mousedown", event => { if (!toolbar.contains(event.target) && !layer.contains(event.target)) toolbar.hidden = true; });
     window.addEventListener("resize", renderHighlights);
     window.addEventListener("a5-reader-goto-page", event => {
