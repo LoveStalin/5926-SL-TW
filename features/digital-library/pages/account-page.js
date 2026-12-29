@@ -40,6 +40,7 @@ function formatReadingDuration(totalSeconds) {
     const seconds = Math.max(0, Math.floor(Number(totalSeconds) || 0));
     const hours = Math.floor(seconds / 3600);
     const minutes = Math.floor((seconds % 3600) / 60);
+    if (i18n.language === "zh-CN") return hours ? hours + "小时" + minutes + "分钟" : minutes + "分钟";
     if (hours) return i18n.language === "en" ? hours + "h " + minutes + "m" : hours + " giờ " + minutes + " phút";
     return i18n.language === "en" ? minutes + "m" : minutes + " phút";
 }
@@ -52,11 +53,11 @@ function formatReadingDate(value) {
 
 async function refreshReadingDashboard() {
     if (!readingProgressList || !libraryAuth.currentUser) return;
-    readingProgressList.innerHTML = '<p class="reading-empty-state">Đang tải hoạt động đọc...</p>';
+    readingProgressList.innerHTML = '<p class="reading-empty-state">' + i18n.t("readingProgress.loading") + '</p>';
     try {
         const user = await getActiveReadingUser();
         if (!user) {
-            readingProgressList.innerHTML = '<p class="reading-empty-state">Hãy đăng nhập bằng tài khoản thư viện đang hoạt động để đồng bộ tiến độ đọc.</p>';
+            readingProgressList.innerHTML = '<p class="reading-empty-state">' + i18n.t("readingProgress.loginPrompt") + '</p>';
             return;
         }
         const entries = await getReadingProgress(user);
@@ -66,12 +67,12 @@ async function refreshReadingDashboard() {
         readingTimeTotal.textContent = formatReadingDuration(totalSeconds);
         readingPagesTotal.textContent = i18n.formatNumber(totalPages);
         const newest = entries[0];
-        readingLastUpdated.textContent = newest ? "Cập nhật " + formatReadingDate(newest.updatedAt || newest.lastReadAt) : "";
+        readingLastUpdated.textContent = newest ? i18n.t("readingProgress.updated", { date: formatReadingDate(newest.updatedAt || newest.lastReadAt) }) : "";
         readingProgressList.replaceChildren();
         if (!entries.length) {
             const empty = document.createElement("p");
             empty.className = "reading-empty-state";
-            empty.textContent = "Bạn chưa có tiến độ đọc nào. Hãy mở một tài liệu PDF để bắt đầu.";
+            empty.textContent = i18n.t("readingProgress.empty");
             readingProgressList.append(empty);
             return;
         }
@@ -89,9 +90,9 @@ async function refreshReadingDashboard() {
             const meta = document.createElement("div");
             meta.className = "reading-entry-meta";
             const pageLabel = document.createElement("span");
-            pageLabel.textContent = "Trang " + page + " / " + total + " · " + percent + "%";
+            pageLabel.textContent = i18n.t("readingProgress.pageProgress", { page, total, percent });
             const timeLabel = document.createElement("span");
-            timeLabel.textContent = formatReadingDuration(entry.totalReadingSeconds || 0) + " đọc";
+            timeLabel.textContent = i18n.t("readingProgress.readTime", { duration: formatReadingDuration(entry.totalReadingSeconds || 0) });
             const dateLabel = document.createElement("span");
             dateLabel.textContent = formatReadingDate(entry.lastReadAt || entry.updatedAt);
             meta.append(pageLabel, timeLabel, dateLabel);
@@ -104,14 +105,14 @@ async function refreshReadingDashboard() {
             const open = document.createElement("a");
             open.className = "reading-entry-open";
             open.href = "./reader.html?item=" + encodeURIComponent(entry.id);
-            open.textContent = "Tiếp tục";
-            open.setAttribute("aria-label", "Tiếp tục đọc " + (entry.title || "tài liệu"));
+            open.textContent = i18n.t("readingProgress.continueButton");
+            open.setAttribute("aria-label", i18n.t("readingProgress.continueAria", { title: entry.title || "PDF" }));
             article.append(main, open);
             readingProgressList.append(article);
         });
     } catch (error) {
         console.warn("[Reading Progress] Dashboard load failed:", error);
-        readingProgressList.innerHTML = '<p class="reading-empty-state">Không thể tải tiến độ đọc. Hãy thử tải lại trang.</p>';
+        readingProgressList.innerHTML = '<p class="reading-empty-state">' + i18n.t("readingProgress.loadError") + '</p>';
     }
 }
 
