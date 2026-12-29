@@ -38,7 +38,7 @@ export default {
         submit: "Gửi báo cáo",
         success: "Đã gửi báo cáo. Cảm ơn bạn đã phản hồi!",
         error: "Không thể gửi báo cáo. Vui lòng thử lại.",
-        loginRequired: "Hãy đăng nhập bằng tài khoản Guest đang hoạt động để gửi báo cáo."
+        loginRequired: "Hãy đăng nhập bằng tài khoản Guest hoặc Student đang hoạt động để gửi báo cáo."
     },
     mobileNav: {
         label: "Điều hướng Digital Library",
