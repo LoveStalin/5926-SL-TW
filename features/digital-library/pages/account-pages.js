@@ -16,7 +16,11 @@ if(languageSelect){languageSelect.value=i18n.languageMode;languageSelect.addEven
 function t(key){return (translations[i18n.language]||translations.vi)[key]||translations.vi[key]||key;}
 function applyTranslations(){document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=t(el.dataset.t);});document.documentElement.lang=i18n.language;if(languageSelect)languageSelect.value=i18n.languageMode;}
 applyTranslations();
-window.addEventListener("digital-library:language-change",applyTranslations);
+const themeToggle=$("themeToggle"),themeLabel=$("themeToggleLabel");
+function applyTheme(theme){const dark=theme==="dark";document.documentElement.dataset.theme=dark?"dark":"light";if(themeLabel)themeLabel.textContent=i18n.t(dark?"interface.dark-mode":"interface.light-mode");if(themeToggle)themeToggle.setAttribute("aria-pressed",String(dark));try{localStorage.setItem("a5DigitalLibraryTheme",dark?"dark":"light");}catch{}}
+try{applyTheme(localStorage.getItem("a5DigitalLibraryTheme")==="dark"?"dark":"light");}catch{applyTheme("light");}
+themeToggle?.addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+window.addEventListener("digital-library:language-change",()=>{applyTranslations();applyTheme(document.documentElement.dataset.theme);});
 function status(el,message){if(el)el.textContent=message;}
 function api(path,token,options={}){return fetch(API+path,{...options,headers:{accept:"application/json",...(options.headers||{}),authorization:"Bearer "+token}});}
 async function getProfile(user){const token=await user.getIdToken();const response=await api("/api/v1/me",token);const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||t("profileError"));return data;}
