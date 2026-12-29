@@ -2,6 +2,12 @@ export default {
     app: {
         name: "Thư viện số A5"
     },
+    mobileNav: {
+        label: "Điều hướng Digital Library",
+        digitalLibrary: "Digital Library",
+        account: "Tài khoản",
+        upload: "Tải lên"
+    },
     language: {
         label: "Ngôn ngữ",
         vi: "Tiếng Việt",
