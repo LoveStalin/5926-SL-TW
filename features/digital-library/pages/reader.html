@@ -44,6 +44,7 @@
                     <button class="sidebar-tab active" type="button" data-panel="pages">Pages</button>
                     <button class="sidebar-tab" type="button" data-panel="bookmarks">Bookmarks</button>
                     <button class="sidebar-tab" type="button" data-panel="history">History</button>
+                    <button class="sidebar-tab" type="button" data-panel="annotations">Notes</button>
                 </div>
                 <section class="sidebar-panel" id="pagesPanel">
                     <div class="sidebar-heading"><strong>Page thumbnails</strong><span id="thumbnailCount">—</span></div>
@@ -58,12 +59,19 @@
                     <div id="historyList" class="saved-list"></div>
                     <button class="text-button" id="clearHistory" type="button">Clear this document's history</button>
                 </section>
+                <section class="sidebar-panel" id="annotationsPanel" hidden>
+                    <div class="sidebar-heading"><strong id="annotationsHeading">My annotations</strong><span id="annotationCount">0</span></div>
+                    <div id="annotationList" class="saved-list"></div>
+                    <p class="annotation-hint" id="annotationHint">Select text in the PDF to highlight it or add a note.</p>
+                </section>
             </aside>
 
             <section class="document-stage" aria-label="PDF document">
                 <div class="stage-status" id="readerStatus" role="status" aria-live="polite">Preparing your document…</div>
                 <div class="page-wrap" id="pageWrap" hidden>
                     <canvas id="pdfCanvas"></canvas>
+                    <div id="pdfHighlightLayer" class="pdf-highlight-layer" aria-hidden="true"></div>
+                    <div id="pdfTextLayer" class="textLayer"></div>
                 </div>
                 <div class="reader-error glass" id="readerError" hidden>
                     <div class="error-icon">A5</div>
@@ -74,6 +82,19 @@
             </section>
         </div>
 
+        <div class="selection-toolbar glass" id="selectionToolbar" hidden>
+            <button class="secondary-button" id="highlightSelection" type="button">Highlight</button>
+            <button class="secondary-button" id="noteSelection" type="button">Add note</button>
+        </div>
+        <dialog class="annotation-dialog glass" id="annotationDialog">
+            <form method="dialog" id="annotationForm">
+                <div class="annotation-dialog-heading"><div><strong id="annotationDialogTitle">Add a note</strong><span id="annotationDialogMeta">Page 1</span></div><button class="icon-button compact" id="annotationDialogClose" type="button" aria-label="Close">×</button></div>
+                <blockquote id="annotationQuote"></blockquote>
+                <label class="annotation-field"><span id="annotationNoteLabel">Your note</span><textarea id="annotationNote" maxlength="5000" rows="4" placeholder="Write a thought about this passage…"></textarea></label>
+                <div class="annotation-dialog-actions"><button class="secondary-button" id="annotationCancel" type="button">Cancel</button><button class="primary-button" id="annotationSave" type="submit">Save note</button></div>
+                <p class="annotation-dialog-status" id="annotationDialogStatus" role="status"></p>
+            </form>
+        </dialog>
         <footer class="reader-controls glass" id="readerControls">
             <div class="control-group page-controls">
                 <button class="icon-button" id="previousPage" type="button" aria-label="Previous page" disabled>‹</button>
