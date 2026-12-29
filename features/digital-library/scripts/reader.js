@@ -427,7 +427,6 @@ import { getActiveReadingUser, getReadingProgress, getReadingProgressItem, saveR
         translateReaderInterface();setupControls();renderBookmarks();renderHistory();
         if(window.innerWidth<=760)els.workspace.classList.add("sidebar-hidden");
         activeReadingUser = await getActiveReadingUser();
-        if (activeReadingUser) startReadingTimer();
         if(!itemId||!/^[a-zA-Z0-9_-]+$/.test(itemId)){showError(t("invalid"));return;}
         const libraryUrl="../digital-library.html?item="+encodeURIComponent(itemId)+(params.get("api")==="local"?"&api=local":"");
         els.back.href=libraryUrl;$("errorBack").href=libraryUrl;
@@ -447,6 +446,7 @@ import { getActiveReadingUser, getReadingProgress, getReadingProgressItem, saveR
             const pdfModule=await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs");
             pdfjs=pdfModule;pdfjs.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
             pdfDoc=await pdfjs.getDocument({url:apiBase+"/api/v1/library/"+encodeURIComponent(itemId)+"/file",rangeChunkSize:65536,isEvalSupported:false}).promise;
+            if (activeReadingUser) startReadingTimer();
             $("pageCount").textContent=String(pdfDoc.numPages);
             void recordLibraryView(itemId).catch(error=>console.warn("[Smart Reader] View count failed:",error));
             annotationManager=createSmartAnnotation({pdfjs,itemId,pageWrap:els.pageWrap,getCurrentPage:()=>currentPage,language,t,onStatus:message=>{els.indicator.textContent=message;}});
