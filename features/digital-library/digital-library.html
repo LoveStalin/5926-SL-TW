@@ -485,6 +485,36 @@
         </div>
     </section>
 
+    <section id="contentReportModal" class="content-report-modal" hidden aria-labelledby="contentReportTitle">
+        <div class="content-report-dialog" role="dialog" aria-modal="true" aria-labelledby="contentReportTitle">
+            <button id="contentReportClose" class="content-report-close" type="button" aria-label="Đóng" data-i18n-aria="common.close">×</button>
+            <div class="content-report-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3.5 22 20.5H2L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9v5.2M12 17.5v.1" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+            </div>
+            <p class="eyebrow" data-i18n="contentReport.eyebrow">CONTENT REPORT</p>
+            <h2 id="contentReportTitle" data-i18n="contentReport.title">Báo cáo nội dung</h2>
+            <p id="contentReportItemTitle" class="content-report-item-title"></p>
+            <form id="contentReportForm">
+                <label for="contentReportReason" data-i18n="contentReport.reasonLabel">Lý do báo cáo</label>
+                <select id="contentReportReason" name="reason" required>
+                    <option value="" data-i18n="contentReport.chooseReason">Chọn lý do</option>
+                    <option value="incorrect" data-i18n="contentReport.incorrect">Thông tin sai lệch</option>
+                    <option value="broken" data-i18n="contentReport.broken">Tệp hoặc liên kết bị lỗi</option>
+                    <option value="copyright" data-i18n="contentReport.copyright">Nghi vấn vi phạm bản quyền</option>
+                    <option value="inappropriate" data-i18n="contentReport.inappropriate">Nội dung không phù hợp</option>
+                    <option value="other" data-i18n="contentReport.other">Lý do khác</option>
+                </select>
+                <label for="contentReportDetails" data-i18n="contentReport.detailsLabel">Mô tả thêm (không bắt buộc)</label>
+                <textarea id="contentReportDetails" name="details" rows="4" maxlength="1000" data-i18n-placeholder="contentReport.detailsPlaceholder" placeholder="Mô tả ngắn gọn vấn đề bạn gặp phải..."></textarea>
+                <p id="contentReportStatus" class="form-status" role="status" aria-live="polite"></p>
+                <div class="content-report-actions">
+                    <button id="contentReportCancel" class="secondary-button" type="button" data-i18n="common.cancel">Hủy</button>
+                    <button id="contentReportSubmit" class="primary-button" type="submit" data-i18n="contentReport.submit">Gửi báo cáo</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
     <footer class="site-footer">
         <div class="footer-content">
             <div class="footer-brand">
