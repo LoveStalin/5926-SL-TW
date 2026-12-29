@@ -52,7 +52,7 @@ import { i18n } from "../i18n/index.js";
         all[itemId] = { page: currentPage, updatedAt: Date.now() };
         writeStore(PROGRESS_KEY, all);
         const entry = history.find(item => item.id === itemId);
-        if (entry) { entry.page = currentPage; entry.updatedAt = Date.now(); }
+        if (entry) { entry.title=currentItem?.title || entry.title || "PDF"; entry.page = currentPage; entry.updatedAt = Date.now(); }
         else history.unshift({ id:itemId, title:currentItem?.title || "PDF", page:currentPage, updatedAt:Date.now() });
         history = history.slice(0, 40);
         writeStore(HISTORY_KEY, history);
@@ -169,13 +169,17 @@ import { i18n } from "../i18n/index.js";
     }
     function renderHistory() {
         els.historyList.replaceChildren();
-        const own=history.filter(entry=>entry.id===itemId);
-        if(!own.length){const empty=document.createElement("p");empty.className="stage-status";empty.textContent=t("noHistory");els.historyList.append(empty);return;}
-        own.forEach(entry=>{
+        if(!history.length){const empty=document.createElement("p");empty.className="stage-status";empty.textContent=t("noHistory");els.historyList.append(empty);return;}
+        history.slice().sort((a,b)=>Number(b.updatedAt)-Number(a.updatedAt)).forEach(entry=>{
             const button=document.createElement("button");button.className="saved-entry";button.type="button";
-            const label=document.createElement("span");label.textContent=t("page")+" "+entry.page;
-            const date=document.createElement("small");date.textContent=new Intl.DateTimeFormat(language,{dateStyle:"medium",timeStyle:"short"}).format(new Date(entry.updatedAt));
-            button.append(label,date);button.addEventListener("click",()=>void renderPage(entry.page,true));els.historyList.append(button);
+            const label=document.createElement("span");label.textContent=entry.title || "PDF";
+            const detail=document.createElement("small");detail.textContent=t("page")+" "+entry.page+" · "+new Intl.DateTimeFormat(language,{dateStyle:"medium",timeStyle:"short"}).format(new Date(entry.updatedAt));
+            button.append(label,detail);
+            button.addEventListener("click",()=>{
+                if(entry.id===itemId)void renderPage(entry.page,true);
+                else window.location.href="reader.html?item="+encodeURIComponent(entry.id)+(params.get("api")==="local"?"&api=local":"");
+            });
+            els.historyList.append(button);
         });
     }
     async function searchDocument(query) {
